@@ -84,6 +84,15 @@ Detailed rules live in `.claude/rules/`. They load when you touch matching files
 - Work on a branch. `main` is protected by a hook.
 - Commit on feature branches without asking. Ask before every `git push` and before every merge to `main`.
 
+## Design
+
+The Sathi design canvas (https://claude.ai/artifact/1WKcjNjcM5UwAjwNgKKgii) has 1 artboard for each screen and state.
+
+- **Follow the app.** Each artboard shows the app as it renders today. Where the code and the render differ, the render wins (for example, buddy drawings use the `BuddyInk.swift` colours, not Night tokens).
+- **New design:** change or add the artboard first and get approval (`/feature` step 2). Then change the code.
+- **After the code ships:** update the artboard again so it matches the installed app. Check it against the app renders: `SATHI_SHOTS=<dir> swift test --filter WebsiteShots`.
+- **Before you publish:** remove real names, personal links, and real company names from the artboards. The app's sidebar footer holds the author's name and links: use "Sathi <version>" and `#` links. Use made-up sample data.
+
 ## Gotchas
 
 - After a merge, rebuild and install from `main` (`./build.sh --install`). A branch build leaves out features from parallel branches.
@@ -97,3 +106,4 @@ Detailed rules live in `.claude/rules/`. They load when you touch matching files
 4. For UI, timer, or animation changes: `./build.sh --install` then `./scripts/perf.sh` passes. For window changes the user also runs `./scripts/perf.sh --windows` in Terminal.
 5. README and this file are updated if commands, folders, or rules changed. `docs/PRODUCT.md` is updated if user-visible behaviour changed.
 6. For user-visible changes: the website and its screenshots are updated (`/sathi-website`).
+7. For user-visible changes: the screen's artboard on the design canvas matches the installed app.
