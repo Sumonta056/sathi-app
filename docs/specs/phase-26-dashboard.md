@@ -1,7 +1,7 @@
 # Phase 26: Dashboard (Today + Reports in one page)
 
 Status: plan approved 2026-11-19. No code yet.
-Design canvas: https://claude.ai/artifact/FfUGQ7LCFnq4BmRn2LJGTH (3 boards: Day · All buddies, Week · All buddies, Week · Fota tab).
+Design canvas: an old canvas (removed; see the Sathi design canvas) (3 boards: Day · All buddies, Week · All buddies, Week · Fota tab).
 
 ## 1. Goal
 

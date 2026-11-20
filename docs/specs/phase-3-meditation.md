@@ -2,7 +2,7 @@
 
 Goal: add a third habit, Meditation, with the buddy Shanti. It uses time slots, a timed breathing session, and never locks the screen. The UI gets only the minimum to compile and to be usable; Phase 5 redesigns it.
 
-Rules: `.claude/rules/business-logic.md`. Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Meditation tab, MeditateBubble).
+Rules: `.claude/rules/business-logic.md`. Design: an old canvas (removed; see the Sathi design canvas) (Meditation tab, MeditateBubble).
 
 ## Habit
 

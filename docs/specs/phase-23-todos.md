@@ -4,7 +4,7 @@ Goal: show, add, edit, and complete the user's Apple Reminders inside Sathi, so 
 
 - Branch: `feat/todos` (worktree `../Sathi-todos`, from `main` 2d65653)
 - Status: plan approved 2026-11-15. Business rules written (`.claude/rules/business-logic.md`, section "To-dos", Activity tracker 11g, Calendar page 15).
-- Design: https://claude.ai/artifact/9nSkS3YKZ8uoqcVeKT548n, page "Final design" (To-dos page = option A)
+- Design: an old canvas (removed; see the Sathi design canvas), page "Final design" (To-dos page = option A)
 - Terms (`GLOSSARY.md`): To-do, To-do list, Due today
 
 ## Decisions (from the grill, 2026-11-14)

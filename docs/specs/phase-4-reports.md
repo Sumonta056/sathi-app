@@ -2,7 +2,7 @@
 
 Goal: pure Core logic for the Reports window (Phase 5): day, week, and month reports per habit, streaks across month files, and CSV and JSON export. No UI in this phase.
 
-Rules: `.claude/rules/business-logic.md` ("Stats and reports"). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Reports artboard).
+Rules: `.claude/rules/business-logic.md` ("Stats and reports"). Design: an old canvas (removed; see the Sathi design canvas) (Reports artboard).
 
 ## Report model (`SathiCore/Stats/`)
 

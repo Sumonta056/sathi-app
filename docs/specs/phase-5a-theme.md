@@ -2,7 +2,7 @@
 
 Goal: the "Night sprout" tokens, SF Rounded type, and the shared views that slices 5b–5g build on. No existing screen changes in this slice. The old light `Palette` stays until slice 5g, then it is deleted.
 
-Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Settings artboard, `Main.dc.html`).
+Design: an old canvas (removed; see the Sathi design canvas) (Settings artboard, `Main.dc.html`).
 
 All new types are `internal` in `SathiUI`. Tests use `@testable import SathiUI`. No Engine calls in this slice.
 

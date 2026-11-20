@@ -2,7 +2,7 @@
 
 The user starts a time block for a task. When the time block ends, Sathi writes 1 event to a calendar in the macOS Calendar app (for example a Gmail calendar). The calendar is the record of where the time went.
 
-Design: https://claude.ai/artifact/RmtiYgZEmCG3a7nm6dmUz3 (artboards 2 to 8; artboard 1 is replaced by 7-A).
+Design: an old canvas (removed; see the Sathi design canvas) (artboards 2 to 8; artboard 1 is replaced by 7-A).
 Terms: `GLOSSARY.md` (Time block, Planned length, Open time block, Target calendar, Block widget).
 
 ## Rules

@@ -107,7 +107,7 @@ struct ActivityPromptBoxesTests {
         #expect(!Prompt.hasText(sut, "Ask me"))
         #expect(!Prompt.hasText(sut, "Quiet"))
         #expect(sut.findAll(BuddySwitch.self).isEmpty)
-        #expect(try sut.find(LazyTextField.self).isDisabled())
+        #expect(try sut.find(viewWithAccessibilityIdentifier: "prompt.field").isDisabled())
     }
 
     @Test(arguments: [PromptKind.whatNow, .center, .stillOnIt, .welcomeBack])

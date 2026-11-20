@@ -2,7 +2,7 @@
 
 Status: plan approved on 2026-11-18. The website screenshot step (B8) waits for later.
 
-Design: board **H2** on the canvas https://claude.ai/artifact/MqDQoohF24VV4m9bKQzhX9
+Design: board **H2** on the canvas an old canvas (removed; see the Sathi design canvas)
 
 Do the work in 2 tracks on 2 branches. Each track uses the `/feature` loop: plan, failing tests, code, checks, review.
 

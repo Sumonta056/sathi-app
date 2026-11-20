@@ -88,7 +88,7 @@ struct PromptRunningCard: View {
         }
         .buttonStyle(TrackerPressStyle())
         .fixedSize()
-        .modifier(commands.entersKeep ? PromptKey.start : PromptKey(shortcut: nil))
+        .modifier(commands.keepKey)
     }
 }
 

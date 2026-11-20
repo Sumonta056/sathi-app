@@ -2,7 +2,7 @@
 
 The user writes a one-off reminder ("Call mom") for a particular time. At that time a calm corner popup shows it, and it comes back until the user taps Done.
 
-Design: https://claude.ai/artifact/Cj6jHTShgvTFXxyZ6ZFPjs (artboards 1 to 5).
+Design: an old canvas (removed; see the Sathi design canvas) (artboards 1 to 5).
 
 ## Rules
 

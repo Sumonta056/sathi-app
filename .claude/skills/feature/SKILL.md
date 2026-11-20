@@ -1,6 +1,6 @@
 ---
 name: feature
-description: The required loop for every change to Sathi. Use for any new feature, bug fix, UI tweak, or behavior change, and whenever the user types /feature <description>. Plan, get approval, write failing tests, implement, check lint/tests/perf, review, then ask before committing.
+description: The required loop for every change to Sathi. Use for any new feature, bug fix, UI tweak, or behavior change, and whenever the user types /feature <description>. Plan (with the design artboard for UI), get approval, write failing tests, implement, check lint/tests/perf, review, then commit on the feature branch.
 ---
 
 # /feature: plan, red, green, check, review
@@ -25,6 +25,8 @@ Write a short plan:
 - New constants, and the Constants file each one goes in.
 - Performance impact: new timers, animations, or published state? If yes, say how you keep the budget.
 - Risks and open questions.
+
+For a change the user can see, change the screen's artboard on the Sathi design canvas first (link in `CLAUDE.md`). Add a new artboard for a new screen. Link the artboard in the plan, so approval covers the look too.
 
 Ask for approval with AskUserQuestion: "Approve", "Change the plan", "Stop". Write no code before approval.
 
@@ -58,6 +60,7 @@ Spawn the `code-reviewer` agent on the diff (`git diff`). Fix every finding it m
 
 ## 7. Finish
 
-1. Update `README.md` and `CLAUDE.md` if commands, modules, or rules changed.
-2. Report: what changed (`file:line`), test count, lint result, perf numbers if measured.
-3. Ask before `git commit`. Never commit to `main`.
+1. Update `README.md` and `CLAUDE.md` if commands, modules, or rules changed. Update `docs/PRODUCT.md` if user-visible behaviour changed.
+2. For a change the user can see: install the build, then run the `ui-verifier` agent with the screen's artboard exported to a PNG.
+3. Report: what changed (`file:line`), test count, lint result, perf numbers if measured.
+4. Commit on the feature branch. Never commit to `main`. Ask before every push and before every merge to `main`.

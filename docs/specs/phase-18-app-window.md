@@ -4,7 +4,7 @@
 
 Sathi gets one normal macOS window with a sidebar: Today, Activities, Reports, and Settings. The menu bar panel becomes a short quick panel. The 5 tracker prompts become 1 activity prompt at the screen center. Reports and Activities get a Day / Week / Month range with ‹ › and a compare with the range before.
 
-Branch: `feat/app-window` (worktree `../Sathi-app-window`). Plan: `docs/superpowers/plans/phase-18-app-window.md`.
+Branch: `feat/app-window` (worktree `../Sathi-app-window`).
 Design (HTML mockups, Night palette, Figtree): `docs/design/phase-18/` — `Main.dc.html` (Today), `Activities.dc.html`, `Reports.dc.html`, `Settings.dc.html`, `QuickPanel.dc.html`, `ActivityPrompt.dc.html` (its `<script>` holds the per-reason tags, colors, icons, and texts). Match their layout, spacing, sizes, and colors.
 Terms: `GLOSSARY.md` (Main window, Quick panel, Range, Activity prompt).
 

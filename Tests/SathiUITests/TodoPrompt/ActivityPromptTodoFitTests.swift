@@ -24,7 +24,7 @@ struct ActivityPromptTodoFitTests {
     }
 
     private static func hasScroll(_ v: NSView) -> Bool {
-        if v is NSScrollView { return true }
+        if let s = v as? NSScrollView, BackFit.isBodyScroll(s) { return true }
         return v.subviews.contains { hasScroll($0) }
     }
 

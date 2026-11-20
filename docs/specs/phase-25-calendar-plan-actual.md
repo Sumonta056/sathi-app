@@ -2,7 +2,7 @@
 
 Status: design approved on 2026-11-18. Not started.
 
-Design (approved, real data 14–20 Nov 2026): https://claude.ai/artifact/QpmNuNugfzU3GCvNQRG79d
+Design (approved, real data 14–20 Nov 2026): an old canvas (removed; see the Sathi design canvas)
 
 Earlier steps, already on `main` (3acb272): phase 24 Track A and Track B, then option A (group short runs, trim, narrow-lane chip) and the covered-block fixes. This phase replaces the Day and Week grid look of phase 24 and option A. Month does not change.
 
@@ -68,7 +68,7 @@ Keep the phase 24 hover card (open 0.35 s, close 0.2 s, one `Task.sleep`, right 
 - A block with "+N" lists the hidden items under "Also here"; a click on a row does what a click on that item does.
 - Times and lengths in the card use the rounded-once values.
 
-## B5. To-dos (answered 2026-11-18: option A, mockup https://claude.ai/artifact/5qcmvor46ZBi7F6sQ2B3ub)
+## B5. To-dos (answered 2026-11-18: option A, mockup an old canvas (removed; see the Sathi design canvas))
 
 Approved: a to-do with a due time shows in the **Plan** half as the phase 24 pill on its dashed due line; a date-only to-do stays in the all-day row.  The pill takes no lane and never moves a block.
 

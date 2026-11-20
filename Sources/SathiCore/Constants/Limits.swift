@@ -72,7 +72,9 @@ package enum Limits {
     package static let activityLengths = [15, 30, 60]
     package static let askOffsets = [0, 5, 15]
     package static let recentMax = 10
-    package static let recentShown = 6
+    package static let recentKeys = 9
+    package static let recentSearchMonths = 3
+    package static let recentSearchMax = 200
     package static let promptCalendarsShown = 5
     package static let trackerAskChips = [10, 15, 20, 30, 60]
     package static let idleChips = [10, 20, 30, 60]
