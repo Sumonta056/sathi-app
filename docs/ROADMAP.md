@@ -14,7 +14,7 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 
 - [ ] User: `./scripts/perf.sh --windows` in Terminal on the current `main` (open since phase 7)
 - [ ] `./scripts/perf.sh` on the installed `main` build (open since phase 17)
-- [ ] `ui-verifier` visual check: gym, breathing, quick reminder, Dashboard (`docs/design/phase-26-*.png`)
+- [ ] `ui-verifier` visual check against the Sathi design canvas, after its artboards are drawn
 - [ ] Hand test, activity tracker: real `EKEventStoreChanged`, `ical://ekevent` link, manual merge with real calendar events
 - [ ] Hand test, main window: strip drag and zoom across displays, tile then move, prompt drag across displays
 - [ ] Hand test, To-dos: install, link click, board drag
@@ -26,8 +26,8 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 
 | Phase | Merged | What | Spec |
 |---|---|---|---|
-| 0–7 | 2026-10-25 (v2.0) | Habit-agnostic core, file storage, Shanti, reports and export, Night UI redesign, Claude setup, tolerant decoding | `docs/specs/archive/` |
-| 8 | 2026-10-27 | Gym (Shokti) | `docs/specs/archive/gym-shokti-design.md` |
+| 0–7 | 2026-10-25 (v2.0) | Habit-agnostic core, file storage, Shanti, reports and export, Night UI redesign, Claude setup, tolerant decoding | `docs/specs/` |
+| 8 | 2026-10-27 | Gym (Shokti) | `docs/specs/gym-shokti-design.md` |
 | 9 | 2026-10-27 | Days off | rules only |
 | — | 2026-10-27 | Strict level for every buddy, snooze limit | rules only |
 | 10 | 2026-10-28 | Reading list | `docs/specs/phase-10-reading-list.md` |
@@ -35,10 +35,10 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 | 12 | 2026-10-30 | Quick reminder | `docs/specs/phase-12-quick-reminder.md` |
 | 13 | 2026-11-04 (v3.0.0) | Time blocks | `docs/specs/phase-13-time-blocks.md` |
 | 14 | 2026-11-04 | Menu glance list | `docs/specs/phase-14-menu-glance-list.md` |
-| 15 | 2026-11-07 | Breathing redesign, Figtree font | `docs/specs/phase-15-breathing.md` |
+| 15 | 2026-11-07 | Breathing redesign, Figtree in the breathing card | `docs/specs/phase-15-breathing.md` |
 | 16 | 2026-11-07 | Gym minutes goal | `docs/specs/phase-16-gym-minutes.md` |
 | — | 2026-11-08 | Goal met stops every buddy for the day | rules only |
-| 17 | 2026-11-12 | Daily activity tracker, popup redesign (ADR 0001) | `docs/specs/phase-17-activity-tracker.md`, `phase-17-popup-redesign.md` |
+| 17 | 2026-11-12 | Daily activity tracker, popup redesign | `docs/specs/phase-17-activity-tracker.md`, `phase-17-popup-redesign.md` |
 | 18–20 | 2026-11-12 | Main window, quick panel, one activity prompt, ranges, window v2, Activities polish | `docs/specs/phase-18-app-window.md`, `phase-19-window-v2.md`, `phase-20-activities-polish.md` |
 | 21 | 2026-11-14 | Calendar page and manual merge | `docs/specs/phase-21-calendar-page.md` |
 | 22 | 2026-11-15 | Main window fit, narrow layout, prompt fix | `docs/specs/phase-22-window-fit.md` |
@@ -50,7 +50,7 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 
 ## Later
 
-- Remove time blocks; the activity tracker replaces them (ADR 0001)
+- Remove time blocks; the activity tracker replaces them (decision 2026-11-09). Move saved time block data into the activity log, or keep it readable (`.claude/rules/storage.md`)
 - Days off: a lock or Nudgy bubble that shows at 23:58 stays after midnight into a day off (only a settings change closes it, rule 11). Close it at the first tick of a new day if users notice
 - 6b: `RawJSON` stores numbers as `Double`; integers above 2^53 and `-0.0` are not written back exactly
 - 6b: a written month file lists known events first, then unknown events (not sorted by date; Sathi sorts on read)
@@ -102,8 +102,8 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 | 2026-10-25 | 5h: the Reports Export menu is removed (save panel wakeups). Memory budget: < 40 MB fresh idle, < 50 MB after a window. Swift Charts stays. |
 | 2026-10-25 | Fix: on macOS 27 every reminder panel was 0×0 (`NSHostingView.fittingSize` after `sizingOptions = []`), so no reminder was visible. Buddies are now independent: each has its own reminder, snooze, ignore timer, and session; no queue. Corner panels stack top-right on the display with the mouse. |
 | 2026-10-27 | Every buddy may use Gentle, Nudgy, or Strict, and each keeps its own level. At Strict any buddy locks after 2 snoozes. Each buddy has a "Show a close button" switch, on by default; a close is a normal snooze. |
-| 2026-11-07 | Font: Figtree (bundled, `Figtree-Variable.ttf`, OFL) with an SF Rounded fallback. |
-| 2026-11-09 | Daily activity tracker (phase 17): separate from time blocks first, replaces them later (ADR 0001). Off by default. Prompts never go away by themselves. Scheduled prompts sit in the corner and never take the keyboard; the center panel opens only from the shortcut, the menu, or after Away. Raw activities are saved per month; reports are built on demand. |
+| 2026-11-07 | Font: SF Rounded (system) on every screen. Figtree (bundled, `Figtree-Variable.ttf`, OFL) only in the breathing card. |
+| 2026-11-09 | Daily activity tracker (phase 17): separate from time blocks first, replaces them later. Two work logs that do not know about each other give 2 half pictures of 1 day; the tracker ships first so the user keeps a working tool. While a time block runs, the tracker does not ask, and its log shows the block as a read-only activity. Off by default. Prompts never go away by themselves. Scheduled prompts sit in the corner and never take the keyboard; the center panel opens only from the shortcut, the menu, or after Away. Raw activities are saved per month; reports are built on demand. |
 | 2026-11-11 | Phase 18: one main window replaces the Settings and Reports windows; Dock icon only while it is open; the menu panel becomes a short quick panel; the 5 tracker prompts become 1 activity prompt; Reports and Activities get Day / Week / Month ranges with compare. No saved-data change. |
 | 2026-11-15 | Phase 22: the Main window relies on macOS tiling (no own snap); pages use a narrow layout below 900 px wide. The activity prompt has one size, 1040×720, with no scroll, and a native drag. No saved-data change. |
 | 2026-11-18 | Phase 24: calendar events come first; an event ask shows on top of other tracker pop-ups and during busy states, and only Away and a lock make it wait. The Calendar Week side panel has its own saved choice (`sidePanelShownWeek`, default hidden). The hour height is 60 pt in all views. |

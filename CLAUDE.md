@@ -2,7 +2,9 @@
 
 Sathi is a macOS menu bar app (macOS 13+, Swift 5.9 tools, SwiftUI + AppKit). Four buddies remind the user to drink water (Fota), read (Boi), meditate (Shanti), and go to the gym (Shokti). The app also has a Dashboard, an activity tracker, a Calendar page, To-dos (Apple Reminders), quick reminders, time blocks, and a 10 PM day summary.
 
-Read `docs/PRODUCT.md` before you change user-visible behaviour. It describes each screen and feature.
+Sources of truth: the code, `.claude/rules/business-logic.md` (rules), `docs/PRODUCT.md` (what each screen and feature does; read it before you change user-visible behaviour), and the Sathi design canvas https://claude.ai/artifact/1WKcjNjcM5UwAjwNgKKgii (how each screen looks).
+
+`docs/specs/` holds the plans of past phases. They are history: not a source of truth and not guidelines. Where a spec and the sources above differ, the sources win.
 
 ## Commands
 
@@ -53,7 +55,7 @@ Tests/
   SathiTestSupport/  EngineHarness, FakeClock, in-memory stores, spies, fixtures
   SathiCoreTests/    Swift Testing unit tests for every Core module
   SathiUITests/      ViewInspector tests for views + engine interaction
-docs/              PRODUCT.md, ROADMAP.md, specs/ (one per phase), design/ (reference PNGs)
+docs/              PRODUCT.md, ROADMAP.md, specs/ (past phase plans, history only)
 site/              GitHub Pages website
 .github/workflows/ ci.yml (lint, test, site check), pages.yml, release.yml (tag → DMG)
 ```

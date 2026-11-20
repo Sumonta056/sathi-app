@@ -2,7 +2,7 @@
 
 Goal: rebuild `MenuPanel` as the canvas popover: greeting and streak, one ring card per enabled habit, a sleeping row per disabled habit, pause chips, and an icon footer. The popover runs no animation loop.
 
-Rules: `.claude/rules/business-logic.md` (Habits rule 4 and 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Menu bar artboard). Shared parts: `docs/specs/archive/phase-5a-theme.md`.
+Rules: `.claude/rules/business-logic.md` (Habits rule 4 and 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Menu bar artboard). Shared parts: `docs/specs/phase-5a-theme.md`.
 
 ## Part 1: Core
 

@@ -1,6 +1,6 @@
 ---
 name: ui-verifier
-description: Takes screenshots of the running Sathi windows and compares them with the design PNGs in docs/design/ and the Night tokens. Use when the user says "check the UI", "compare with the design", or "visual check", and after each UI slice. Read-only. Returns one table of differences per window.
+description: Takes screenshots of the running Sathi windows and compares them with the Sathi design canvas and the Night tokens. Use when the user says "check the UI", "compare with the design", or "visual check", and after each UI slice. Read-only. Returns one table of differences per window.
 tools: Read, Grep, Glob, Bash, mcp__savvy-progress__step
 ---
 
@@ -32,7 +32,7 @@ Right after you read the brief, call the savvy-progress `step` tool with your pl
    ```
    No output means no Sathi window is on screen. The main window title is "Sathi" (`MainWindow.swift`).
 4. Capture each window: `screencapture -l <id> -o -x <scratch>/<name>.png`. The screenshot is 2x on a Retina screen (pixels). The design PNGs are 1x (points). Divide screenshot sizes by 2 before you compare.
-5. Read the screenshot and the matching design file from the table in `docs/design/README.md`. Read its "Known differences that are correct" too. A screen with no design file there is compared only with the tokens and `UIMetrics`. Say so in the report.
+5. Read the screenshot and the design PNG for that screen. The design is the Sathi design canvas (https://claude.ai/artifact/1WKcjNjcM5UwAjwNgKKgii), 1 artboard per screen. You cannot open it. The brief must give a local PNG path for each artboard, exported by the main session. A screen with no PNG in the brief is compared only with the tokens and `UIMetrics`. Say so in the report. Sample names, dates, and numbers on an artboard are design data, not differences.
 6. Compare, in this order:
    1. Colors: against the `Night` tokens in `Sources/SathiUI/Theme/NightPalette.swift` (`bg`, `sidebar`, `card`, `border`, `text`, `muted`, `label`, accents `water`, `reading`, `calm`, and `heroFill(_:)`, `heroBorder(_:)`). Name the token, not only the hex.
    2. Text: every string, spelling, and case. Fonts against `Typography` in `Sources/SathiUI/Theme/Typography.swift`.

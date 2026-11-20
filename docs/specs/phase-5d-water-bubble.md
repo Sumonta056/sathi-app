@@ -2,7 +2,7 @@
 
 Goal: rebuild the water reminder bubble and the water thank-you card in the Night theme, as on the canvas. Reading and Meditation bubbles keep the old look until 5e and 5f.
 
-Rules: `.claude/rules/business-logic.md` (no rule changes). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Water bubble artboard). Shared parts: `docs/specs/archive/phase-5a-theme.md`.
+Rules: `.claude/rules/business-logic.md` (no rule changes). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Water bubble artboard). Shared parts: `docs/specs/phase-5a-theme.md`.
 
 User decisions (2026-10-25):
 

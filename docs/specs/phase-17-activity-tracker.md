@@ -2,7 +2,7 @@
 
 Phase 18 replaces the prompt layouts (rules 12, 13, 15–19, 44 places, 47 chips) with the one activity prompt: `docs/specs/phase-18-app-window.md` rules 41–54.
 
-Sathi asks the user at set times what they are doing now. One answer is 1 click or a short text. Sathi keeps the answers for each day, shows the day and the month in Reports, and can write each activity to a calendar. In the long term the tracker replaces time blocks (`docs/adr/0001-activity-tracker-replaces-time-blocks.md`).
+Sathi asks the user at set times what they are doing now. One answer is 1 click or a short text. Sathi keeps the answers for each day, shows the day and the month in Reports, and can write each activity to a calendar. In the long term the tracker replaces time blocks (ROADMAP decision 2026-11-09).
 
 Design (screens and flow): https://claude.ai/artifact/YHqbbEbFiGvqgdGVHSzMjU (tabs Flow, Prompts, End of day, Report · Day, Report · Month, Settings). First canvas: https://claude.ai/artifact/AG2GNswCL7A9nvF3dqimHw.
 Terms: `GLOSSARY.md` (Daily activity tracker, Activity, Expected length, Activity prompt, Away, Not logged).
@@ -243,5 +243,5 @@ No repeating timer. `upcomingDeadlines()` adds the next ask time, the next A tim
 ## Later (tracker phase 2)
 
 - Week view.
-- Remove time blocks and move their data (ADR 0001).
+- Remove time blocks and move their data (ROADMAP decision 2026-11-09).
 - Edit many items at once (split, merge).
