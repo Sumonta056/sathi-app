@@ -1,35 +1,22 @@
 # Design reference
 
-These PNG files are the Sathi 2.0 design. The `ui-verifier` agent compares the running app with them.
+The `ui-verifier` agent compares the running app with these files. Each file is the newest approved design for its screen. When a phase changes a screen, replace its file here and delete the old one.
 
-Source: the design canvas https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (version `1792854480-0aad`).
-Rendered: 2026-10-25, at 1x, in the first state of each artboard, with animations stopped.
+| File | Screen | Code |
+|---|---|---|
+| `phase-26-day.png` | Main window, Dashboard, Day, All buddies (1440 px wide) | `Features/Dashboard/`, `Features/Today/` |
+| `phase-26-week.png` | Main window, Dashboard, Week, All buddies | `Features/Dashboard/`, `Features/Reports/` |
+| `phase-26-week-buddy.png` | Main window, Dashboard, Week, 1 buddy tab | `Features/Dashboard/`, `Features/Reports/` |
+| `phase-19/Activities.dc.html` | Main window, Activities page | `Features/Reports/Activities/` |
+| `phase-18/Settings.dc.html` | Main window, Settings pages (1200×760) | `Features/Settings/` |
+| `phase-18/QuickPanel.dc.html` | Menu bar quick panel | `Features/MenuBar/` |
 
-| File | Artboard | Size (pt) | Shows |
-|---|---|---|---|
-| `settings.png` | `Main.dc.html` | 860×620 | Settings window, Water tab |
-| `reports.png` | `Stats.dc.html` | 860×620 | Reports window, Week, Water selected |
-| `menu-bar.png` | `MenuBar.dc.html` | 380×560 | Menu bar popover, not paused |
-| `water-bubble.png` | `WaterBubble.dc.html` | 440×470 | Water bubble, before a log |
-| `reading-corner.png` | `ReadingToast.dc.html` | 720×450 | Reading corner popup on a sample desktop |
-| `meditation.png` | `MeditateBubble.dc.html` | 400×500 | Meditation invite, before "Breathe with me" |
+The `.dc.html` files are design canvas artboards. Read them as text for colors, text, and sizes. To see them, serve the folder with `python3 -m http.server` and open them in Chrome.
 
 ## Known differences that are correct
 
-The app follows the decisions in `docs/ROADMAP.md`, not the canvas, where they differ:
+The app follows `docs/ROADMAP.md` and `.claude/rules/business-logic.md` where they differ from a design file:
 
-1. The font is SF Rounded, not Nunito.
-2. The Reports window has no Export button (removed in 5h).
-3. `faint` text is `#7784A0`, not `#6F7C97` (contrast).
-4. The sample names, dates, and numbers are design data.
-
-## Render again
-
-When the canvas changes, render the files again:
-
-1. Save the artboard files and `artifact-type/dc-runtime.js` from the artifact (Artifact tool, `read` with `paths`).
-2. Copy `dc-runtime.js` next to the artboards as `support.js`.
-3. Serve the folder with `python3 -m http.server` and open each `.dc.html` in Chrome.
-4. Stop animations with a style `*{animation:none!important;transition:none!important}`.
-5. Take a screenshot at 860×620 and crop it from the top-left corner to the artboard size.
-6. Update the version and date above.
+1. `faint` text is `#7784A0`, not `#6F7C97` (contrast).
+2. The sample names, dates, and numbers are design data.
+3. Screens without a file here (buddy popups, lock, tracker prompts, Calendar page, To-dos) are compared with the `Night` tokens and `UIMetrics` only.

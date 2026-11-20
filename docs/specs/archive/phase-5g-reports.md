@@ -4,7 +4,7 @@
 
 Goal: build the canvas Reports artboard as its own 860×620 window. Day/Week/Month segment, one tile per habit, a bar chart with a dashed goal line, a month streak calendar, three facts, and an Export menu (CSV, PDF, JSON). Export asks for the file first, builds CSV and JSON off the main actor, and shows an error when it fails.
 
-Rules: `.claude/rules/business-logic.md` (Stats and reports 1–11). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Reports artboard, `project/Stats.dc.html`). Core report API: `docs/specs/phase-4-reports.md`.
+Rules: `.claude/rules/business-logic.md` (Stats and reports 1–11). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Reports artboard, `project/Stats.dc.html`). Core report API: `docs/specs/archive/phase-4-reports.md`.
 
 Out of scope: deleting the old `Palette` (slice 5g2), the back arrow of the canvas (Reports is its own window with a close button).
 

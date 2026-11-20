@@ -2,7 +2,7 @@
 
 Goal: when `ReadingPrefs.reminderStyle == .corner` (the default), the reading reminder, the reading session, and the reading thank-you show in a small panel in the top-right corner that never takes focus. With `.focus`, everything stays as today (legacy bubble, centered `SessionView`, legacy celebration).
 
-Rules: `.claude/rules/business-logic.md` (Escalation rule 2 and its sub-points, Schedules rule 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Reading corner popup artboard). Theme: `docs/specs/phase-5a-theme.md`. Card style: `docs/specs/phase-5d-water-bubble.md`.
+Rules: `.claude/rules/business-logic.md` (Escalation rule 2 and its sub-points, Schedules rule 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Reading corner popup artboard). Theme: `docs/specs/archive/phase-5a-theme.md`. Card style: `docs/specs/archive/phase-5d-water-bubble.md`.
 
 User decisions (2026-10-25):
 

@@ -30,27 +30,14 @@ Right after you read the brief, call the savvy-progress `step` tool with your pl
    ```
    swift -e 'import CoreGraphics; import Foundation; let o = CommandLine.arguments.dropFirst().last ?? "Sathi"; for w in (CGWindowListCopyWindowInfo([.optionOnScreenOnly, .excludeDesktopElements], kCGNullWindowID) as? [[String: Any]] ?? []) where w["kCGWindowOwnerName"] as? String == o { let b = w["kCGWindowBounds"] as? [String: Any] ?? [:]; let n = w["kCGWindowName"] as? String ?? ""; print(w["kCGWindowNumber"]!, w["kCGWindowLayer"]!, "\(b["Width"]!)x\(b["Height"]!)", n.isEmpty ? "-" : n) }' Sathi
    ```
-   No output means no Sathi window is on screen. The titles are "Sathi Settings" (`SettingsWindow.swift`) and "Sathi Reports" (`ReportsWindow.swift`).
+   No output means no Sathi window is on screen. The main window title is "Sathi" (`MainWindow.swift`).
 4. Capture each window: `screencapture -l <id> -o -x <scratch>/<name>.png`. The screenshot is 2x on a Retina screen (pixels). The design PNGs are 1x (points). Divide screenshot sizes by 2 before you compare.
-5. Read the screenshot and the matching design file:
-
-   | Window | Design file | Code |
-   |---|---|---|
-   | Settings | `docs/design/settings.png` | `Features/Settings/`, `Features/Water/`, `Features/Reading/`, `Features/Meditation/` |
-   | Reports | `docs/design/reports.png` | `Features/Reports/` |
-   | Menu bar panel | `docs/design/menu-bar.png` | `Features/MenuBar/` |
-   | Water bubble | `docs/design/water-bubble.png` | `Features/Bubble/` |
-   | Reading corner popup | `docs/design/reading-corner.png` | `Features/Reading/ReadingInvite.swift` (style: `CornerCard.swift`) |
-   | Meditation | `docs/design/meditation.png` | `Features/Meditation/` |
-
-   `reading-corner.png` is a 720×450 desktop scene. The popup is the 330-point card (`cornerWidth`) in its top-right corner. Compare only that card.
-
-   If a design file is missing, say so and compare only with the tokens.
+5. Read the screenshot and the matching design file from the table in `docs/design/README.md`. Read its "Known differences that are correct" too. A screen with no design file there is compared only with the tokens and `UIMetrics`. Say so in the report.
 6. Compare, in this order:
    1. Colors: against the `Night` tokens in `Sources/SathiUI/Theme/NightPalette.swift` (`bg`, `sidebar`, `card`, `border`, `text`, `muted`, `label`, accents `water`, `reading`, `calm`, and `heroFill(_:)`, `heroBorder(_:)`). Name the token, not only the hex.
    2. Text: every string, spelling, and case. Fonts against `Typography` in `Sources/SathiUI/Theme/Typography.swift`.
    3. Layout: order of sections, alignment, spacing.
-   4. Sizes: against `UIMetrics` in `Sources/SathiUI/Constants/` (for example `settingsSize`, `reportsSize`, `menuWidth`, `waterBubbleWidth`, `cornerWidth`, `calmCardWidth`, `breathCircleSize`). Compare the window size from step 3 with the constant.
+   4. Sizes: against `UIMetrics` in `Sources/SathiUI/Constants/` (for example `waterBubbleWidth`, `cornerWidth`, `calmCardWidth`). Compare the window size from step 3 with the constant.
 7. For each difference, find the view file with `Grep` and give `file:line`.
 
 ## Severity

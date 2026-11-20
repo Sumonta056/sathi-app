@@ -2,7 +2,7 @@
 
 Goal: replace the old `Form` settings with the canvas design: an 860×620 dark window with a sidebar and one tab per buddy. Two small Core additions back it: reading weekdays and the reading reminder style. Strictness labels change to Gentle / Nudgy / Strict.
 
-Rules: `.claude/rules/business-logic.md` (Schedules rule 8, Escalation rule 2 and 4). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Settings artboard). Shared parts: `docs/specs/phase-5a-theme.md`.
+Rules: `.claude/rules/business-logic.md` (Schedules rule 8, Escalation rule 2 and 4). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Settings artboard). Shared parts: `docs/specs/archive/phase-5a-theme.md`.
 
 ## Part 1: Core
 

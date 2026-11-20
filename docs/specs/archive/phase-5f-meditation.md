@@ -2,7 +2,7 @@
 
 Goal: rebuild the meditation reminder, the meditation session, and the meditation thank-you in the Night theme, as on the canvas, and redraw Shanti.
 
-Rules: `.claude/rules/business-logic.md` (Escalation rule 5, Schedules rule 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Meditation artboard). Theme: `docs/specs/phase-5a-theme.md`. Patterns to reuse: `docs/specs/phase-5d-water-bubble.md` (`BobbingBuddy`, card), `docs/specs/phase-5e-reading-corner.md` (`snoozeShortLabel`, silent wiggle).
+Rules: `.claude/rules/business-logic.md` (Escalation rule 5, Schedules rule 6). Design: https://claude.ai/artifact/AgF243uMtC5H8ySBfdXx6e (Meditation artboard). Theme: `docs/specs/archive/phase-5a-theme.md`. Patterns to reuse: `docs/specs/archive/phase-5d-water-bubble.md` (`BobbingBuddy`, card), `docs/specs/archive/phase-5e-reading-corner.md` (`snoozeShortLabel`, silent wiggle).
 
 User decisions (2026-10-25):
 
