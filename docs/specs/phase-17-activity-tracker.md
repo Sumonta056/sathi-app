@@ -4,7 +4,7 @@ Phase 18 replaces the prompt layouts (rules 12, 13, 15–19, 44 places, 47 chips
 
 Sathi asks the user at set times what they are doing now. One answer is 1 click or a short text. Sathi keeps the answers for each day, shows the day and the month in Reports, and can write each activity to a calendar. In the long term the tracker replaces time blocks (ROADMAP decision 2026-11-09).
 
-Design (screens and flow): https://claude.ai/artifact/YHqbbEbFiGvqgdGVHSzMjU (tabs Flow, Prompts, End of day, Report · Day, Report · Month, Settings). First canvas: https://claude.ai/artifact/AG2GNswCL7A9nvF3dqimHw.
+Design (screens and flow): an old canvas (removed; see the Sathi design canvas) (tabs Flow, Prompts, End of day, Report · Day, Report · Month, Settings). First canvas: an old canvas (removed; see the Sathi design canvas).
 Terms: `GLOSSARY.md` (Daily activity tracker, Activity, Expected length, Activity prompt, Away, Not logged).
 
 ## Why

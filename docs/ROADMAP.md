@@ -27,7 +27,7 @@ Work that is merged to `main` but not checked by hand or shown on the website.
 | Phase | Merged | What | Spec |
 |---|---|---|---|
 | 0–7 | 2026-10-25 (v2.0) | Habit-agnostic core, file storage, Shanti, reports and export, Night UI redesign, Claude setup, tolerant decoding | `docs/specs/` |
-| 8 | 2026-10-27 | Gym (Shokti) | `docs/specs/gym-shokti-design.md` |
+| 8 | 2026-10-27 | Gym (Shokti) | `docs/specs/phase-1-gym-shokti-design.md` |
 | 9 | 2026-10-27 | Days off | rules only |
 | — | 2026-10-27 | Strict level for every buddy, snooze limit | rules only |
 | 10 | 2026-10-28 | Reading list | `docs/specs/phase-10-reading-list.md` |

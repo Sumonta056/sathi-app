@@ -2,7 +2,7 @@
 
 Terms: `GLOSSARY.md` (Gym goal, Session length, Session count, Workout idea).
 Rules: `.claude/rules/business-logic.md` (Words: Goal; Schedules: Gym row, rule 3; Habits rules 12–14; Escalation rule 7).
-Design reference: the "FINAL ·" boards on the design canvas https://claude.ai/artifact/CX9q1RKq48qzNFpxjPQi4J.
+Design reference: the "FINAL ·" boards on the design canvas an old canvas (removed; see the Sathi design canvas).
 
 ## Global Constraints
 

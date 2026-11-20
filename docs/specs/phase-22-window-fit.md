@@ -2,7 +2,7 @@
 
 Status: plan approved 2026-11-15. No code yet, except commit `add07bb` (the earlier prompt work moved from `main`).
 
-Design canvas (mockups): https://claude.ai/artifact/A6Whdb8gHxFnqC4Ub6Xe4z
+Design canvas (mockups): an old canvas (removed; see the Sathi design canvas)
 - Row 1 "Default views": `Default` (Main window filling a 1440×900 screen, wide layout) and `Popup` (activity prompt 1040×720, no scroll).
 - Row 2 "narrow layout": Today, Activities (edit drawer), Calendar (floating Stats panel), Reports (stacked), all at 720 px.
 
