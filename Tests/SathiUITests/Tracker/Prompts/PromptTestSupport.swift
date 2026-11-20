@@ -30,6 +30,10 @@ enum Prompt {
         return c
     }
 
+    static func bodyScrolls(_ sut: InspectableView<some BaseViewType>) -> [InspectableView<ViewType.ScrollView>] {
+        sut.findAll(ViewType.ScrollView.self).filter { (try? $0.accessibilityIdentifier()) != "prompt.recentList" }
+    }
+
     static func state(
         _ kind: PromptKind,
         calls: PromptCalls = PromptCalls(),

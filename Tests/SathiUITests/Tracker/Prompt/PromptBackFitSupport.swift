@@ -78,8 +78,17 @@ enum BackFit {
     }
 
     static func scrollView(_ v: NSView) -> NSScrollView? {
-        if let s = v as? NSScrollView { return s }
+        if let s = v as? NSScrollView, isBodyScroll(s) { return s }
         return v.subviews.lazy.compactMap { scrollView($0) }.first
+    }
+
+    static func recentListScroll(_ v: NSView) -> NSScrollView? {
+        if let s = v as? NSScrollView, !isBodyScroll(s) { return s }
+        return v.subviews.lazy.compactMap { recentListScroll($0) }.first
+    }
+
+    static func isBodyScroll(_ s: NSScrollView) -> Bool {
+        s.frame.width > UIMetrics.promptPaneWidth
     }
 
     static func scrollBarHidden(_ s: NSScrollView) -> Bool {

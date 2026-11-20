@@ -6,13 +6,20 @@ struct PromptRecentPane: View {
     let state: TrackerPromptState
 
     var body: some View {
+        let rows = items
         VStack(alignment: .leading, spacing: UIMetrics.promptPaneGap) {
             head
-            ForEach(Array(shown.enumerated()), id: \.offset) { index, item in
-                PromptRecentCard(item: item, index: index, filled: model.draft.text == item.text) { pick(item) }
+            if model.recentSearching { count(rows.count) }
+            ScrollView(.vertical) {
+                LazyVStack(alignment: .leading, spacing: UIMetrics.promptPaneGap) {
+                    ForEach(Array(rows.enumerated()), id: \.element.id) { index, item in
+                        PromptRecentCard(item: item, index: index, filled: model.draft.text == item.text) { pick(item) }
+                    }
+                    if model.recentSearching, rows.isEmpty { noMatch }
+                }
             }
-            Spacer(minLength: 0)
-            if !model.showsAll, items.count > Limits.recentShown { showAll }
+            .scrollIndicators(.never)
+            .accessibilityIdentifier("prompt.recentList")
         }
         .padding(UIMetrics.promptPanePadding)
         .frame(width: UIMetrics.promptPaneWidth, alignment: .topLeading)
@@ -21,13 +28,11 @@ struct PromptRecentPane: View {
     }
 
     private var items: [PromptRecentItem] {
-        let event = state.runningEvent.map { PromptRecentItem(event: $0, calendar: state.calendar) }
-        let recents = state.recents.prefix(Limits.recentMax).map { PromptRecentItem(recent: $0, categories: state.categories) }
-        return (event.map { [$0] } ?? []) + recents
-    }
-
-    private var shown: [PromptRecentItem] {
-        Array(items.prefix(model.showsAll ? items.count : Limits.recentShown))
+        let event = state.runningEvent
+            .flatMap { RecentSearch.matches(model.recentQuery, text: $0.title, category: nil) ? $0 : nil }
+            .map { PromptRecentItem(event: $0, calendar: state.calendar) }
+        let recents = model.recentSearching ? model.recentMatches : Array(state.recents.prefix(Limits.recentMax))
+        return (event.map { [$0] } ?? []) + recents.map { PromptRecentItem(recent: $0, categories: state.categories) }
     }
 
     private func pick(_ item: PromptRecentItem) {
@@ -38,34 +43,35 @@ struct PromptRecentPane: View {
     }
 
     private var head: some View {
-        HStack {
+        HStack(spacing: UIMetrics.promptTagGap) {
             Text(verbatim: Copywriter.activityPromptRecentLabel)
                 .font(Typography.tracker(UIMetrics.promptTagFont, .bold))
                 .tracking(UIMetrics.promptTagTracking)
                 .foregroundStyle(Night.label)
-            Spacer(minLength: 0)
-            Text(verbatim: Copywriter.activityPromptTapToFill)
-                .font(Typography.tracker(UIMetrics.promptTagFont, .medium))
-                .foregroundStyle(Night.faint)
+            PromptRecentSearch(model: model) { if let first = items.first { pick(first) } }
         }
         .padding(UIMetrics.promptPaneHeadPadding)
     }
 
-    private var showAll: some View {
-        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptShowAllRadius, style: .continuous)
-        return Button { model.showsAll = true } label: {
-            Text(verbatim: Copywriter.activityPromptShowAll(min(state.recents.count, Limits.recentMax)))
-                .font(Typography.tracker(UIMetrics.promptRowFont, .medium))
-                .foregroundStyle(Night.promptSecondary)
-                .frame(maxWidth: .infinity)
-                .frame(height: UIMetrics.promptShowAllHeight)
-                .overlay(shape.strokeBorder(
-                    Night.promptDim,
-                    style: StrokeStyle(lineWidth: UIMetrics.promptBorder, dash: UIMetrics.promptShowAllDash)
-                ))
-                .contentShape(shape)
-                .accessibilityIdentifier("prompt.showAll")
+    private func count(_ n: Int) -> some View {
+        Text(verbatim: Copywriter.activityPromptMatches(n))
+            .font(Typography.tracker(UIMetrics.promptTagFont, .medium))
+            .foregroundStyle(Night.faint)
+            .padding(.horizontal, UIMetrics.promptPaneHeadPadding.leading)
+            .accessibilityIdentifier("prompt.recentCount")
+    }
+
+    private var noMatch: some View {
+        VStack(spacing: UIMetrics.promptNoMatchGap) {
+            Text(verbatim: Copywriter.activityPromptNoMatch)
+                .font(Typography.tracker(UIMetrics.promptNoMatchFont, .semibold))
+                .foregroundStyle(Night.text)
+            Text(verbatim: Copywriter.activityPromptNoMatchDetail)
+                .font(Typography.tracker(UIMetrics.promptCardDetailFont, .medium))
+                .foregroundStyle(Night.faint)
         }
-        .buttonStyle(TrackerPressStyle())
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, UIMetrics.promptNoMatchPadding)
+        .accessibilityIdentifier("prompt.recentNoMatch")
     }
 }

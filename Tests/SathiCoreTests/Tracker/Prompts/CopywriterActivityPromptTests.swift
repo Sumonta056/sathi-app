@@ -8,7 +8,6 @@ struct CopywriterActivityPromptTests {
     private typealias Fix = PromptFixture
 
     @Test func bodyWordsMatchTheSpec() {
-        #expect(Copywriter.activityPromptShowAll(8) == "Show all 8")
         #expect(Copywriter.activityPromptField == "Type what you do, or tap a card on the left")
         #expect(Copywriter.activityPromptAddPlace == "+ Place")
         #expect(Copywriter.activityPromptReallyStarted == "It really started at")
@@ -17,7 +16,7 @@ struct CopywriterActivityPromptTests {
 
     @Test func paneAndRowWordsMatchTheSpec() {
         #expect(Copywriter.activityPromptRecentLabel == "RECENT")
-        #expect(Copywriter.activityPromptTapToFill == "tap to fill")
+        #expect(Copywriter.activityPromptSearch == "Search")
         #expect(Copywriter.activityPromptQuiet == "Quiet")
         #expect(Copywriter.activityPromptAllowCalendar == "Allow calendar access")
         #expect(Copywriter.activityPromptKey(1) == "⌘1")
@@ -30,9 +29,18 @@ struct CopywriterActivityPromptTests {
         #expect(Copywriter.activityPromptRecentDetail(category: nil, length: 1800) == "No category · last 30 min")
     }
 
-    @Test func theRecentPaneShowsSixOfTheLastTen() {
-        #expect(Limits.recentShown == 6)
+    @Test func theRecentPaneShowsTheLastTenAndSearchesThreeMonths() {
         #expect(Limits.recentMax == 10)
+        #expect(Limits.recentKeys == 9)
+        #expect(Limits.recentSearchMonths == 3)
+        #expect(Limits.recentSearchMax == 200)
+    }
+
+    @Test func searchWordsMatchTheSpec() {
+        #expect(Copywriter.activityPromptNoMatch == "No match")
+        #expect(Copywriter.activityPromptNoMatchDetail == "Nothing in the last 3 months.")
+        #expect(Copywriter.activityPromptMatches(1) == "1 match · last 3 months")
+        #expect(Copywriter.activityPromptMatches(5) == "5 matches · last 3 months")
     }
 
     @Test func startedLinkSaysNowOrTheTime() {

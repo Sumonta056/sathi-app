@@ -22,6 +22,7 @@ package struct TrackerPromptActions {
     package var startTodo: @MainActor (String, ActivityDraft, Date?) -> Bool = { _, _, _ in false }
     package var doneTodo: @MainActor (String) -> Void = { _ in }
     package var markTodoDone: @MainActor (Bool) -> Void = { _ in }
+    package var recentPool: @MainActor () -> [RecentActivity] = { [] }
 
     package init() {}
 }

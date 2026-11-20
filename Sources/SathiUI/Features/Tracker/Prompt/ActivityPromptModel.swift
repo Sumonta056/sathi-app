@@ -6,7 +6,11 @@ final class ActivityPromptModel: ObservableObject {
     @Published var draft: ActivityDraft
     @Published var started: Date?
     @Published var showsStarted = false
-    @Published var showsAll = false
+    @Published var recentQuery = "" {
+        didSet { loadRecentPool() }
+    }
+
+    @Published var searchEditing = false
     @Published var showsAllCalendars = false
     @Published var calendars: TrackerCalendarInfo
     @Published var awayOn = false
@@ -18,6 +22,8 @@ final class ActivityPromptModel: ObservableObject {
     private let nowChoice: Date?
     private let allowsAway: Bool
     var answered = false
+    private var recentPool: [RecentActivity]?
+    private let readRecentPool: @MainActor () -> [RecentActivity]
     private var asking = false
 
     init(_ state: TrackerPromptState) {
@@ -33,6 +39,7 @@ final class ActivityPromptModel: ObservableObject {
         calendars = TrackerCalendarInfo(access: state.calendarAccess, calendars: state.calendars, defaultID: state.defaultCalendarID)
         places = PromptWhereForm(state)
         todoID = firstTodo?.id
+        readRecentPool = state.actions.recentPool
     }
 
     var switchAt: Date? {
@@ -42,6 +49,8 @@ final class ActivityPromptModel: ObservableObject {
     func carry(from old: ActivityPromptModel) {
         draft.text = old.draft.text
         draft.category = old.draft.category
+        recentPool = old.recentPool
+        recentQuery = old.recentQuery
         if let id = old.todoID { todoID = id }
         guard allowsAway else { return }
         awayOn = old.awayOn
@@ -72,6 +81,19 @@ final class ActivityPromptModel: ObservableObject {
             guard let answer = await ask() else { return }
             calendars = answer
         }
+    }
+
+    var recentSearching: Bool {
+        !RecentSearch.isBlank(recentQuery)
+    }
+
+    var recentMatches: [RecentActivity] {
+        RecentSearch.filter(recentQuery, in: recentPool ?? [])
+    }
+
+    private func loadRecentPool() {
+        guard recentPool == nil, recentSearching else { return }
+        recentPool = readRecentPool()
     }
 
     func pick(todo: PromptTodo) {

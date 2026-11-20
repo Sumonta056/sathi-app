@@ -12,29 +12,26 @@ struct ActivityPromptRecentTests {
         Prompt.ids(sut, prefix: "prompt.recent.")
     }
 
-    @Test func tenRecentsShowSixCardsAndShowAllTen() throws {
+    @Test func tenRecentsShowTenCardsWithoutShowAll() throws {
         let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(10) }
         let sut = try Prompt.view(s)
-        #expect(cards(sut) == (0 ..< 6).map { "prompt.recent.\($0)" })
-        #expect(try Prompt.buttonText(sut, "prompt.showAll") == ["Show all 10"])
+        #expect(cards(sut) == (0 ..< 10).map { "prompt.recent.\($0)" })
+        #expect(!Prompt.has(sut, "prompt.showAll"))
         #expect(Prompt.hasText(sut, "RECENT"))
-        #expect(Prompt.hasText(sut, "tap to fill"))
+        #expect(!Prompt.hasText(sut, "tap to fill"))
     }
 
-    @Test func showAllShowsEveryRecent() throws {
-        let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(10) }
-        let model = ActivityPromptModel(s)
-        try Prompt.tap(Prompt.view(s, model: model), "prompt.showAll")
-        let sut = try Prompt.view(s, model: model)
-        #expect(cards(sut).count == 10)
-        #expect(!Prompt.has(sut, "prompt.showAll"))
-    }
-
-    @Test func noShowAllWithSixOrFewer() throws {
-        let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(6) }
+    @Test func theHeaderHasASearchFieldWithoutACountBeforeAQuery() throws {
+        let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(4) }
         let sut = try Prompt.view(s)
-        #expect(cards(sut).count == 6)
-        #expect(!Prompt.has(sut, "prompt.showAll"))
+        #expect(Prompt.has(sut, "prompt.recentSearch"))
+        #expect(!Prompt.has(sut, "prompt.recentCount"))
+        #expect(!Prompt.has(sut, "prompt.recentNoMatch"))
+    }
+
+    @Test func aSixRecentListShowsSixCards() throws {
+        let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(6) }
+        #expect(try cards(Prompt.view(s)).count == 6)
     }
 
     @Test func aCardShowsTheNameTheCategoryAndTheLastLength() throws {
@@ -67,16 +64,22 @@ struct ActivityPromptRecentTests {
         #expect(picked == [false, false, true, false])
     }
 
-    @Test func theFirstSixCardsHaveCommandKeys() throws {
+    @Test func theFirstNineCardsHaveCommandKeys() throws {
         let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(10) }
         let sut = try Prompt.view(s)
-        for n in 1 ... 6 {
+        for n in 1 ... 9 {
             #expect(Prompt.hasText(sut, "⌘\(n)"))
-            let button = try sut.find(viewWithAccessibilityIdentifier: "prompt.recent.\(n - 1)").find(ViewType.Button.self, relation: .parent)
-            let key = try #require(try button.modifier(PromptKey.self).actualView().shortcut)
+            let key = try #require(try shortcut(sut, index: n - 1))
             #expect(key.key == KeyEquivalent(Character("\(n)")))
             #expect(key.modifiers == .command)
         }
+    }
+
+    @Test func theTenthCardHasNoCommandKey() throws {
+        let s = Prompt.state(.whatNow) { $0.recents = Prompt.recents(10) }
+        let sut = try Prompt.view(s)
+        #expect(try shortcut(sut, index: 9) == nil)
+        #expect(!Prompt.hasText(sut, "⌘10"))
     }
 
     @Test func theRunningEventIsTheFirstCard() throws {
@@ -92,11 +95,17 @@ struct ActivityPromptRecentTests {
         #expect(model.draft.sourceEventID == "e1")
     }
 
-    @Test func showAllCountsOnlyTheRecents() throws {
+    @Test func theRunningEventComesOnTopOfTheTenRecents() throws {
         let s = Prompt.state(.whatNow) {
             $0.recents = Prompt.recents(10)
             $0.runningEvent = Prompt.event("Design sync")
         }
-        #expect(try Prompt.buttonText(Prompt.view(s), "prompt.showAll") == ["Show all 10"])
+        #expect(try cards(Prompt.view(s)).count == 11)
+    }
+
+    private func shortcut(_ sut: InspectableView<some BaseViewType>, index: Int) throws -> KeyboardShortcut? {
+        let button = try sut.find(viewWithAccessibilityIdentifier: "prompt.recent.\(index)").find(ViewType.Button.self, relation: .parent)
+        guard let key = try? button.modifier(PromptKey.self) else { return nil }
+        return try key.actualView().shortcut
     }
 }
