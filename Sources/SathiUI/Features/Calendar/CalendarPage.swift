@@ -41,7 +41,7 @@ struct CalendarPage: View {
         }
         .onDisappear { e.calendarPageClosed() }
         .onChange(of: day) { _ in picked = nil }
-        .modifier(CalendarRangeReset(range: range, focus: $focus, failure: $failure))
+        .modifier(CalendarRangeReset(range: range, rowMinutes: e.data.prefs.calendarPage.rowMinutes, focus: $focus, failure: $failure))
     }
 
     private func header(_ range: CalendarPageRange, _ data: CalendarPageData, sidePanelShown: Bool) -> some View {

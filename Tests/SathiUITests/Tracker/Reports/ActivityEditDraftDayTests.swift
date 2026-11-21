@@ -83,4 +83,25 @@ struct ActivityEditDraftDayTests {
         same.day = key(3, 4)
         #expect(same.edit(dayStart: march4, calendar: cal) == plain.edit(dayStart: march4, calendar: cal))
     }
+
+    @Test func aMovedRowKeepsItsSeconds() {
+        let start = zone.date(2026, 3, 4, 10).addingTimeInterval(40)
+        let end = zone.date(2026, 3, 4, 10, 20).addingTimeInterval(10)
+        var d = draft(start, end)
+        d.day = key(3, 6)
+        let e = d.edit(dayStart: march4, calendar: cal)
+        #expect(e.start == zone.date(2026, 3, 6, 10).addingTimeInterval(40))
+        #expect(e.end == zone.date(2026, 3, 6, 10, 20).addingTimeInterval(10))
+    }
+
+    @Test func anEarlyRowShowsAndPicksThePageDay() {
+        var d = draft(zone.date(2026, 3, 5, 1), zone.date(2026, 3, 5, 2))
+        d.day = key(3, 5)
+        d.dayShift = 1
+        #expect(d.pageDay(calendar: cal) == key(3, 4))
+        d.pickPageDay(key(3, 9), calendar: cal)
+        #expect(d.day == key(3, 10))
+        let e = d.edit(dayStart: zone.date(2026, 3, 5), calendar: cal)
+        #expect(e.start == zone.date(2026, 3, 10, 1))
+    }
 }

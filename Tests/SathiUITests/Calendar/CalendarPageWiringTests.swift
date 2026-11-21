@@ -32,7 +32,7 @@ struct CalendarPageWiringTests {
     @Test func aRangeChangeClearsTheFocusAndTheErrorLine() throws {
         let h = harness()
         let box = Box()
-        let reset = CalendarRangeReset(range: range(h), focus: box.focusBinding, failure: box.failureBinding)
+        let reset = CalendarRangeReset(range: range(h), rowMinutes: 60, focus: box.focusBinding, failure: box.failureBinding)
         try Color.clear.modifier(reset).inspect().callOnChange(newValue: range(h, day(2026, 3, 5, 12)))
         #expect(box.focus.popover == nil)
         #expect(box.failure == nil)

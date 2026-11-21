@@ -5,17 +5,17 @@ struct CalendarEventDoneDuring: View {
     let rows: [CalendarInfoRow]
 
     var body: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarFieldSpacing) {
-            SectionLabel(Copywriter.calendarPopupDoneDuring(rows.count))
+        VStack(alignment: .leading, spacing: UIMetrics.activitiesFieldGap) {
+            ActivityFieldLabel(text: Copywriter.calendarPopupDoneDuring(rows.count))
             ForEach(rows) { row in
                 HStack(spacing: UIMetrics.calendarChoiceSpacing) {
                     Text(verbatim: row.title)
-                        .font(Typography.chip)
+                        .font(Typography.tracker(UIMetrics.activitiesChipFont, .bold))
                         .foregroundStyle(Night.text)
                         .lineLimit(1)
                         .frame(maxWidth: .infinity, alignment: .leading)
                     Text(verbatim: Copywriter.calendarPopupRow(row.time, row.length))
-                        .font(Typography.hint)
+                        .font(Typography.tracker(UIMetrics.activitiesChipFont, .medium))
                         .foregroundStyle(Night.muted)
                         .fixedSize()
                 }
@@ -54,7 +54,7 @@ struct CalendarEventActions: View {
         } label: {
             Label(title, systemImage: icon)
         }
-        .buttonStyle(GhostButton(accent: Night.text, height: UIMetrics.calendarActionHeight, border: Night.border))
+        .buttonStyle(GhostButton(accent: Night.chipText, height: UIMetrics.activitiesChipHeight))
         .accessibilityIdentifier(id)
     }
 }

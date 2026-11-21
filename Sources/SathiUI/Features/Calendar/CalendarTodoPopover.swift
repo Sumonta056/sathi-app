@@ -28,7 +28,7 @@ struct CalendarTodoPopover: View {
             } label: {
                 Label(Copywriter.calendarTodoMarkDone, systemImage: "checkmark.circle")
             }
-            .buttonStyle(GhostButton(accent: Night.text, height: UIMetrics.calendarActionHeight, border: Night.border))
+            .buttonStyle(GhostButton(accent: Night.chipText, height: UIMetrics.activitiesChipHeight))
             .accessibilityIdentifier("calendar.todo.popup.done")
             Button {
                 e.openReminders()
@@ -36,7 +36,7 @@ struct CalendarTodoPopover: View {
             } label: {
                 Label(Copywriter.calendarPopupOpenInReminders, systemImage: "arrow.up.right.square")
             }
-            .buttonStyle(GhostButton(accent: Night.text, height: UIMetrics.calendarActionHeight, border: Night.border))
+            .buttonStyle(GhostButton(accent: Night.chipText, height: UIMetrics.activitiesChipHeight))
             .accessibilityIdentifier("calendar.todo.popup.reminders")
         }
     }

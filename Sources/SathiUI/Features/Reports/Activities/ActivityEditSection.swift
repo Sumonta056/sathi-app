@@ -34,7 +34,7 @@ struct ActivityEditSection: View {
                 }
             }
             if draft.day != nil {
-                ActivityEditWhen(draft: $draft, accent: shownAccent)
+                ActivityEditWhen(draft: $draft, accent: shownAccent, calendar: calendar)
             } else {
                 ActivityEditTimes(draft: $draft, accent: shownAccent)
             }

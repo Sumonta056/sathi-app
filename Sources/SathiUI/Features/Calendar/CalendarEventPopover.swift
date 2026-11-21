@@ -16,7 +16,7 @@ struct CalendarEventPopover: View {
     }
 
     var body: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarPopoverSpacing) {
+        VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             header
             if form.readOnly {
                 CalendarEventReadOnly(form: form, calendarName: calendarName, calendar: calendar) {
@@ -28,9 +28,10 @@ struct CalendarEventPopover: View {
                 editor
             }
         }
-        .padding(UIMetrics.calendarPopoverPadding)
-        .frame(width: UIMetrics.calendarPopoverWidth, alignment: .leading)
-        .background(Night.card)
+        .padding(UIMetrics.activitiesEditPadding)
+        .frame(width: UIMetrics.calendarActivityPopoverWidth, alignment: .leading)
+        .background(Night.trackerInset)
+        .modifier(CalendarPopupScroll())
     }
 
     var calendar: Calendar { e.rangeCalendar }
@@ -41,12 +42,12 @@ struct CalendarEventPopover: View {
     }
 
     private var header: some View {
-        HStack(spacing: UIMetrics.calendarTimeRowSpacing) {
-            RoundedRectangle(cornerRadius: UIMetrics.calendarHeaderMark.width / 2)
+        HStack(spacing: UIMetrics.activitiesRowDetailGap) {
+            RoundedRectangle(cornerRadius: UIMetrics.activitiesEditMark.width / 2)
                 .fill(markColor)
-                .frame(width: UIMetrics.calendarHeaderMark.width, height: UIMetrics.calendarHeaderMark.height)
+                .frame(width: UIMetrics.activitiesEditMark.width, height: UIMetrics.activitiesEditMark.height)
             Text(verbatim: heading)
-                .font(Typography.cardTitle)
+                .font(Typography.tracker(UIMetrics.activitiesTitleFont, .heavy))
                 .foregroundStyle(Night.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
             CalendarCloseButton(action: onClose)
@@ -54,7 +55,7 @@ struct CalendarEventPopover: View {
     }
 
     private var markColor: Color {
-        let hex = e.shownCalendarGroups().flatMap(\.calendars).first { $0.choice.id == form.calendarID }?.choice.colorHex
+        let hex = e.calendarPageWritableCalendars.first { $0.id == form.calendarID }?.colorHex
         return hex.map { Color(hex: $0) } ?? Night.tracker
     }
 
@@ -63,40 +64,39 @@ struct CalendarEventPopover: View {
     }
 
     private var editor: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarPopoverSpacing) {
+        VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             titleField
             timeRow
             CalendarEventChoices(calendars: e.calendarPageWritableCalendars, selection: $form.calendarID)
             if let rows = info?.doneDuring, !rows.isEmpty { CalendarEventDoneDuring(rows: rows) }
             CalendarEventActions(eventID: form.eventID, canStart: info?.canStart == true, onClose: onClose)
             Text(verbatim: Copywriter.calendarEventHint)
-                .font(Typography.pill)
+                .font(Typography.tracker(UIMetrics.activitiesChipFont, .medium))
                 .foregroundStyle(Night.faint)
-            if let failure {
-                Text(verbatim: failure)
-                    .font(Typography.hint)
-                    .foregroundStyle(Night.tracker)
-            }
+            Divider().overlay(Night.border)
             buttons
+            if let failure {
+                Text(verbatim: failure).font(Typography.hint).foregroundStyle(Night.cheek)
+            }
         }
     }
 
     private var titleField: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarFieldSpacing) {
-            SectionLabel(Copywriter.calendarEventTitle)
+        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptBoxRadius, style: .continuous)
+        return VStack(alignment: .leading, spacing: UIMetrics.activitiesFieldGap) {
+            ActivityFieldLabel(text: Copywriter.calendarEventTitle.uppercased())
             LazyTextField(placeholder: Copywriter.calendarEventTitle, text: $form.title, startsEditing: form.eventID == nil, onSubmit: save)
                 .modifier(QuickTextLimit(text: $form.title, limit: Limits.blockTitleMax))
-                .frame(height: UIMetrics.calendarFieldHeight)
-                .overlay(
-                    RoundedRectangle(cornerRadius: UIMetrics.buttonRadius, style: .continuous)
-                        .strokeBorder(Night.fieldBorder, lineWidth: UIMetrics.calendarFieldBorder)
-                )
+                .padding(.horizontal, UIMetrics.activitiesRowInner)
+                .frame(height: UIMetrics.activitiesFieldHeight)
+                .background(shape.fill(Night.bg))
+                .overlay(shape.strokeBorder(Night.fieldBorder, lineWidth: UIMetrics.cardBorder))
         }
     }
 
     private var timeRow: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarFieldSpacing) {
-            SectionLabel(Copywriter.calendarPopupWhen)
+        VStack(alignment: .leading, spacing: UIMetrics.activitiesFieldGap) {
+            ActivityFieldLabel(text: Copywriter.calendarPopupWhen)
             HStack(spacing: UIMetrics.calendarTimeRowSpacing) {
                 CalendarDateChip(day: pageDay, accent: Night.tracker)
                 TimeMenu(minutes: minutes(\.start), accent: Night.tracker)
@@ -106,24 +106,24 @@ struct CalendarEventPopover: View {
                 TimeMenu(minutes: minutes(\.end), accent: Night.tracker)
                 Spacer(minLength: 0)
                 Text(verbatim: Copywriter.calendarBlockLength(DateInterval(start: form.start, end: max(form.start, form.end))))
-                    .font(Typography.chip)
-                    .foregroundStyle(Night.tracker)
+                    .font(Typography.tracker(UIMetrics.activitiesGapFont, .heavy))
+                    .foregroundStyle(markColor)
                     .fixedSize()
             }
         }
     }
 
     private var buttons: some View {
-        HStack(spacing: UIMetrics.chipSpacing) {
+        HStack(spacing: UIMetrics.activitiesChipGap) {
             if form.eventID != nil {
                 Button(action: delete) { Text(verbatim: Copywriter.calendarEventDelete) }
-                    .buttonStyle(GhostButton(accent: Night.tracker, height: UIMetrics.calendarButtonHeight, border: Night.border))
+                    .buttonStyle(GhostButton(accent: Night.cheek, height: UIMetrics.activitiesFieldHeight))
             }
             Spacer(minLength: 0)
             Button(action: onClose) { Text(verbatim: Copywriter.calendarEventCancel) }
-                .buttonStyle(GhostButton(accent: Night.chipText, height: UIMetrics.calendarButtonHeight, border: Night.border))
+                .buttonStyle(GhostButton(accent: Night.muted, height: UIMetrics.activitiesFieldHeight))
             Button(action: save) { Text(verbatim: Copywriter.calendarEventSave) }
-                .buttonStyle(AccentButton(accent: Night.tracker, height: UIMetrics.calendarButtonHeight, text: Night.trackerOnAccent))
+                .buttonStyle(AccentButton(accent: Night.tracker, height: UIMetrics.activitiesFieldHeight, text: Night.trackerOnAccent))
                 .disabled(!form.canSave)
         }
     }

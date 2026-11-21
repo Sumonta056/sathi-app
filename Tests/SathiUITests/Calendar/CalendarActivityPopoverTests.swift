@@ -75,3 +75,12 @@ struct CalendarActivityPopoverTests {
         #expect((try? sut.find(ActivityEditSection.self)) == nil)
     }
 }
+
+@Suite("Calendar activity popup page day")
+struct CalendarActivityPopoverDayShiftTests {
+    @Test func aRowBeforeSixAMBelongsToThePreviousPageDay() {
+        let cal = FixedZone.berlin.calendar
+        #expect(CalendarActivityPopover.dayShift(FixedZone.berlin.date(2026, 3, 5, 1), calendar: cal) == 1)
+        #expect(CalendarActivityPopover.dayShift(FixedZone.berlin.date(2026, 3, 5, 9), calendar: cal) == 0)
+    }
+}

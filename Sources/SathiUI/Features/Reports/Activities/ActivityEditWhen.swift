@@ -4,13 +4,14 @@ import SwiftUI
 struct ActivityEditWhen: View {
     @Binding var draft: ActivityEditDraft
     let accent: Color
+    let calendar: Calendar
 
     var body: some View {
         VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             ActivityFieldLabel(text: Copywriter.calendarPopupWhen)
             HStack(spacing: UIMetrics.calendarTimeRowSpacing) {
-                if let day = draft.day {
-                    CalendarDateChip(day: Binding(get: { day }, set: { draft.day = $0 }), accent: Night.tracker)
+                if let day = draft.pageDay(calendar: calendar) {
+                    CalendarDateChip(day: Binding(get: { day }, set: { draft.pickPageDay($0, calendar: calendar) }), accent: Night.tracker)
                 }
                 TimeMenu(minutes: $draft.startMinutes, accent: Night.tracker)
                 Text(verbatim: Copywriter.calendarEventTo)
