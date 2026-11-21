@@ -3,6 +3,7 @@ import SwiftUI
 
 struct CalendarRangeReset: ViewModifier {
     let range: CalendarPageRange
+    let rowMinutes: Int
     @Binding var focus: CalendarPageFocus
     @Binding var failure: String?
 
@@ -11,5 +12,6 @@ struct CalendarRangeReset: ViewModifier {
             focus = CalendarPageFocus()
             failure = nil
         }
+        .onChange(of: rowMinutes) { _ in focus = CalendarPageFocus() }
     }
 }

@@ -21,4 +21,6 @@ extension UIMetrics {
     static let calendarSideDot: CGFloat = 8
     static let calendarCheckSize: CGFloat = 13
     static let calendarSummaryFont: CGFloat = 13
+    static let calendarActivityPopoverWidth: CGFloat = 420
+    static let calendarPopupMaxScreenShare: CGFloat = 0.8
 }

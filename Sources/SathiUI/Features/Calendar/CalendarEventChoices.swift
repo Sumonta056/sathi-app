@@ -6,32 +6,16 @@ struct CalendarEventChoices: View {
     @Binding var selection: String?
 
     var body: some View {
-        VStack(alignment: .leading, spacing: UIMetrics.calendarFieldSpacing) {
-            SectionLabel(Copywriter.calendarEventCalendar)
-            TrackerFlowLayout(spacing: UIMetrics.calendarChoiceSpacing) {
-                ForEach(calendars) { chip($0) }
+        VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
+            ActivityFieldLabel(text: Copywriter.calendarEventCalendar.uppercased())
+            TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+                ForEach(calendars) { c in
+                    PromptBox(
+                        label: c.title, on: c.id == selection, id: "calendar.event.choice." + c.id,
+                        dot: Color(hex: c.colorHex), look: .activityEdit(Color(hex: c.colorHex))
+                    ) { selection = c.id }
+                }
             }
         }
-    }
-
-    private func chip(_ c: CalendarChoice) -> some View {
-        let on = c.id == selection
-        let shape = RoundedRectangle(cornerRadius: UIMetrics.buttonRadius, style: .continuous)
-        return Button { selection = c.id } label: {
-            HStack(spacing: UIMetrics.calendarChoiceSpacing) {
-                CalendarDot(hex: c.colorHex, size: UIMetrics.calendarChoiceDot)
-                Text(verbatim: c.title)
-                    .font(Typography.chip)
-                    .foregroundStyle(on ? Night.onAccent : Night.chipText)
-                    .lineLimit(1)
-            }
-            .padding(UIMetrics.calendarChoicePadding)
-            .background(shape.fill(on ? Night.sprout : Night.bg))
-            .overlay(shape.strokeBorder(on ? Night.sprout : Night.fieldBorder, lineWidth: UIMetrics.chipBorder))
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .accessibilityIdentifier("calendar.event.choice." + c.id)
-        .accessibilityAddTraits(on ? .isSelected : [])
     }
 }

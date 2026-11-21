@@ -14,7 +14,6 @@ struct CalendarSplitColumn: View {
     var calendarNames: [String: String] = [:]
     var actions = CalendarGridActions()
     var popover: Binding<CalendarPopoverTarget?> = .constant(nil)
-    var hover: (CalendarLaidBlock, CGRect, Bool) -> Void = { _, _, _ in }
 
     static func eventColors(_ blocks: [CalendarLaidBlock]) -> [String: Color] {
         Dictionary(blocks.flatMap { [$0] + $0.hidden }.compactMap { b in
@@ -37,7 +36,8 @@ struct CalendarSplitColumn: View {
                 .frame(width: width, height: grid.height)
                 .contentShape(Rectangle())
                 .onTapGesture(coordinateSpace: .local) { p in
-                    actions.slot(day, CalendarSplitClock.slotStart(y: p.y, grid: grid, day: day, calendar: calendar), p.y)
+                    let anchor = CGRect(x: 0, y: p.y, width: width, height: UIMetrics.calendarLine)
+                    actions.slot(day, CalendarSplitClock.slotStart(y: p.y, grid: grid, day: day, calendar: calendar), anchor)
                 }
             if kind == .day {
                 CalendarDayLinks(blocks: cards, halves: halves, colors: colors)
@@ -45,35 +45,41 @@ struct CalendarSplitColumn: View {
             }
             ForEach(cards) { laid in
                 let r = CalendarSplitGeometry.rect(laid, halves: halves)
-                card(laid, size: r.size, colors: colors)
+                card(laid, rect: r, colors: colors)
                     .background(ring(laid))
                     .contentShape(Rectangle())
-                    .onTapGesture { actions.block(day, laid.block, r.minY) }
-                    .onHover { hover(laid, r, $0) }
+                    .onTapGesture { actions.block(day, laid.block, r) }
                     .accessibilityIdentifier("calendar.split.block." + laid.id)
                     .offset(x: r.minX, y: r.minY)
             }
-            CalendarSplitTodos(todos: blocks.filter(\.isTodo), halves: halves, hover: hover)
+            CalendarSplitTodos(todos: blocks.filter(\.isTodo), halves: halves)
             nowLine
         }
         .frame(width: width, height: grid.height, alignment: .topLeading)
+        .environment(\.calendarHiddenOpener) { laid in
+            actions.hidden(day, laid.hidden, CalendarSplitGeometry.rect(laid, halves: halves))
+        }
         .popover(isPresented: shows, attachmentAnchor: .rect(.rect(anchor)), arrowEdge: .trailing) {
             if let target = popover.wrappedValue {
-                CalendarEventPopover(form: target.form) { popover.wrappedValue = nil }
-                    .id(target.id)
+                CalendarPopupContent(target: target, blocks: blocks) { block in
+                    actions.block(day, block, target.anchor)
+                } close: {
+                    popover.wrappedValue = nil
+                }
+                .id(target.id)
             }
         }
     }
 
-    @ViewBuilder private func card(_ laid: CalendarLaidBlock, size: CGSize, colors: [String: Color]) -> some View {
+    @ViewBuilder private func card(_ laid: CalendarLaidBlock, rect: CGRect, colors: [String: Color]) -> some View {
         if kind == .day {
             CalendarDayCard(
-                laid: laid, size: size, calendar: calendar, categories: categories,
+                laid: laid, size: rect.size, calendar: calendar, categories: categories,
                 calendarName: Self.calendarName(laid, names: calendarNames)
-            ) { actions.block(day, laid.block, laid.top) }
+            ) { actions.block(day, laid.block, rect) }
         } else {
             CalendarWeekBlock(
-                laid: laid, size: size, narrow: narrow, calendar: calendar, categories: categories,
+                laid: laid, size: rect.size, narrow: narrow, calendar: calendar, categories: categories,
                 doneColor: laid.doneDuring.flatMap { colors[$0] }
             )
         }
@@ -106,6 +112,6 @@ struct CalendarSplitColumn: View {
     }
 
     private var anchor: CGRect {
-        CGRect(x: 0, y: popover.wrappedValue?.y ?? 0, width: width, height: UIMetrics.calendarLine)
+        popover.wrappedValue?.anchor ?? .zero
     }
 }

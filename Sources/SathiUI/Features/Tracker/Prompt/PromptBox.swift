@@ -9,6 +9,7 @@ struct PromptBoxLook {
     var offLine = Night.promptBoxLine
     var offText = Night.chipText
     var onFill: Color?
+    var tinted = false
 
     static let choice = PromptBoxLook()
 
@@ -54,16 +55,19 @@ struct PromptBox: View {
 
     private var fill: Color {
         guard on else { return look.offFill }
+        if look.tinted, let c = look.onFill { return c.opacity(UIMetrics.chipSelectedTint) }
         return look.onFill ?? Night.trackerSelectedFill
     }
 
     private var line: Color {
         guard on else { return look.offLine }
+        if look.tinted, let c = look.onFill { return c }
         return look.onFill == nil ? Night.tracker : .clear
     }
 
     private var textColor: Color {
         guard on else { return look.offText }
+        if look.tinted { return Night.text }
         return look.onFill == nil ? Night.trackerSelectedText : Night.onAccent
     }
 }
