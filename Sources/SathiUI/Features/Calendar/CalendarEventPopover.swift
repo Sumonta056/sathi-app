@@ -17,14 +17,13 @@ struct CalendarEventPopover: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: UIMetrics.calendarPopoverSpacing) {
-            Text(verbatim: heading)
-                .font(Typography.cardTitle)
-                .foregroundStyle(Night.text)
+            header
             if form.readOnly {
                 CalendarEventReadOnly(form: form, calendarName: calendarName, calendar: calendar) {
                     if let id = form.eventID { e.openEventInCalendar(id) }
                     onClose()
                 }
+                if info?.canStart == true { CalendarEventActions(eventID: form.eventID, canStart: true, onClose: onClose) }
             } else {
                 editor
             }
@@ -41,6 +40,24 @@ struct CalendarEventPopover: View {
         return form.eventID == nil ? Copywriter.calendarNewEvent : Copywriter.calendarEditEvent
     }
 
+    private var header: some View {
+        HStack(spacing: UIMetrics.calendarTimeRowSpacing) {
+            RoundedRectangle(cornerRadius: UIMetrics.calendarHeaderMark.width / 2)
+                .fill(markColor)
+                .frame(width: UIMetrics.calendarHeaderMark.width, height: UIMetrics.calendarHeaderMark.height)
+            Text(verbatim: heading)
+                .font(Typography.cardTitle)
+                .foregroundStyle(Night.text)
+                .frame(maxWidth: .infinity, alignment: .leading)
+            CalendarCloseButton(action: onClose)
+        }
+    }
+
+    private var markColor: Color {
+        let hex = e.shownCalendarGroups().flatMap(\.calendars).first { $0.choice.id == form.calendarID }?.choice.colorHex
+        return hex.map { Color(hex: $0) } ?? Night.tracker
+    }
+
     private var calendarName: String {
         e.shownCalendarGroups().flatMap(\.calendars).first { $0.choice.id == form.calendarID }?.choice.title ?? ""
     }
@@ -50,6 +67,8 @@ struct CalendarEventPopover: View {
             titleField
             timeRow
             CalendarEventChoices(calendars: e.calendarPageWritableCalendars, selection: $form.calendarID)
+            if let rows = info?.doneDuring, !rows.isEmpty { CalendarEventDoneDuring(rows: rows) }
+            CalendarEventActions(eventID: form.eventID, canStart: info?.canStart == true, onClose: onClose)
             Text(verbatim: Copywriter.calendarEventHint)
                 .font(Typography.pill)
                 .foregroundStyle(Night.faint)
@@ -77,18 +96,19 @@ struct CalendarEventPopover: View {
 
     private var timeRow: some View {
         VStack(alignment: .leading, spacing: UIMetrics.calendarFieldSpacing) {
-            SectionLabel(Copywriter.calendarEventTime)
+            SectionLabel(Copywriter.calendarPopupWhen)
             HStack(spacing: UIMetrics.calendarTimeRowSpacing) {
-                Text(verbatim: Copywriter.calendarEventDate(CalendarPageDay.key(holding: form.start, calendar: calendar), calendar: calendar))
-                    .font(Typography.chip)
-                    .foregroundStyle(Night.chipText)
-                    .padding(UIMetrics.calendarDateChipPadding)
-                    .background(RoundedRectangle(cornerRadius: UIMetrics.buttonRadius, style: .continuous).fill(Night.bg))
+                CalendarDateChip(day: pageDay, accent: Night.tracker)
                 TimeMenu(minutes: minutes(\.start), accent: Night.tracker)
                 Text(verbatim: Copywriter.calendarEventTo)
                     .font(Typography.hint)
                     .foregroundStyle(Night.muted)
                 TimeMenu(minutes: minutes(\.end), accent: Night.tracker)
+                Spacer(minLength: 0)
+                Text(verbatim: Copywriter.calendarBlockLength(DateInterval(start: form.start, end: max(form.start, form.end))))
+                    .font(Typography.chip)
+                    .foregroundStyle(Night.tracker)
+                    .fixedSize()
             }
         }
     }
@@ -106,6 +126,13 @@ struct CalendarEventPopover: View {
                 .buttonStyle(AccentButton(accent: Night.tracker, height: UIMetrics.calendarButtonHeight, text: Night.trackerOnAccent))
                 .disabled(!form.canSave)
         }
+    }
+
+    private var pageDay: Binding<DayKey> {
+        Binding(
+            get: { CalendarPageDay.key(holding: form.start, calendar: calendar) },
+            set: { form = form.withDay($0, calendar: calendar) }
+        )
     }
 
     private func minutes(_ edge: KeyPath<CalendarEventForm, Date>) -> Binding<Int> {

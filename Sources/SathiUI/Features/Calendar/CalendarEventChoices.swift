@@ -16,18 +16,19 @@ struct CalendarEventChoices: View {
 
     private func chip(_ c: CalendarChoice) -> some View {
         let on = c.id == selection
+        let color = Color(hex: c.colorHex)
         let shape = RoundedRectangle(cornerRadius: UIMetrics.buttonRadius, style: .continuous)
         return Button { selection = c.id } label: {
             HStack(spacing: UIMetrics.calendarChoiceSpacing) {
                 CalendarDot(hex: c.colorHex, size: UIMetrics.calendarChoiceDot)
                 Text(verbatim: c.title)
                     .font(Typography.chip)
-                    .foregroundStyle(on ? Night.onAccent : Night.chipText)
+                    .foregroundStyle(on ? Night.text : Night.chipText)
                     .lineLimit(1)
             }
             .padding(UIMetrics.calendarChoicePadding)
-            .background(shape.fill(on ? Night.sprout : Night.bg))
-            .overlay(shape.strokeBorder(on ? Night.sprout : Night.fieldBorder, lineWidth: UIMetrics.chipBorder))
+            .background(shape.fill(on ? color.opacity(UIMetrics.chipSelectedTint) : Night.bg))
+            .overlay(shape.strokeBorder(on ? color : Night.fieldBorder, lineWidth: UIMetrics.chipBorder))
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)

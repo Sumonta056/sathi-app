@@ -19,5 +19,4 @@ extension Limits {
     package static let calendarHostLeadMinutes = 5
     package static let calendarHostShare = 0.5
     package static let calendarFoldMinRows = 2
-    package static let calendarHoverLeftWeekdays: Set<Int> = [4, 5, 6]
 }

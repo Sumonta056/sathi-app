@@ -84,25 +84,20 @@ struct NarrowBehaviorTests {
         #expect((try? sut.find(ActivityEditPanel.self)) == nil)
     }
 
-    private func calendarEdit(_ layout: MainLayout) throws -> InspectableView<ViewType.ClassifiedView> {
+    private func calendarPage(_ layout: MainLayout) throws -> InspectableView<ViewType.ClassifiedView> {
         let coding = Activity(text: "Coding", category: "Coding", start: day(2026, 3, 4, 10), end: day(2026, 3, 4, 11))
         let h = EngineHarness(at: day(2026, 3, 4, 12), activities: InMemoryActivityStore(activities: [coding])) {
             $0.prefs.tracker.isOn = true
         }
-        let cal = h.engine.rangeCalendar
-        let range = CalendarPageRange.containing(day(2026, 3, 4, 12), kind: .week, calendar: cal)
-        let edit = CalendarActivityEdit(day: DayKey(coding.start, calendar: cal), target: .activity(coding.id))
-        return try CalendarPage(range: range, editing: edit).environmentObject(h.engine).environment(\.mainLayout, layout).inspect()
+        let range = CalendarPageRange.containing(day(2026, 3, 4, 12), kind: .week, calendar: h.engine.rangeCalendar)
+        return try CalendarPage(range: range).environmentObject(h.engine).environment(\.mainLayout, layout).inspect()
     }
 
-    @Test func calendarEditPanelIsADrawerWhenNarrow() throws {
-        let drawer = try calendarEdit(NarrowSupport.narrow).find(viewWithAccessibilityIdentifier: MainLayout.drawerIdentifier)
-        #expect(throws: Never.self) { try drawer.find(ActivityEditPanel.self) }
-    }
-
-    @Test func calendarEditPanelStaysBesideTheGridWhenWide() throws {
-        let sut = try calendarEdit(NarrowSupport.wide)
-        #expect(throws: Never.self) { try sut.find(ActivityEditPanel.self) }
-        #expect((try? sut.find(viewWithAccessibilityIdentifier: MainLayout.drawerIdentifier)) == nil)
+    @Test func calendarPageHasNoEditDrawerOrPanel() throws {
+        for layout in [NarrowSupport.narrow, NarrowSupport.wide] {
+            let sut = try calendarPage(layout)
+            #expect((try? sut.find(viewWithAccessibilityIdentifier: MainLayout.drawerIdentifier)) == nil)
+            #expect((try? sut.find(ActivityEditPanel.self)) == nil)
+        }
     }
 }

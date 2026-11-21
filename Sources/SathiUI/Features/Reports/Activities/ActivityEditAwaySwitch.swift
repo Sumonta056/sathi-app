@@ -8,7 +8,6 @@ struct ActivityEditAwaySwitch: View {
     var body: some View {
         HStack(spacing: UIMetrics.activitiesChipGap) {
             ActivityFieldLabel(text: Copywriter.trackerAway)
-                .frame(maxWidth: .infinity, alignment: .leading)
             BuddySwitch(
                 isOn: Binding(get: { draft.isAway }, set: { switched($0) }),
                 accent: Night.sprout, label: Copywriter.trackerAway

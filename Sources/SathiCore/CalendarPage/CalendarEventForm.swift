@@ -37,7 +37,20 @@ package struct CalendarEventForm: Equatable, Sendable {
     }
 
     package func withDay(_ day: DayKey, calendar: Calendar) -> CalendarEventForm {
-        self
+        let g = Calendar.gregorian(in: calendar.timeZone)
+        let startMinutes = Self.minutes(start, calendar: g)
+        let startDate = Self.date(of: startMinutes, pageDate: day.start(in: g), calendar: g)
+        let span = g.dateComponents([.day], from: g.startOfDay(for: start), to: g.startOfDay(for: end)).day ?? 0
+        let endDate = g.date(byAdding: .day, value: span, to: startDate) ?? startDate
+        var f = self
+        f.start = Self.time(startMinutes, on: startDate, calendar: g)
+        f.end = Self.time(Self.minutes(end, calendar: g), on: endDate, calendar: g)
+        return f
+    }
+
+    private static func minutes(_ date: Date, calendar: Calendar) -> Int {
+        let c = calendar.dateComponents([.hour, .minute], from: date)
+        return (c.hour ?? 0) * Int(Timing.hour / Timing.minute) + (c.minute ?? 0)
     }
 
     package var canSave: Bool {

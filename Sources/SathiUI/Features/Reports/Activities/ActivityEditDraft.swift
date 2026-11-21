@@ -91,14 +91,16 @@ struct ActivityEditDraft: Equatable {
     }
 
     func edit(dayStart: Date, calendar: Calendar) -> ActivityEdit {
-        let start = startMinutes == originalStartMinutes
-            ? originalStart : Self.date(startMinutes, dayStart: dayStart, calendar: calendar)
-        var end = endMinutes == originalEndMinutes
-            ? originalEnd : Self.date(endMinutes, dayStart: dayStart, calendar: calendar)
-        let midnight = Self.date(Limits.minutesPerDay, dayStart: dayStart, calendar: calendar)
-        if endMinutes != originalEndMinutes, endMinutes == 0, end <= start { end = midnight }
+        let moved = day.map { $0.start(in: calendar) }.flatMap { $0 == dayStart ? nil : $0 }
+        let base = moved ?? dayStart
+        let start = startMinutes == originalStartMinutes && moved == nil
+            ? originalStart : Self.date(startMinutes, dayStart: base, calendar: calendar)
+        var end = endMinutes == originalEndMinutes && moved == nil
+            ? originalEnd : Self.date(endMinutes, dayStart: base, calendar: calendar)
+        let dayEnd = Self.date(Limits.minutesPerDay, dayStart: base, calendar: calendar)
+        if endMinutes != originalEndMinutes || moved != nil, endMinutes == 0, end <= start { end = dayEnd }
         if let pickedLength, endMinutes == Self.endMinutes(startMinutes, length: pickedLength) {
-            end = min(start.addingTimeInterval(TimeInterval(pickedLength) * Timing.minute), midnight)
+            end = min(start.addingTimeInterval(TimeInterval(pickedLength) * Timing.minute), dayEnd)
         }
         return ActivityEdit(
             text: text, category: category, start: start, end: end,
@@ -131,7 +133,10 @@ struct ActivityEditDraft: Equatable {
     }
 
     static func date(_ minutes: Int, dayStart: Date, calendar: Calendar) -> Date {
-        calendar.date(byAdding: .minute, value: minutes, to: dayStart) ?? dayStart
+        if minutes >= Limits.minutesPerDay { return calendar.date(byAdding: .day, value: 1, to: dayStart) ?? dayStart }
+        return calendar.date(
+            bySettingHour: minutes / Limits.minutesPerHour, minute: minutes % Limits.minutesPerHour, second: 0, of: dayStart
+        ) ?? dayStart
     }
 
     static func message(_ result: ActivityEditResult) -> String? {

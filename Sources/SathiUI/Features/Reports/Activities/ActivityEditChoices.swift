@@ -40,7 +40,7 @@ struct ActivityEditChoices: View {
                     ForEach(calendars) { c in
                         PromptBox(
                             label: c.title, on: !draft.keepsCalendar && draft.calendarID == c.id, id: "activity.calendar." + c.id,
-                            look: .activityEdit(Night.trackerEvent)
+                            dot: Color(hex: c.colorHex), look: .activityEdit(Color(hex: c.colorHex))
                         ) { draft.pickCalendar(c.id) }
                     }
                 }

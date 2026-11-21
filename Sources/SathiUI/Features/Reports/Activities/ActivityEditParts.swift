@@ -5,7 +5,7 @@ extension PromptBoxLook {
     static func activityEdit(_ on: Color) -> PromptBoxLook {
         PromptBoxLook(
             height: UIMetrics.activitiesChipHeight, font: UIMetrics.activitiesChipFont, padding: UIMetrics.activitiesChipPadding,
-            offFill: .clear, offLine: Night.fieldBorder, offText: Night.chipText, onFill: on
+            offFill: .clear, offLine: Night.fieldBorder, offText: Night.chipText, onFill: on, tinted: true
         )
     }
 }
