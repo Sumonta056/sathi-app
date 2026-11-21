@@ -59,11 +59,15 @@ extension Engine {
     @discardableResult
     package func addPastActivity(_ edit: ActivityEdit) -> ActivityEditResult {
         clearMergeUndo()
-        let edit = edit.wholeSeconds
+        let away = edit.kind == .away
+        let edit = away ? awayEdit(edit.wholeSeconds) : edit.wholeSeconds
         if let problem = ActivityEditCheck.problem(edit, others: busySpans(near: edit, except: nil), calendar: calendar) { return problem }
         if edit.end > clock.now { return .inFuture }
-        var item = Activity(text: ActivityText.clean(edit.text) ?? edit.text, category: edit.category, start: edit.start, end: edit.end)
-        if case let .calendar(id) = edit.calendar {
+        var item = Activity(
+            kind: away ? .away : .work, text: ActivityText.clean(edit.text) ?? edit.text, category: edit.category,
+            start: edit.start, end: edit.end, awayPlace: edit.awayPlace, awayPlaceName: edit.awayPlaceName
+        )
+        if !away, case let .calendar(id) = edit.calendar {
             item.calendarID = id
             item = savingToCalendar(item)
         }

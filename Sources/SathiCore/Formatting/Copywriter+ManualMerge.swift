@@ -18,6 +18,7 @@ extension Copywriter {
         case .namedAway: "An Away with a place is in the way."
         case .rowBetween: "Another activity sits between them."
         case .awayUndo: "Wait until the Welcome back question is answered."
+        case .differentPlaces: "Away rows with different places cannot merge."
         }
     }
 
