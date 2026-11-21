@@ -53,6 +53,12 @@ struct ActivityEditDraft: Equatable {
         }
     }
 
+    static func adding(start: Date, end: Date, calendar: Calendar) -> ActivityEditDraft {
+        var draft = ActivityEditDraft(start: start, end: end, calendar: calendar)
+        draft.originalKind = .work
+        return draft
+    }
+
     var showsCalendar: Bool { calendarAllowed && !isAway }
 
     var canSwitchKind: Bool { originalKind == .work || originalKind == .away }

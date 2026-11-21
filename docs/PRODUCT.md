@@ -42,7 +42,9 @@ A time block is a work timer: the user starts it from the menu, and its end writ
 
 The activity tracker (off by default) asks "What now?" and "Still on it?" in calm corner popups (one fixed 1040×720 size, no scroll, native drag) inside tracker hours, notices Away (lock, sleep, idle), can log events from ticked calendars and write activities to a calendar, and shows an Activities report (day, month, standup text, export) and an end-of-day popup.
 
-A manual Merge joins selected activities of one day on the Activities page, with Undo.
+A manual Merge joins selected activities of one day on the Activities page, with Undo. Away rows with the same place (for example several "Away · Sleep" rows) also merge into 1 Away row.
+
+Add activity has an Away switch, so the user can log a past Away with a place.
 
 ## Calendar page
 
