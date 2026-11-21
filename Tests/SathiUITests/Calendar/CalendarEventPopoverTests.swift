@@ -140,7 +140,8 @@ struct CalendarEventPopoverTests {
     @Test func theDateChipFollowsTheSixAMDay() throws {
         let h = harness()
         let late = h.engine.calendarPageNewEvent(at: day(2026, 3, 5, 1, 30))
-        #expect(throws: Never.self) { try popover(h, late).find(text: "Wed 4 Mar") }
+        let chip = try popover(h, late).find(viewWithAccessibilityIdentifier: "calendar.date.chip")
+        #expect(throws: Never.self) { try chip.find(text: "Wed 4 Mar") }
     }
 
     @Test func aRenderReadsNoCalendars() throws {

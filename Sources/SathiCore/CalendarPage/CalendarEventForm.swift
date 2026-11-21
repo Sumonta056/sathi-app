@@ -36,6 +36,10 @@ package struct CalendarEventForm: Equatable, Sendable {
         return f
     }
 
+    package func withDay(_ day: DayKey, calendar: Calendar) -> CalendarEventForm {
+        self
+    }
+
     package var canSave: Bool {
         !readOnly && calendarID != nil && CalendarEventText.clean(title) != nil && end > start
     }

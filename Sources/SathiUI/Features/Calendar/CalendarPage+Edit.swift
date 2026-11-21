@@ -29,6 +29,8 @@ extension CalendarPage {
         }
     }
 
+    static func tap(_ block: CalendarBlock, day: DayKey, anchor: CGRect, engine: Engine, focus: inout CalendarPageFocus) {}
+
     func gridActions() -> CalendarGridActions {
         .page(engine: e, focus: $focus, failure: $failure)
     }

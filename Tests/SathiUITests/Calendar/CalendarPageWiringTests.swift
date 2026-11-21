@@ -12,8 +12,9 @@ private let write = Activity(text: "Write", category: "Coding", start: day(2026,
 @Suite("Calendar page wiring")
 struct CalendarPageWiringTests {
     private final class Box {
+        private static let march4 = DayKey(day(2026, 3, 4, 12), calendar: .current)
         var focus = CalendarPageFocus(
-            editing: CalendarActivityEdit(day: DayKey(day(2026, 3, 4, 12), calendar: .current), target: .activity(write.id))
+            popover: CalendarPopoverTarget(day: march4, anchor: .zero, kind: .activity(write.id, march4))
         )
         var failure: String? = "old"
         var focusBinding: Binding<CalendarPageFocus> { Binding(get: { self.focus }, set: { self.focus = $0 }) }
@@ -33,7 +34,6 @@ struct CalendarPageWiringTests {
         let box = Box()
         let reset = CalendarRangeReset(range: range(h), focus: box.focusBinding, failure: box.failureBinding)
         try Color.clear.modifier(reset).inspect().callOnChange(newValue: range(h, day(2026, 3, 5, 12)))
-        #expect(box.focus.editing == nil)
         #expect(box.focus.popover == nil)
         #expect(box.failure == nil)
     }

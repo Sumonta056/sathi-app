@@ -58,8 +58,8 @@ struct CalendarSplitColumn: View {
         }
         .frame(width: width, height: grid.height, alignment: .topLeading)
         .popover(isPresented: shows, attachmentAnchor: .rect(.rect(anchor)), arrowEdge: .trailing) {
-            if let target = popover.wrappedValue {
-                CalendarEventPopover(form: target.form) { popover.wrappedValue = nil }
+            if let target = popover.wrappedValue, let form = target.form {
+                CalendarEventPopover(form: form) { popover.wrappedValue = nil }
                     .id(target.id)
             }
         }

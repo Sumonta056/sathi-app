@@ -98,19 +98,13 @@ struct CalendarSplitGridTests {
         #expect(throws: Never.self) { try sut.find(CalendarDayLinks.self) }
     }
 
-    @Test func hoverRingUsesTheDayCardRadiusInDay() {
-        let laid = Fix.laid(Fix.event("Scrum", Fix.at(10), Fix.at(11)), top: 0, bottom: 60)
-        #expect(CalendarSplitGrid.ringRadius(laid, kind: .day) == UIMetrics.calendarDayCardRadius)
-    }
-
-    @Test func hoverRingUsesTheWeekBlockRadiusInWeek() {
-        let laid = Fix.laid(Fix.event("Scrum", Fix.at(10), Fix.at(11)), top: 0, bottom: 60)
-        #expect(CalendarSplitGrid.ringRadius(laid, kind: .week) == UIMetrics.calendarWeekBlockRadius)
-    }
-
     @Test(arguments: [ReportRange.day, .week])
-    func hoverRingOnAToDoPillIsRound(_ kind: ReportRange) {
-        let laid = Fix.laid(Fix.todo("Pay rent", Fix.at(15)), top: 0, bottom: 22)
-        #expect(CalendarSplitGrid.ringRadius(laid, kind: kind) == UIMetrics.calendarTodoPillHeight / 2)
+    func theGridHasNoHoverRing(_ kind: ReportRange) throws {
+        let range = kind == .day ? Fix.dayRange() : Fix.weekRange(3)
+        let scrum = Fix.laid(Fix.event("Scrum", Fix.at(10), Fix.at(11)), top: 600, bottom: 660)
+        let pill = Fix.laid(Fix.todo("Pay rent", Fix.at(15)), top: 900, bottom: 922)
+        let sut = try grid(range, Fix.grid([Fix.monday: [scrum, pill]])).inspect()
+        #expect((try? sut.find(viewWithAccessibilityIdentifier: "calendar.hover.ring")) == nil)
+        #expect(throws: Never.self) { try sut.find(viewWithAccessibilityIdentifier: "calendar.split.block." + scrum.id) }
     }
 }

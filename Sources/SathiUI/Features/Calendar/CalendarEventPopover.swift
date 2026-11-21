@@ -4,12 +4,14 @@ import SwiftUI
 struct CalendarEventPopover: View {
     @State var form: CalendarEventForm
     @State var failure: String?
+    var info: CalendarBlockInfo?
     let onClose: () -> Void
     @EnvironmentObject var e: Engine
 
-    init(form: CalendarEventForm, failure: String? = nil, onClose: @escaping () -> Void) {
+    init(form: CalendarEventForm, info: CalendarBlockInfo? = nil, failure: String? = nil, onClose: @escaping () -> Void) {
         _form = State(initialValue: form)
         _failure = State(initialValue: failure)
+        self.info = info
         self.onClose = onClose
     }
 

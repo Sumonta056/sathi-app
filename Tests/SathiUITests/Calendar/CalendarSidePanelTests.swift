@@ -19,13 +19,9 @@ struct CalendarSidePanelTests {
         }
     }
 
-    private func page(
-        _ h: EngineHarness,
-        _ kind: ReportRange,
-        editing: CalendarActivityEdit? = nil
-    ) throws -> InspectableView<ViewType.ClassifiedView> {
+    private func page(_ h: EngineHarness, _ kind: ReportRange) throws -> InspectableView<ViewType.ClassifiedView> {
         let range = CalendarPageRange.containing(day(2026, 3, 4, 12), kind: kind, calendar: h.engine.rangeCalendar)
-        return try CalendarPage(range: range, editing: editing).environmentObject(h.engine).inspect()
+        return try CalendarPage(range: range).environmentObject(h.engine).inspect()
     }
 
     @Test func hiddenPanelLeavesTheGridAndTheSummary() throws {
@@ -75,10 +71,10 @@ struct CalendarSidePanelTests {
         #expect(h.engine.data.prefs.calendarPage.sidePanelShown == true)
     }
 
-    @Test func theEditPanelStillOpensWhileThePanelIsHidden() throws {
+    @Test func thePageNeverShowsTheActivityEditPanel() {
         let h = harness(shown: false)
-        let edit = CalendarActivityEdit(day: DayKey(coding.start, calendar: h.engine.rangeCalendar), target: .activity(coding.id))
-        let sut = try page(h, .day, editing: edit)
-        #expect(throws: Never.self) { try sut.find(ActivityEditPanel.self) }
+        for kind in ReportRange.allCases {
+            #expect((try? page(h, kind).find(ActivityEditPanel.self)) == nil)
+        }
     }
 }

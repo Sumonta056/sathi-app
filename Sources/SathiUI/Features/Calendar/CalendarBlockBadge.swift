@@ -16,6 +16,7 @@ struct CalendarBlockBadge: View {
 
 struct CalendarBlockBadges: View {
     let laid: CalendarLaidBlock
+    var openHidden: (() -> Void)?
 
     var body: some View {
         if laid.block.copies > 1 { CalendarBlockBadge(text: Copywriter.calendarCopies(laid.block.copies)) }

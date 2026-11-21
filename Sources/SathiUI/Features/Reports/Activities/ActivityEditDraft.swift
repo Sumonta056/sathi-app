@@ -10,6 +10,7 @@ struct ActivityEditDraft: Equatable {
     var awayPlaceName: String?
     var calendarID: String?
     var keepsCalendar = false
+    var day: DayKey?
     private(set) var unlistedCalendarID: String?
     private(set) var isAway: Bool
     private let calendarAllowed: Bool
