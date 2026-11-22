@@ -98,4 +98,14 @@ extension UIMetrics {
     static let promptRunFill: Double = 0.12
     static let promptRunTrack: Double = 0.25
     static let promptOrGap: CGFloat = 12
+    static let promptBackBorder: CGFloat = 1
+    static let promptBackBorderOpacity: Double = 0.45
+    static let promptBackFill: Double = 0.07
+    static let promptBackPadding = EdgeInsets(top: 8, leading: 18, bottom: 8, trailing: 16)
+    static let promptBackKeepGap: CGFloat = 20
+    static let promptBackKeyGap: CGFloat = 10
+    static let promptBackKeyFont: CGFloat = 12
+    static let promptBackKeyPadding = EdgeInsets(top: 2, leading: 6, bottom: 2, trailing: 6)
+    static let promptBackKeyRadius: CGFloat = 5
+    static let promptBackKeyFill: Double = 0.14
 }

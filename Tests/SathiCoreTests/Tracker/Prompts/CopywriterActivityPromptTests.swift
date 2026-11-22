@@ -59,7 +59,7 @@ struct CopywriterActivityPromptTests {
 
     @Test func runningCardWordsMatchTheSpec() {
         #expect(Copywriter.activityPromptNowRunning == "NOW RUNNING")
-        #expect(Copywriter.activityPromptBeforeYouLeft == "BEFORE YOU LEFT")
+        #expect(Copywriter.activityPromptBeforeYouLeft == "WHERE YOU LEFT OFF")
         #expect(Copywriter.activityPromptLastActivity == "LAST ACTIVITY")
         #expect(Copywriter.activityPromptOrSwitch == "or switch to something new")
         #expect(Copywriter.activityPromptWelcomeTitle == "Welcome back. Where were you?")
@@ -86,5 +86,17 @@ struct CopywriterActivityPromptTests {
         let exact = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 20, length: 20, calendar: Fix.calendar)
         #expect(over == started + " · 45 min · 30 min over")
         #expect(exact == started + " · 20 of 20 min")
+    }
+
+    @Test(arguments: [
+        (AwayCause.locked, "Mac locked"),
+        (AwayCause.asleep, "Mac went to sleep"),
+        (AwayCause.idle, "Mac idle"),
+        (AwayCause.onBreak, "on a break"),
+        (AwayCause.chosen, "you went away"),
+    ])
+    func backDetailSaysTheMinutesTheStopTimeAndTheShortCause(cause: AwayCause, short: String) {
+        let line = Copywriter.activityPromptBackDetail(minutes: 42, stoppedAt: Fix.at(15, 15), cause: cause, calendar: Fix.calendar)
+        #expect(line == "42 min · stopped " + Fix.clock(Fix.at(15, 15)) + ", " + short)
     }
 }

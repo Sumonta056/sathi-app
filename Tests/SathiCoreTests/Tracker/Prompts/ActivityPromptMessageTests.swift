@@ -45,18 +45,20 @@ struct ActivityPromptMessageTests {
     }
 
     @Test(arguments: [
-        (AwayCause.asleep, "when the Mac went to sleep."),
-        (AwayCause.locked, "when the Mac was locked."),
-        (AwayCause.idle, "when the Mac was idle."),
-        (AwayCause.onBreak, "when you took a break."),
-        (AwayCause.chosen, "when you went away."),
+        (AwayCause.asleep, "Mac went to sleep"),
+        (AwayCause.locked, "Mac locked"),
+        (AwayCause.idle, "Mac idle"),
+        (AwayCause.onBreak, "on a break"),
+        (AwayCause.chosen, "you went away"),
     ])
-    func backNamesTheStoppedActivityByCause(cause: AwayCause, tail: String) {
+    func backCardDetailNamesTheCauseShortly(cause: AwayCause, tail: String) {
         let s = Fix.screen(.welcomeBack) {
             $0.away?.cause = cause
             $0.stoppedByAway = "Code review"
+            $0.stoppedStart = Fix.at(9, 15)
+            $0.stoppedEnd = Fix.at(9, 55)
         }
-        #expect(s.card?.detail == "Code review stopped at " + Fix.clock(Fix.at(9, 55)) + " " + tail)
+        #expect(s.card?.detail == "40 min · stopped " + Fix.clock(Fix.at(9, 55)) + ", " + tail)
         #expect(s.message == "You were away 35 min.")
     }
 

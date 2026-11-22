@@ -49,7 +49,7 @@ struct ActivityPromptReasonTests {
         case .whatNow: Expected(tag: "TIME TO CHECK", title: "What are you doing now?", start: "Start", keep: "Continue Coding")
         case .center: Expected(tag: "YOU ASKED", title: "Switch to something new?", start: "Switch", keep: "Keep Code review")
         case .stillOnIt: Expected(tag: "STILL ON IT?", title: "Still on Code review?", start: "Switch", keep: "Keep going +15 min")
-        case .welcomeBack: Expected(tag: "WELCOME BACK", title: "Welcome back. Where were you?", start: "Start", keep: "Back to Coding")
+        case .welcomeBack: Expected(tag: "WELCOME BACK", title: "Welcome back. Where were you?", start: "Start", keep: "Continue")
         case .todoDue: Expected(tag: "TO-DO DUE", title: "Write report", start: "Switch to it", keep: "Keep Code review")
         case .eventAsk: Expected(tag: "CALENDAR EVENT", title: "Log “Standup” now?", start: "Log it", keep: nil)
         }
