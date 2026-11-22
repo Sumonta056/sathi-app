@@ -81,12 +81,14 @@ struct ActivityPromptCardTests {
         let s = Fix.screen(.welcomeBack) {
             $0.lastActivity = ActivityDraft(text: "Code review", category: "Coding")
             $0.stoppedByAway = "Code review"
+            $0.stoppedStart = Fix.at(9, 13)
+            $0.stoppedEnd = Fix.at(9, 55)
         }
         let card = try #require(s.card)
-        #expect(card.tag == "BEFORE YOU LEFT")
+        #expect(card.tag == "WHERE YOU LEFT OFF")
         #expect(card.text == "Code review")
         #expect(card.category == "Coding")
-        #expect(card.detail == "Code review stopped at " + Fix.clock(Fix.at(9, 55)) + " when the Mac went to sleep.")
+        #expect(card.detail == "42 min · stopped " + Fix.clock(Fix.at(9, 55)) + ", Mac went to sleep")
         #expect(card.progress == nil)
         #expect(s.title == "Welcome back. Where were you?")
         #expect(s.message == "You were away 35 min.")

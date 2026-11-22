@@ -91,13 +91,24 @@ package enum ActivityPromptBuilder {
         p.showsWhere = true
         p.showsIWasHere = s.away?.fromIdle == true && s.offersIWasHere
         p.keep = s.lastActivity.map { .backTo($0.text) }
-        p.card = backCard(s, detail: s.stoppedByAway == nil ? "" : p.message)
+        p.card = backCard(s, detail: backDetail(s))
         if p.card != nil, let away = s.away {
             p.title = Copy.activityPromptWelcomeTitle
             p.message = Copy.activityPromptAwayFor(minutes: minutes(from: away.start, to: away.end))
         }
         p.startedChoices = startedChoices(s)
         return p
+    }
+
+    private static func backDetail(_ s: TrackerPromptState) -> String {
+        guard let text = s.stoppedByAway, text == s.lastActivity?.text, let start = s.stoppedStart, let end = s.stoppedEnd,
+              let away = s.away else { return "" }
+        return Copy.activityPromptBackDetail(
+            minutes: minutes(from: start, to: end),
+            stoppedAt: end,
+            cause: away.cause,
+            calendar: s.calendar
+        )
     }
 
     private static func backMessage(_ s: TrackerPromptState) -> String {

@@ -92,7 +92,7 @@ extension Copywriter {
         case let .keep(text): return "Keep " + text
         case let .keepGoing(minutes): return "Keep going +\(minutes) min"
         case .stillOnLate: return trackerStillOnIt
-        case let .backTo(text): return "Back to " + text
+        case .backTo: return activityPromptContinue
         }
     }
 

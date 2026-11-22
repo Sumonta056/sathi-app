@@ -59,7 +59,7 @@ struct EnginePromptStartedTests {
     @Test func backNamesTheActivityTheAwayStopped() {
         let h = backAfterLock()
         let s = screen(h, .welcomeBack)
-        #expect(s?.card?.detail == "Write spec stopped at " + clock(wed(10, 20)) + " when the Mac was locked.")
+        #expect(s?.card?.detail == "20 min · stopped " + clock(wed(10, 20)) + ", Mac locked")
         #expect(s?.message == "You were away 30 min.")
     }
 

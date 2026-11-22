@@ -61,7 +61,7 @@ struct ActivityPromptBuilderTests {
         #expect(PromptKeep.keep("Spec").label == "Keep Spec")
         #expect(PromptKeep.keepGoing(15).label == "Keep going +15 min")
         #expect(PromptKeep.stillOnLate.label == "Still on it")
-        #expect(PromptKeep.backTo("Spec").label == "Back to Spec")
+        #expect(PromptKeep.backTo("Spec").label == "Continue")
     }
 
     @Test func endsBeforeTheExpectedEndAsksStillOnIt() {

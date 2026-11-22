@@ -22,13 +22,17 @@ struct ActivityPromptCardTests {
                 end: Prompt.now.addingTimeInterval(-300)
             )
         }
-        if kind == .welcomeBack { s.stoppedByAway = "Coding" }
+        if kind == .welcomeBack {
+            s.stoppedByAway = "Coding"
+            s.stoppedStart = s.away?.start.addingTimeInterval(-1800)
+            s.stoppedEnd = s.away?.start
+        }
         return s
     }
 
     private func stoppedLine() -> String {
         let away = state(.welcomeBack).away
-        return away.map { Copywriter.activityPromptStopped("Coding", at: $0.start, cause: $0.cause, calendar: Prompt.calendar) } ?? ""
+        return away.map { "30 min · stopped " + clock($0.start) + ", Mac went to sleep" } ?? ""
     }
 
     private func expected(_ kind: PromptKind) -> (tag: String, name: String, detail: String) {
@@ -36,7 +40,7 @@ struct ActivityPromptCardTests {
         switch kind {
         case .whatNow: return ("LAST ACTIVITY", "Coding", "Reading ended at " + clock(Prompt.now.addingTimeInterval(-300)) + ".")
         case .center, .stillOnIt: return ("NOW RUNNING", "Code review", running)
-        case .welcomeBack: return ("BEFORE YOU LEFT", "Coding", stoppedLine())
+        case .welcomeBack: return ("WHERE YOU LEFT OFF", "Coding", stoppedLine())
         case .eventAsk, .todoDue: return ("", "", "")
         }
     }

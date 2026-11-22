@@ -46,6 +46,8 @@ A manual Merge joins selected activities of one day on the Activities page, with
 
 Add activity has an Away switch, so the user can log a past Away with a place.
 
+After an Away, the Welcome back popup shows a "Where you left off" card: the last activity, its category, how long it ran, and when and why it stopped ("42 min · stopped 3:15 PM, Mac locked"). A short "Continue ↵" button resumes it.
+
 ## Calendar page
 
 A Calendar page (off by default, Settings → General, marked Experimental there only; the sidebar has no tag) shows calendar events and activities on one 6 AM to 6 AM grid (Day, Week, Month) and creates, edits, and deletes events.

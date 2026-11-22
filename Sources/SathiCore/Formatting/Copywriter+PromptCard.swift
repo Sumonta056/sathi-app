@@ -2,7 +2,7 @@ import Foundation
 
 extension Copywriter {
     package static let activityPromptNowRunning = "NOW RUNNING"
-    package static let activityPromptBeforeYouLeft = "BEFORE YOU LEFT"
+    package static let activityPromptBeforeYouLeft = "WHERE YOU LEFT OFF"
     package static let activityPromptLastActivity = "LAST ACTIVITY"
     package static let activityPromptOrSwitch = "or switch to something new"
     package static let activityPromptWelcomeTitle = "Welcome back. Where were you?"

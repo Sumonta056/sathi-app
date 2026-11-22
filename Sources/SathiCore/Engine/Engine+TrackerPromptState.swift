@@ -42,6 +42,7 @@ extension Engine {
             s.offersIWasHere = offersIWasHere
             s.loggedWhileAway = trackerRuntime.loggedWhileAway
             s.stoppedByAway = trackerRuntime.endedByAway?.text
+            fillStopped(&s)
         }
         s.places = awayPlaces
         if kind == .whatNow || kind == .center { s.runningEvent = unloggedRunningEvent() }
