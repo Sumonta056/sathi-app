@@ -25,7 +25,7 @@ struct ActivityEditWhen: View {
                     .fixedSize()
                     .accessibilityIdentifier("activity.edit.length")
             }
-            TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+            FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                 ForEach(Limits.activityEditLengthChips, id: \.self) { minutes in
                     PromptBox(
                         label: Copywriter.activitiesChipLength(minutes), on: false,

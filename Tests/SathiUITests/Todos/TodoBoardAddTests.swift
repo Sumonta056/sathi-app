@@ -15,42 +15,12 @@ struct TodoBoardAddTests {
         let box = Box()
         let board = TodoBoard(
             sections: h.engine.todoPage(.smart(.all)).sections,
-            editingID: .constant(nil),
             reorder: .constant(TodoReorder())
         ) { box.got.append($0) }
         let sut = try hosted(board, h).inspect()
         try Find.button(sut, label: "Add to-do to Work").tap()
         try Find.button(sut, label: "Add to-do to Inbox").tap()
         #expect(box.got == ["work", "inbox"])
-    }
-
-    @Test func aChosenListIsTheTargetOnlyInBoard() async {
-        let h = await EngineHarness.pageFixture(allView: .board)
-        let page = h.engine.todoPage(.smart(.all))
-        let fallback = page.targetListID
-        #expect(TodoItemsColumn.addTarget(page, chosen: "work", board: true) == "work")
-        #expect(TodoItemsColumn.addTarget(page, chosen: "work", board: false) == fallback)
-        #expect(TodoItemsColumn.addTarget(page, chosen: nil, board: true) == fallback)
-        #expect(TodoItemsColumn.addTarget(page, chosen: "gone", board: true) == fallback)
-    }
-
-    @Test func aPageWithNoTargetHasNoField() async {
-        let h = await EngineHarness.pageFixture(allView: .board)
-        let page = h.engine.todoPage(.smart(.completed))
-        #expect(TodoItemsColumn.addTarget(page, chosen: "work", board: true) == nil)
-    }
-
-    @Test func theAddFieldShowsAChosenList() async throws {
-        let h = await EngineHarness.pageFixture()
-        let sut = try hosted(TodoAddField(listID: "work", listName: "Work"), h).inspect()
-        let chip = try sut.find(viewWithAccessibilityIdentifier: "todos.add.list")
-        #expect(throws: Never.self) { try chip.find(text: Copywriter.todoAddInList("Work")) }
-    }
-
-    @Test func theAddFieldShowsNoListByDefault() async throws {
-        let h = await EngineHarness.pageFixture()
-        let sut = try hosted(TodoAddField(listID: "inbox"), h).inspect()
-        #expect((try? sut.find(viewWithAccessibilityIdentifier: "todos.add.list")) == nil)
     }
 
     @Test func onlyARealWidthKeepsThePlacement() {

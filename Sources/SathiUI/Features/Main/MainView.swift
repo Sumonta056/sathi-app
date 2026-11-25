@@ -19,12 +19,16 @@ struct MainView: View {
             }
             .overlay(alignment: .leading) { MainSidebarOverlay(route: route, isShown: $sidebarOverlay) }
             .ignoresSafeArea()
+            .overlay { TodoPopupHost() }
             .overlay(alignment: .top) { WindowDragStrip().frame(height: UIMetrics.mainDragStripHeight) }
             .environment(\.mainLayout, layout)
             .onAppear(perform: settle)
             .onChange(of: e.data.prefs.calendarPage.isOn) { _ in settle() }
             .onChange(of: e.data.prefs.todos.isOn) { _ in settle() }
-            .onChange(of: route.page) { _ in settle() }
+            .onChange(of: route.page) { _ in
+                settle()
+                e.closeTodoPopup()
+            }
         }
         .frame(minWidth: UIMetrics.mainWindowMinSize.width, minHeight: UIMetrics.mainWindowMinSize.height)
         .ignoresSafeArea()

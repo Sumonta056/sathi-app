@@ -3,6 +3,7 @@ import SwiftUI
 
 struct TodoDueDateChip: View {
     @Binding var date: Date
+    var emptyLabel: String?
     @State private var isOpen = false
     @State private var offset = 0
     @EnvironmentObject var e: Engine
@@ -34,7 +35,8 @@ struct TodoDueDateChip: View {
     }
 
     private var label: String {
-        Copywriter.calendarEventDate(DayKey(date, calendar: Calendar.gregorian(in: e.calendar.timeZone)), calendar: e.calendar)
+        if let emptyLabel { return emptyLabel }
+        return Copywriter.calendarEventDate(DayKey(date, calendar: Calendar.gregorian(in: e.calendar.timeZone)), calendar: e.calendar)
     }
 }
 

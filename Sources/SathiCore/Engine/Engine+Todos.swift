@@ -29,6 +29,7 @@ extension Engine {
         guard access == .allowed else {
             todoPageAllLists = []
             applyTodos(.empty)
+            pruneTodoPopup()
             return todosRead()
         }
         let all = todos.lists()
@@ -45,6 +46,7 @@ extension Engine {
         syncCalendarChangeListener()
         if !new.isOn {
             todosTurnedOff()
+            closeTodoPopup()
             todoRuntime.stale = true
             todoRuntime.token += 1
             todoRuntime.loadedRevision = nil
@@ -78,6 +80,7 @@ extension Engine {
         let cur = todoSnapshot
         if cur.lists == next.lists, cur.open == next.open, cur.recentCompleted == next.recentCompleted { return }
         todoSnapshot = next
+        pruneTodoPopup()
     }
 
     private static func todoSnapshot(lists: [TodoList], items: [Todo], revision: Int) -> TodoSnapshot {

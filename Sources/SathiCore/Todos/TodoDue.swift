@@ -1,6 +1,6 @@
 import Foundation
 
-package struct TodoDue: Equatable, Sendable {
+package struct TodoDue: Hashable, Sendable {
     package var date: Date
     package var hasTime: Bool
 

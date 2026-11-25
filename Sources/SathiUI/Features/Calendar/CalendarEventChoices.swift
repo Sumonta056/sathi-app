@@ -8,7 +8,7 @@ struct CalendarEventChoices: View {
     var body: some View {
         VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             ActivityFieldLabel(text: Copywriter.calendarEventCalendar.uppercased())
-            TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+            FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                 ForEach(calendars) { c in
                     PromptBox(
                         label: c.title, on: c.id == selection, id: "calendar.event.choice." + c.id,

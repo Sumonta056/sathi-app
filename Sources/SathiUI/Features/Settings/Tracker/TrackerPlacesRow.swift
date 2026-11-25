@@ -39,7 +39,7 @@ struct TrackerPlacesRow: View {
             Text(verbatim: title)
                 .font(Typography.hint)
                 .foregroundStyle(Night.faint)
-            TrackerFlowLayout(spacing: UIMetrics.trackerChipSpacing) { chips() }
+            FlowLayout(spacing: UIMetrics.trackerChipSpacing) { chips() }
         }
     }
 }

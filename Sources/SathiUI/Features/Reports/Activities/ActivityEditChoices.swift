@@ -11,7 +11,7 @@ struct ActivityEditChoices: View {
         VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             if !draft.isAway {
                 ActivityFieldLabel(text: Copywriter.activitiesFieldCategory)
-                TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+                FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                     ForEach(categories) { c in
                         PromptBox(
                             label: c.name, on: draft.category == c.name, id: "activity.category." + c.name,
@@ -26,7 +26,7 @@ struct ActivityEditChoices: View {
             }
             if draft.showsCalendar {
                 ActivityFieldLabel(text: Copywriter.activitiesFieldCalendar)
-                TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+                FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                     PromptBox(
                         label: Copywriter.activitiesNoCalendar, on: draft.calendarID == nil, id: "activity.calendar.none",
                         look: .activityEdit(Night.promptSecondary)
@@ -56,7 +56,7 @@ struct ActivityEditPlaces: View {
     var body: some View {
         VStack(alignment: .leading, spacing: UIMetrics.activitiesFieldGap) {
             ActivityFieldLabel(text: Copywriter.activitiesFieldPlace)
-            TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+            FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                 ForEach(builtIns, id: \.self) { place in
                     chip(Copywriter.trackerAwayPlace(place), on: draft.awayPlace == place && !isUserPlace, id: "report.place." + place.rawValue) {
                         draft.pickPlace(place)

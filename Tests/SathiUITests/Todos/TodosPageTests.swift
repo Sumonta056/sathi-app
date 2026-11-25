@@ -165,13 +165,6 @@ struct TodoItemsColumnTests {
         #expect(throws: Never.self) { try sut.find(text: Copywriter.todoEmptyList) }
     }
 
-    @Test func theAddFieldShowsOnAnEditableListAndNotOnAReadOnlyOne() async throws {
-        let h = await EngineHarness.pageFixture()
-        #expect(throws: Never.self) { try column(h, .list("inbox")).find(TodoAddField.self) }
-        #expect((try? column(h, .list("ro")).find(TodoAddField.self)) == nil)
-        #expect((try? column(h, .smart(.completed)).find(TodoAddField.self)) == nil)
-    }
-
     @Test func aReadOnlyListShowsItsRowsAsReadOnly() async throws {
         let h = await EngineHarness.pageFixture()
         let sut = try column(h, .list("ro"))

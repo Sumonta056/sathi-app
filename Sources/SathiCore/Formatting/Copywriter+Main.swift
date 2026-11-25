@@ -7,6 +7,7 @@ extension Copywriter {
     package static let mainTrackerOff = "TRACKER OFF"
     package static let mainMenuFile = "File"
     package static let mainMenuClose = "Close"
+    package static let close = "Close"
 
     package static func mainTrackerHours(_ start: Date, _ end: Date, askEvery: Int, calendar: Calendar) -> String {
         trackerSpan(start, end, calendar: calendar) + " · asks every \(askEvery) min"

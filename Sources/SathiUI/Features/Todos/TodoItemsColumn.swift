@@ -4,9 +4,6 @@ import SwiftUI
 struct TodoItemsColumn: View {
     let selection: TodoSelection
     @State private var showCompleted: Bool
-    @State private var editingID: String?
-    @State private var addListID: String?
-    @State private var addFocus = 0
     @State private var reorder = TodoReorder()
     @State private var frames = TodoRowFrames()
     @Environment(\.mainLayout) private var layout
@@ -22,9 +19,6 @@ struct TodoItemsColumn: View {
         let rows = showCompleted ? page.open + page.completed : page.open
         VStack(alignment: .leading, spacing: UIMetrics.todoItemsSpacing) {
             TodoItemsHeader(page: page, accent: accent, showCompleted: $showCompleted)
-            if let target = Self.addTarget(page, chosen: addListID, board: isBoard) {
-                TodoAddField(listID: target, due: page.defaultDue, listName: chosenName(page, target), focusToken: addFocus)
-            }
             ScrollView(showsIndicators: false) {
                 VStack(alignment: .leading, spacing: 0) {
                     if rows.isEmpty {
@@ -36,9 +30,8 @@ struct TodoItemsColumn: View {
                     if page.sections.isEmpty {
                         ForEach(rows, id: \.id) { item($0, peers: page.open) }
                     } else if isBoard {
-                        TodoBoard(sections: page.sections, editingID: $editingID, reorder: $reorder) { id in
-                            addListID = id
-                            addFocus += 1
+                        TodoBoard(sections: page.sections, reorder: $reorder) { id in
+                            if let popup = e.newTodoPopup(selection, chosen: id) { e.openTodoPopup(popup) }
                         }
                     } else {
                         ForEach(page.sections, id: \.list.id) { section in
@@ -51,20 +44,21 @@ struct TodoItemsColumn: View {
                 .onPreferenceChange(TodoRowFramesKey.self) { frames.all = $0 }
             }
         }
-        .onChange(of: isBoard) { _ in addListID = nil }
         .padding(Self.padding(layout))
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
     }
 
     @ViewBuilder private func item(_ todo: Todo, peers: [Todo]) -> some View {
-        if editingID == todo.id {
-            TodoEditCard(todo: todo) { editingID = nil }
-        } else if Self.canDrag(selection), !todo.isDone {
-            TodoRow(todo: todo, canEdit: canEdit(todo)) { editingID = todo.id }
+        if Self.canDrag(selection), !todo.isDone {
+            TodoRow(todo: todo, canEdit: canEdit(todo)) { open(todo) }
                 .todoReorder(todo.id, peers: peers.map(\.id), frames: frames, state: $reorder) { e.moveTodo($0, before: $1) }
         } else {
-            TodoRow(todo: todo, canEdit: canEdit(todo)) { editingID = todo.id }
+            TodoRow(todo: todo, canEdit: canEdit(todo)) { open(todo) }
         }
+    }
+
+    private func open(_ todo: Todo) {
+        e.openTodoPopup(.edit(id: todo.id, fromCalendar: false))
     }
 
     static func canDrag(_ selection: TodoSelection) -> Bool {
@@ -76,17 +70,6 @@ struct TodoItemsColumn: View {
 
     private var isBoard: Bool {
         selection == .smart(.all) && e.data.prefs.todos.allView == .board
-    }
-
-    static func addTarget(_ page: TodoPageModel, chosen: String?, board: Bool) -> String? {
-        guard page.targetListID != nil else { return nil }
-        if board, let chosen, page.sections.contains(where: { $0.list.id == chosen && $0.list.canEdit }) { return chosen }
-        return page.targetListID
-    }
-
-    private func chosenName(_ page: TodoPageModel, _ target: String) -> String? {
-        guard isBoard, addListID == target else { return nil }
-        return page.sections.first { $0.list.id == target }?.list.name
     }
 
     private var accent: Color {

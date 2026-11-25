@@ -64,11 +64,4 @@ struct EngineTodoAddDueTests {
         #expect(TodoDue(date: day(2026, 3, 5, 9, 5), hasTime: true).minutes(calendar: cal) == 9 * 60 + 5)
         #expect(TodoDue(date: day(2026, 3, 5), hasTime: false).minutes(calendar: cal) == nil)
     }
-
-    @Test func theAddTitleClearsOnlyAfterADoneAdd() {
-        #expect(TodoAddRule.titleAfterAdd(current: "Milk", sent: "Milk", result: .done(id: "x")) == "")
-        #expect(TodoAddRule.titleAfterAdd(current: "Milk", sent: "Milk", result: .failed) == "Milk")
-        #expect(TodoAddRule.titleAfterAdd(current: "Milk", sent: "Milk", result: .missing) == "Milk")
-        #expect(TodoAddRule.titleAfterAdd(current: "Milk 2", sent: "Milk", result: .done(id: "x")) == "Milk 2")
-    }
 }
