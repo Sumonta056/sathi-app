@@ -5,7 +5,6 @@ struct TodoBoard: View {
     static let space = "todo.board"
 
     let sections: [TodoListSection]
-    @Binding var editingID: String?
     @Binding var reorder: TodoReorder
     let onAdd: (String) -> Void
     @State private var width: Double?
@@ -66,7 +65,6 @@ struct TodoBoard: View {
     private func card(_ section: TodoListSection) -> some View {
         TodoBoardCard(
             section: section,
-            editingID: $editingID,
             reorder: $reorder,
             onAdd: section.list.canEdit ? { onAdd(section.list.id) } : nil,
             drag: drag(section.list.id)

@@ -17,8 +17,7 @@ struct CopywriterTodoBoardTests {
         #expect(Copywriter.todoViewBoard == "Board")
     }
 
-    @Test func theAddFieldListAndSwitchLabels() {
-        #expect(Copywriter.todoAddInList("Work") == "In Work")
+    @Test func theSwitchGroupLabel() {
         #expect(Copywriter.todoViewLabel == "View")
     }
 }

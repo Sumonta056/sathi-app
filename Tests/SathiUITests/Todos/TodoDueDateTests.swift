@@ -16,7 +16,7 @@ struct TodoDueDateTests {
     }
 
     private func due(_ h: EngineHarness, date: Date) throws -> InspectableView<ViewType.ClassifiedView> {
-        let view = TodoEditDue(hasDate: .constant(true), date: .constant(date), minutes: .constant(nil))
+        let view = TodoPopupDue(hasDate: .constant(true), date: .constant(date), minutes: .constant(nil))
         return try hosted(view, h).inspect()
     }
 

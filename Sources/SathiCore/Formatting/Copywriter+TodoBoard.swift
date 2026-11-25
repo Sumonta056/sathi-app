@@ -11,8 +11,6 @@ extension Copywriter {
     package static let todoBoardColumnsAuto = "Auto"
     package static let todoBoardDropHere = "Drop here"
 
-    package static func todoAddInList(_ list: String) -> String { "In \(list)" }
-
     package static func todoBoardAdd(list: String) -> String { "Add to-do to \(list)" }
 
     package static func todoBoardColumns(_ choice: TodoBoardColumnChoice) -> String {

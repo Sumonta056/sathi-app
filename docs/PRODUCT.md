@@ -56,10 +56,12 @@ The page week starts on Saturday, Day and Week have a row zoom, and a side panel
 
 Day and Week split each day into Actual (activities, left) and Plan (calendar events, right): every item is one block from its real start to its real end, 2 items that start under 30 min apart sit side by side and a later one is raised, Day cards link an activity to the event it was done during, to-do pills sit on a dashed due line in Plan, and Week shows 3, 4, 5 or 7 days.
 
-Hover opens nothing. A click on a block opens 1 popup next to it: an activity or Away block opens the full Edit activity form, an event opens Edit event (with its done-during activities, Start as activity, and Open in Calendar), a "+N" badge opens an "Also here" list, and a to-do pill opens the to-do with Mark done and Open in Reminders. Both edit popups have a date chip that moves the item to another day and keeps its clock times. The Calendar page has no side edit panel.
+Hover opens nothing. A click on a block opens 1 popup next to it: an activity or Away block opens the full Edit activity form, an event opens Edit event (with its done-during activities, Start as activity, and Open in Calendar), and a "+N" badge opens an "Also here" list. A to-do pill or chip (Day, Week, and Month) opens the To-do popup at the centre of the window, not next to the pill, with Mark done and Open in Reminders. Both edit popups have a date chip that moves the item to another day and keeps its clock times. The Calendar page has no side edit panel.
 
 The Calendar page has no Merge.
 
 ## To-dos
 
 To-dos (off by default, Settings → To-dos) shows the user's Apple Reminders on a To-dos page (smart lists, lists, add, edit, done), a "Due today" card in the Quick panel, a day summary line, chips on the Calendar page, and a To-do due prompt in the activity tracker. Apple Reminders is the only store.
+
+Add and edit happen in one To-do popup at the centre of the window, over a dimmed page. The "New to-do" button in the page header or ⌘N opens it to add; a board's `+` opens it with that list; a click on a to-do opens it to edit. It has the title, notes, a due date and time, and list chips. Return saves, Esc cancels, and a click on the dimmed page closes it only when nothing changed.

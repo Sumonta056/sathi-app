@@ -1,3 +1,4 @@
+import SathiCore
 import SwiftUI
 
 struct MainDrawer<Content: View>: View {
@@ -18,18 +19,20 @@ struct MainDrawer<Content: View>: View {
 }
 
 struct MainDim: View {
+    var tapCloses = true
     let close: () -> Void
 
     var body: some View {
         ZStack {
             Night.sidebar.opacity(UIMetrics.mainDrawerDimOpacity)
                 .contentShape(Rectangle())
-                .onTapGesture(perform: close)
+                .onTapGesture { if tapCloses { close() } }
+                .accessibilityHidden(true)
             Button(action: close) { EmptyView() }
                 .buttonStyle(.plain)
                 .keyboardShortcut(.cancelAction)
                 .opacity(0)
-                .accessibilityHidden(true)
+                .accessibilityLabel(Copywriter.close)
         }
     }
 }

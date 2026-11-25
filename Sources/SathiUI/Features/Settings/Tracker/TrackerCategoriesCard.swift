@@ -11,7 +11,7 @@ struct TrackerCategoriesCard: View {
         SettingsSection(Copywriter.trackerCategories) {
             SettingsCard {
                 VStack(alignment: .leading, spacing: UIMetrics.sectionSpacing) {
-                    TrackerFlowLayout(spacing: UIMetrics.chipSpacing) {
+                    FlowLayout(spacing: UIMetrics.chipSpacing) {
                         ForEach(list) { TrackerCategoryChip(category: $0) }
                         if !full { addButton }
                     }

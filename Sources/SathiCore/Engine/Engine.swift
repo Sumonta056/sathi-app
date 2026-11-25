@@ -40,6 +40,8 @@ package final class Engine: ObservableObject {
     @Published package internal(set) var mergeUndo: ManualMergeUndo?
     @Published package internal(set) var todoSnapshot = TodoSnapshot.empty
     @Published package internal(set) var todoAccess = TodoAccess.notAsked
+    @Published package internal(set) var todoPopup: TodoPopup?
+    @Published package internal(set) var todoPopupStatus = TodoPopupStatus()
 
     package let status = StatusModel()
     let store: StateStore

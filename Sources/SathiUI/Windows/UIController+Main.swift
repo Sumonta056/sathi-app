@@ -62,6 +62,7 @@ extension UIController {
     }
 
     func mainWillClose() {
+        engine?.closeTodoPopup()
         mainWindow?.contentView = nil
         mainWindow = nil
         mainRoute = nil
