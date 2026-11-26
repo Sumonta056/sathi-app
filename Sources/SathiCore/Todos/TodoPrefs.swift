@@ -11,6 +11,8 @@ package struct TodoPrefs: Codable, Equatable, Sendable {
     package var listOrder: [String] = []
     package var boardColumns: TodoBoardColumnChoice = .auto
     package var boardLayouts: [String: [[String]]] = [:]
+    package var tags: [String: [String]] = [:]
+    package var tagColors: [String: String] = [:]
 
     package init(
         isOn: Bool = false,
@@ -25,7 +27,7 @@ package struct TodoPrefs: Codable, Equatable, Sendable {
     }
 
     private enum CodingKeys: String, CodingKey {
-        case isOn, hiddenListIDs, askWhenDue, newListAccountID, order, allView, sideHidden, listOrder, boardColumns, boardLayouts
+        case isOn, hiddenListIDs, askWhenDue, newListAccountID, order, allView, sideHidden, listOrder, boardColumns, boardLayouts, tags, tagColors
     }
 
     package init(from decoder: Decoder) throws {
@@ -41,5 +43,7 @@ package struct TodoPrefs: Codable, Equatable, Sendable {
         listOrder = c.lenient(.listOrder, or: d.listOrder)
         boardColumns = (try? c.known(.boardColumns, or: d.boardColumns)) ?? d.boardColumns
         boardLayouts = c.lenient(.boardLayouts, or: d.boardLayouts)
+        tags = c.lenientMap(.tags, or: d.tags)
+        tagColors = c.lenientMap(.tagColors, or: d.tagColors)
     }
 }

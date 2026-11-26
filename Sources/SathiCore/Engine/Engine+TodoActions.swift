@@ -33,7 +33,9 @@ extension Engine {
     @discardableResult
     package func deleteTodo(_ id: String) async -> TodoWriteResult {
         guard canWriteTodos, isEditableTodo(id) else { return .failed }
-        return await afterTodoWrite(todos.delete(id))
+        let result = todos.delete(id)
+        if case .done = result { removeTodoTags(id) }
+        return await afterTodoWrite(result)
     }
 
     @discardableResult
@@ -41,15 +43,22 @@ extension Engine {
         guard f.isValid else { return .failed }
         let moves = f.listID != t.listID
         guard canWriteTodos, isEditableTodo(t.id), !moves || isEditableTodoList(f.listID) else { return .failed }
+        if Self.onlyTagsChanged(t, f, calendar: calendar) {
+            setTodoTags(t.id, f.tags, colors: f.newTagColors)
+            return .saved
+        }
         let updated = todos.update(t.id, f.edit(calendar: calendar))
         var result = TodoSaveResult.failed
+        var tagID = t.id
         if case .done = updated {
-            if moves, case .done = todos.move(t.id, to: f.listID) {
+            if moves, case let .done(newID) = todos.move(t.id, to: f.listID) {
                 result = .saved
+                tagID = newID
             } else {
                 result = moves ? .partlySaved : .saved
             }
         }
+        if result != .failed { moveTodoTags(from: t.id, to: tagID, f) }
         _ = await afterTodoWrite(updated)
         return result
     }

@@ -70,7 +70,7 @@ extension Engine {
         case let .create(listID, due):
             TodoEditForm(listID: listID, due: due, today: clock.now, calendar: calendar)
         case let .edit(id, _):
-            todoSnapshot.todos.first { $0.id == id }.map { TodoEditForm(todo: $0, calendar: calendar) }
+            todoSnapshot.todos.first { $0.id == id }.map { TodoEditForm(todo: $0, calendar: calendar, tags: todoTags($0.id)) }
         }
     }
 

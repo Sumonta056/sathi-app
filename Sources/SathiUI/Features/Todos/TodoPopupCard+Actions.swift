@@ -4,7 +4,7 @@ import SwiftUI
 extension TodoPopupCard {
     var start: TodoEditForm {
         if e.todoPopup == popup, let held = e.todoPopupStart { return held }
-        if let todo { return TodoEditForm(todo: todo, calendar: e.calendar) }
+        if let todo { return TodoEditForm(todo: todo, calendar: e.calendar, tags: e.todoTags(todo.id)) }
         guard case let .create(listID, due) = popup else {
             return TodoEditForm(listID: "", due: nil, today: e.now, calendar: e.calendar)
         }
@@ -62,7 +62,7 @@ extension TodoPopupCard {
             if let t {
                 await finish(session, engine.saveTodo(t, f))
             } else {
-                await finish(session, engine.addTodo(f.draft(calendar: engine.calendar)))
+                await finish(session, engine.addTodo(f))
             }
         }
     }

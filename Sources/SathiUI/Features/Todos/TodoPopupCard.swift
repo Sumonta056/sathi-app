@@ -80,6 +80,9 @@ struct TodoPopupCard: View {
                 group(Copywriter.todoList) {
                     TodoEditListChips(lists: chipLists, selection: field(\.listID))
                 }
+                group(Copywriter.todoTagsLabel) {
+                    TodoEditTagChips(tags: field(\.tags), newColors: field(\.newTagColors))
+                }
             }
             .disabled(!canEdit)
         }

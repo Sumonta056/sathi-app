@@ -17,7 +17,10 @@ extension TodoEditForm {
     package func isChanged(from start: TodoEditForm, calendar: Calendar) -> Bool {
         title != start.title || notes != start.notes || listID != start.listID
             || due(calendar: calendar) != start.due(calendar: calendar)
+            || tagKeys != start.tagKeys
     }
+
+    private var tagKeys: Set<String> { Set(tags.map(TodoTags.key)) }
 
     private func due(calendar: Calendar) -> TodoDue? {
         TodoDue.make(hasDate: hasDate, date: date, minutes: minutes, calendar: calendar)
