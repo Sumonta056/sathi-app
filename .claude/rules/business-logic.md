@@ -317,7 +317,7 @@ Full rules are in `docs/specs/phase-21-calendar-page.md`. The phase 25 Plan | Ac
 
 Full rules are in `docs/specs/phase-23-todos.md`.
 
-1. To-dos shows the user's Apple Reminders. Apple Reminders is the only store; Sathi saves no to-do on disk. Off by default (`prefs.todos.isOn`). Sathi asks for Reminders access only when the user turns it on (not asked: "Allow Reminders access"; denied: "Open System Settings").
+1. To-dos shows the user's Apple Reminders. Apple Reminders is the only store; Sathi saves no to-do on disk. Sathi saves only its own extras per to-do ID on this Mac: order (rule 19) and tags (rule 25). Off by default (`prefs.todos.isOn`). Sathi asks for Reminders access only when the user turns it on (not asked: "Allow Reminders access"; denied: "Open System Settings").
 2. Two-way: add (title, notes, list, optional due date and time) and edit (title, notes, due, list), both in the To-do popup (rule 24), mark done or not done, move to another list, and delete (after a confirm). Every write goes through the `TodoStore` port. A list that Sathi cannot write (`canEdit == false`) shows its to-dos read-only. On the Today and Scheduled smart lists a new to-do gets today as its due date unless the user picks another date.
 3. Lists: create (name trimmed, not empty, 1 of `Limits.todoListColors`, account; the default is the iCloud account, else the first account that allows new lists) and rename. Sathi never deletes a list.
 4. Not shown, because Apple gives apps no access: list groups, sections, flags, tags, subtasks, list icons, images, and the manual order.
@@ -354,6 +354,16 @@ Full rules are in `docs/specs/phase-23-todos.md`.
    - The popup closes, and unsaved edits drop, when the page changes, the main window closes, To-dos turns off, Reminders access is lost, or its to-do is gone. A create popup also closes when its list is gone, hidden, or read-only; an edit popup whose list becomes read-only stays open and turns read-only.
    - Create start values: due = the page default (today on Today and Scheduled, rule 2; else none); list = the page's list, or the board's list for a board `+`, else the first list Sathi can write in rule 20 order. With no list Sathi can write, "New to-do" is off and no popup opens.
    - A failed write shows an error line and keeps the popup open.
+25. Tags (2026-11-26): Sathi-only tags on a to-do. Apple Reminders tags are not in EventKit, so Sathi never reads or writes them; Sathi tags stay on this Mac and do not sync.
+   - Saved in `prefs.todos.tags` (to-do ID → tag names in the order added) and `prefs.todos.tagColors` (tag name in lower case → hex). A missing value or a value that is not a map gives empty.
+   - A name is trimmed, loses leading `#` characters, has each run of spaces turned into 1 `-`, and is cut to `Limits.todoTagNameMax` (24) characters, and then loses `-` at both ends. An empty name is not added. Names are unique without regard to case; the first spelling stays.
+   - Existing tags = every tag on any to-do, A to Z without regard to case. A tag that no to-do has is gone, and its color entry is removed.
+   - Color: 1 of `Limits.todoListColors`. The user picks it when they make the tag (the first color is picked at the start); the color is kept for the name and used on every to-do. A color not in the palette shows as the last palette color (grey).
+   - To-do popup: a Tags group after List. Each existing tag is a chip (color dot and name) that the user taps to add or remove it. "+ New tag" turns into a field with a row of color swatches; Return adds the tag (selected) and closes the field, Esc closes the field only. A typed name that exists selects that tag and keeps its color. A right-click on a tag chip opens the color swatches; a pick changes the color for that tag everywhere at once. A change of tags counts as a change (rule 24). The tags save with Save or Add; a new to-do takes the ID the store gives back. A read-only list shows the chips off.
+   - Rows and board cards: tag pills (color dot and name on a tint of the color; a long name is cut with "…" at `UIMetrics.todoTagTextMax`), at most `Limits.todoTagsShown` (3), then "+N". A List row shows them between the title and the due text; a narrow List row shows `Limits.todoTagsShownNarrow` (1). A board row shows them on their own line under Repeats and the due text, and they wrap inside the card. A board row with only tags shows its meta line.
+   - A save that changes only the tags writes nothing to Apple Reminders. A move to a list in another account can give the to-do a new ID; Sathi moves its tags to the new ID.
+   - A delete in Sathi removes the to-do's tags. Sathi does not remove the tags of a to-do that is gone from Apple Reminders by itself (a hidden list or an old done to-do is not in the snapshot).
+   - `tags` and `tagColors` decode per entry: a bad entry is dropped and the others stay.
 
 ## Time
 

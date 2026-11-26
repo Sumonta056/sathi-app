@@ -65,3 +65,5 @@ The Calendar page has no Merge.
 To-dos (off by default, Settings → To-dos) shows the user's Apple Reminders on a To-dos page (smart lists, lists, add, edit, done), a "Due today" card in the Quick panel, a day summary line, chips on the Calendar page, and a To-do due prompt in the activity tracker. Apple Reminders is the only store.
 
 Add and edit happen in one To-do popup at the centre of the window, over a dimmed page. The "New to-do" button in the page header or ⌘N opens it to add; a board's `+` opens it with that list; a click on a to-do opens it to edit. It has the title, notes, a due date and time, and list chips. Return saves, Esc cancels, and a click on the dimmed page closes it only when nothing changed.
+
+Tags: the To-do popup has a Tags group. The user taps an existing tag to add or remove it, or makes a new one with "+ New tag" (a name and 1 of 12 colors). A right-click on a tag changes its color everywhere. Rows and board cards show up to 3 colored tag pills, then "+N" (1 in a narrow window). Tags are Sathi's own: they stay on this Mac and Apple Reminders does not see them.

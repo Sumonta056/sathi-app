@@ -24,7 +24,7 @@ struct TodoRow: View {
             if metaBelow {
                 VStack(alignment: .leading, spacing: UIMetrics.todoBoardMetaGap) {
                     title
-                    if todo.repeats || todo.due != nil { TodoRowMeta(todo: todo, below: true) }
+                    if TodoRowMeta.hasMeta(todo, tags: e.todoTags(todo.id)) { TodoRowMeta(todo: todo, below: true) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             } else {
