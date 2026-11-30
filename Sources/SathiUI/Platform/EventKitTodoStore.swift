@@ -6,6 +6,8 @@ import SathiCore
 package final class EventKitTodoStore: TodoStore {
     private let writer: EventKitCalendarWriter
     package private(set) var revision = 0
+    package private(set) var linkAttachmentsReadable = false
+    private var lastLinks: [String: URL] = [:]
 
     package init(writer: EventKitCalendarWriter) {
         self.writer = writer
@@ -78,8 +80,12 @@ package final class EventKitTodoStore: TodoStore {
         let open = store.predicateForIncompleteReminders(withDueDateStarting: nil, ending: nil, calendars: calendars)
         let done = store.predicateForCompletedReminders(withCompletionDateStarting: completedSince, ending: nil, calendars: calendars)
         let cal = Calendar.current
-        let first = await fetch(open, calendar: cal)
-        let second = await fetch(done, calendar: cal)
+        let read = await Task.detached(priority: .utility) { RemindersLinkReader.standard.read() }.value
+        linkAttachmentsReadable = read.readable
+        let links = Self.mergedLinks(previous: lastLinks, read: read)
+        lastLinks = links
+        let first = await fetch(open, calendar: cal, links: links)
+        let second = await fetch(done, calendar: cal, links: links)
         return first + second
     }
 
@@ -100,19 +106,25 @@ package final class EventKitTodoStore: TodoStore {
         return calendar
     }
 
-    private func fetch(_ predicate: NSPredicate, calendar: Calendar) async -> [Todo] {
+    private func fetch(_ predicate: NSPredicate, calendar: Calendar, links: [String: URL]) async -> [Todo] {
         await withCheckedContinuation { (c: CheckedContinuation<[Todo], Never>) in
-            store.fetchReminders(matching: predicate, completion: Self.resume(c, calendar: calendar))
+            store.fetchReminders(matching: predicate, completion: Self.resume(c, calendar: calendar, links: links))
         }
     }
 
     nonisolated static func resume(
-        _ c: CheckedContinuation<[Todo], Never>, calendar: Calendar
+        _ c: CheckedContinuation<[Todo], Never>, calendar: Calendar, links: [String: URL]
     ) -> @Sendable ([EKReminder]?) -> Void {
-        { items in c.resume(returning: (items ?? []).map { todo($0, calendar: calendar) }) }
+        { items in c.resume(returning: (items ?? []).map { todo($0, calendar: calendar, links: links) }) }
     }
 
-    nonisolated static func todo(_ r: EKReminder, calendar: Calendar) -> Todo {
+    nonisolated static func link(own: URL?, attachment: URL?) -> URL? { own ?? attachment }
+
+    nonisolated static func mergedLinks(previous: [String: URL], read: RemindersLinkRead) -> [String: URL] {
+        read.complete ? read.links : previous.merging(read.links) { $1 }
+    }
+
+    nonisolated static func todo(_ r: EKReminder, calendar: Calendar, links: [String: URL]) -> Todo {
         Todo(
             id: r.calendarItemIdentifier,
             listID: r.calendar?.calendarIdentifier ?? "",
@@ -124,7 +136,7 @@ package final class EventKitTodoStore: TodoStore {
             doneAt: r.completionDate,
             createdAt: r.creationDate ?? .distantPast,
             repeats: r.hasRecurrenceRules,
-            url: r.url
+            url: link(own: r.url, attachment: links[r.calendarItemIdentifier])
         )
     }
 

@@ -25,13 +25,15 @@ package struct TodoPreview: Equatable, Sendable {
     }
 
     private static func chip(_ todo: Todo, notes: [TodoTitlePart]) -> URL? {
-        let field = todo.url.flatMap { TodoTitlePart.isWeb($0) && hasHost($0) ? $0 : nil }
-        let found = field ?? links(notes).first { hasHost($0) }
+        let found = webLink(todo.url) ?? links(notes).lazy.compactMap(webLink).first
         guard let found, !links(TodoTitlePart.parts(of: todo.title)).contains(found) else { return nil }
         return found
     }
 
-    private static func hasHost(_ url: URL) -> Bool { !(url.host ?? "").isEmpty }
+    package static func webLink(_ url: URL?) -> URL? {
+        guard let url, TodoTitlePart.isWeb(url), !(url.host ?? "").isEmpty else { return nil }
+        return url
+    }
 
     private static func links(_ parts: [TodoTitlePart]) -> [URL] {
         parts.compactMap { part in
@@ -40,7 +42,7 @@ package struct TodoPreview: Equatable, Sendable {
         }
     }
 
-    private static func host(_ url: URL) -> String {
+    package static func host(_ url: URL) -> String {
         let host = url.host ?? ""
         return host.lowercased().hasPrefix("www.") ? String(host.dropFirst(4)) : host
     }

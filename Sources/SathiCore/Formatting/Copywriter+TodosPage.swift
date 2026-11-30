@@ -25,6 +25,8 @@ extension Copywriter {
     package static let todoClose = "Close"
     package static let todoTitleLabel = "Title"
     package static let todoDescriptionLabel = "Description"
+    package static let todoLinkLabel = "Link"
+    package static let todoLinkHint = "From Apple Reminders · edit it there"
     package static let todoDescriptionPlaceholder = "Add a description"
     package static let todoNewButton = "New to-do"
     package static let todoNewHelp = "New to-do (⌘N)"

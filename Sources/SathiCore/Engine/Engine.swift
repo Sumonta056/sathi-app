@@ -40,6 +40,7 @@ package final class Engine: ObservableObject {
     @Published package internal(set) var mergeUndo: ManualMergeUndo?
     @Published package internal(set) var todoSnapshot = TodoSnapshot.empty
     @Published package internal(set) var todoAccess = TodoAccess.notAsked
+    @Published package internal(set) var todoLinksReadable = false
     @Published package internal(set) var todoPopup: TodoPopup?
     @Published package internal(set) var todoPopupStatus = TodoPopupStatus()
 
@@ -159,7 +160,9 @@ package final class Engine: ObservableObject {
 
     package func phase(_ id: HabitID) -> Phase { activities[id]?.phase ?? .idle }
     package func isActive(_ id: HabitID) -> Bool { activities[id] != nil }
+}
 
+extension Engine {
     func storesChanged() {
         storeRevision += 1
         objectWillChange.send()

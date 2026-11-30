@@ -14,6 +14,7 @@ package enum TodoWriteCall: Equatable, Sendable {
 @MainActor
 package final class SpyTodoStore: TodoStore {
     package var access: TodoAccess = .allowed
+    package var linkAttachmentsReadable = false
     package var accessAfterRequest: TodoAccess?
     package var accountsValue: [TodoAccount] = [
         TodoAccount(id: "icloud", name: "iCloud", allowsNewLists: true)

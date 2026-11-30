@@ -37,6 +37,7 @@ extension Engine {
         let lists = all.filter { !prefs.hiddenListIDs.contains($0.id) }
         let items = await todos.todos(listIDs: Set(lists.map(\.id)), completedSince: since)
         guard token == todoRuntime.token else { return }
+        if todoLinksReadable != todos.linkAttachmentsReadable { todoLinksReadable = todos.linkAttachmentsReadable }
         applyTodos(Self.todoSnapshot(lists: lists, items: items, revision: todos.revision))
         todosRead()
     }

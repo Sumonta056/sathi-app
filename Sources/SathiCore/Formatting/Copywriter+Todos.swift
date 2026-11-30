@@ -4,6 +4,9 @@ extension Copywriter {
     package static let todoDueToday = "Due today"
     package static let todoAllowAccess = "Allow Reminders access"
     package static let todoOpenSettings = "Open System Settings"
+    package static let todosSettingsLinks = "Share-menu links"
+    package static let todosSettingsLinksShown = "Shown"
+    package static let todosSettingsLinksNeedAccess = "Needs Full Disk Access"
 
     package static func todoOpenLink(host: String) -> String { "Open link \(host)" }
 

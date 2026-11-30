@@ -46,4 +46,5 @@ package enum Timing {
     package static let musicFadeIn: TimeInterval = 3
     package static let musicFadeOut: TimeInterval = 2
     package static let soundPreview: TimeInterval = 5
+    package static let remindersBusyWaitMilliseconds: Int32 = 250
 }
