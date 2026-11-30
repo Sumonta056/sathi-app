@@ -18,15 +18,26 @@ struct TodoRow: View {
     }
 
     var body: some View {
-        HStack(alignment: .center, spacing: UIMetrics.todoRowSpacing) {
+        let preview = TodoPreview.of(todo)
+        let hasNote = TodoRowNote.hasContent(preview)
+        return HStack(alignment: hasNote ? .top : .center, spacing: UIMetrics.todoRowSpacing) {
             TodoTick(isDone: todo.isDone, canEdit: canEdit, reduceMotion: reduceMotion, phase: phase, action: tick)
                 .overlay { if !canEdit { Color.clear.contentShape(Rectangle()).onTapGesture {} } }
             if metaBelow {
                 VStack(alignment: .leading, spacing: UIMetrics.todoBoardMetaGap) {
                     title
                     if TodoRowMeta.hasMeta(todo, tags: e.todoTags(todo.id)) { TodoRowMeta(todo: todo, below: true) }
+                    if hasNote { TodoRowNote(todo: todo, preview: preview) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
+            } else if hasNote {
+                VStack(alignment: .leading, spacing: UIMetrics.todoNoteSpacing) {
+                    HStack(spacing: UIMetrics.todoRowSpacing) {
+                        title
+                        TodoRowMeta(todo: todo)
+                    }
+                    TodoRowNote(todo: todo, preview: preview)
+                }
             } else {
                 title
                 TodoRowMeta(todo: todo)

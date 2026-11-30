@@ -365,6 +365,14 @@ Full rules are in `docs/specs/phase-23-todos.md`.
    - A delete in Sathi removes the to-do's tags. Sathi does not remove the tags of a to-do that is gone from Apple Reminders by itself (a hidden list or an old done to-do is not in the snapshot).
    - `tags` and `tagColors` decode per entry: a bad entry is dropped and the others stay.
 
+26. Note line and link chip (2026-11-30): under the title, a row (List view, list pages, and board cards) shows a preview of the notes and 1 link chip, like Apple Reminders. The rule lives in `TodoPreview.of`.
+   - Sathi reads only the first `Limits.todoNoteScanMax` (500) characters of the notes. A link that the limit cuts (the next character is not a space) is dropped from the note and gives no chip.
+   - Link: the to-do `url` when it is http or https, else the first web link in the notes (the rule 18 detector: http, https, and `www.` as https). A web link with no host is skipped. No web link: no chip.
+   - Chip: a link icon and the host without `www.` (for example `instagram.com`). A click opens the full URL with `LinkOpener` and does not open the To-do popup. VoiceOver: "Open link {host}".
+   - No chip when the title already shows the same link, and no chip on a done to-do (rule 18 turns links off when done).
+   - Note line: the notes with every web link removed; each run of spaces and line breaks becomes 1 space. It shows on 1 muted line, cut with "…". Nothing left: no note line. A click on it opens the To-do popup, like the rest of the row.
+   - A row with a note line or a chip puts the tick at the top. The note and the link in Apple Reminders do not change. The Quick panel does not change.
+
 ## Time
 
 1. Core reads time only from `clock.now`. Never `Date()`.

@@ -5,6 +5,8 @@ extension Copywriter {
     package static let todoAllowAccess = "Allow Reminders access"
     package static let todoOpenSettings = "Open System Settings"
 
+    package static func todoOpenLink(host: String) -> String { "Open link \(host)" }
+
     package static func todoSmartListName(_ list: TodoSmartList) -> String {
         switch list {
         case .today: "Today"
