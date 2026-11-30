@@ -58,9 +58,9 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func runningCardWordsMatchTheSpec() {
-        #expect(Copywriter.activityPromptNowRunning == "NOW RUNNING")
-        #expect(Copywriter.activityPromptBeforeYouLeft == "WHERE YOU LEFT OFF")
-        #expect(Copywriter.activityPromptLastActivity == "LAST ACTIVITY")
+        #expect(Copywriter.activityPromptNowRunning == "NOW")
+        #expect(Copywriter.activityPromptBeforeYouLeft == "LEFT OFF")
+        #expect(Copywriter.activityPromptLastActivity == "LAST")
         #expect(Copywriter.activityPromptOrSwitch == "or switch to something new")
         #expect(Copywriter.activityPromptWelcomeTitle == "Welcome back. Where were you?")
         #expect(Copywriter.activityPromptKeepItOrSwitch == "Keep it, or type a new one to switch.")
@@ -73,7 +73,7 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func cardDetailShowsTheLengthOrSoFarForOpen() {
-        let started = "Started " + Fix.clock(Fix.at(10))
+        let started = "since " + Fix.clock(Fix.at(10))
         let timed = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 20, length: 30, calendar: Fix.calendar)
         let open = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 75, length: nil, calendar: Fix.calendar)
         #expect(timed == started + " · 20 of 30 min")
@@ -81,7 +81,7 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func cardDetailSaysHowFarPastTheLength() {
-        let started = "Started " + Fix.clock(Fix.at(10))
+        let started = "since " + Fix.clock(Fix.at(10))
         let over = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 45, length: 15, calendar: Fix.calendar)
         let exact = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 20, length: 20, calendar: Fix.calendar)
         #expect(over == started + " · 45 min · 30 min over")

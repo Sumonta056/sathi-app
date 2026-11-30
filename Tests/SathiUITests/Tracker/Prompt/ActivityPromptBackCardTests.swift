@@ -55,9 +55,40 @@ struct ActivityPromptBackCardTests {
         #expect(try !Prompt.hasText(card(Reasons.withKeep(.welcomeBack)), "↵"))
     }
 
-    @Test(arguments: otherKinds)
-    func otherCardsNeverShowTheReturnBadge(_ kind: PromptKind) throws {
-        #expect(try !Prompt.hasText(card(returnBound(kind)), "↵"))
+    @Test(arguments: [PromptKind.whatNow, .center, .stillOnIt, .welcomeBack])
+    func everyCardShowsTheReturnBadgeWhenReturnKeeps(_ kind: PromptKind) throws {
+        let s = returnBound(kind)
+        let commands = PromptCommands(state: s, screen: ActivityPromptBuilder.screen(s), model: ActivityPromptModel(s))
+        #expect(commands.entersKeep)
+        #expect(try Prompt.buttonText(card(s), "prompt.keep").contains(Copywriter.activityPromptReturnKey))
+    }
+
+    @Test(arguments: [PromptKind.whatNow, .center, .stillOnIt, .welcomeBack])
+    func noCardShowsTheReturnBadgeWhenReturnStarts(_ kind: PromptKind) throws {
+        #expect(try !Prompt.hasText(card(Reasons.withKeep(kind)), Copywriter.activityPromptReturnKey))
+    }
+
+    @Test(arguments: [PromptKind.whatNow, .center, .stillOnIt, .welcomeBack])
+    func noCardShowsTheReturnBadgeWhileSearchIsEditing(_ kind: PromptKind) throws {
+        let s = returnBound(kind)
+        let model = ActivityPromptModel(s)
+        model.searchEditing = true
+        let sut = try Prompt.view(s, model: model).find(viewWithAccessibilityIdentifier: "prompt.card")
+        #expect(!Prompt.hasText(sut, Copywriter.activityPromptReturnKey))
+    }
+
+    @Test func theWhatNowKeepButtonSaysContinueAndIsReadWithTheName() throws {
+        let sut = try card(Reasons.withKeep(.whatNow))
+        #expect(try Prompt.buttonText(sut, "prompt.keep") == ["Continue"])
+        let labelled = sut.findAll(where: { (try? $0.accessibilityLabel().string()) == "Continue Coding" })
+        #expect(!labelled.isEmpty)
+    }
+
+    @Test func theShortcutKeepButtonSaysKeepGoingAndIsReadWithTheName() throws {
+        let sut = try card(Reasons.withKeep(.center))
+        #expect(try Prompt.buttonText(sut, "prompt.keep") == ["Keep going"])
+        let labelled = sut.findAll(where: { (try? $0.accessibilityLabel().string()) == "Keep Code review" })
+        #expect(!labelled.isEmpty)
     }
 
     @Test func theBackKeepButtonIsReadAsContinueAndTheName() throws {

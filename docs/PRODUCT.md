@@ -46,7 +46,9 @@ A manual Merge joins selected activities of one day on the Activities page, with
 
 Add activity has an Away switch, so the user can log a past Away with a place.
 
-After an Away, the Welcome back popup shows a "Where you left off" card: the last activity, its category, how long it ran, and when and why it stopped ("42 min · stopped 3:15 PM, Mac locked"). A short "Continue ↵" button resumes it.
+After an Away, the Welcome back popup shows a card tagged "LEFT OFF": the last activity, its category, how long it ran, and when and why it stopped ("42 min · stopped 3:15 PM, Mac locked"). A short "Continue ↵" button resumes it.
+
+The prompt cards share 1 compact row: a small tag chip ("LAST" on What now?, "NOW" for a running activity, "LEFT OFF" on Welcome back), the activity name 1 time, 1 detail line, and a short button on the right ("Continue", "Keep going", or "Keep going +15 min"). The last card says "Coding · 53 min · ended 11:20 AM", or names the other activity that ended ("Coding · Reading ended 11:20 AM"). A running card says "Coding · since 10:45 AM · 23 of 30 min" and shows its progress as a thin line on the bottom edge. The button shows "↵" when Return runs it.
 
 ## Calendar page
 

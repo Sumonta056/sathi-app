@@ -1,9 +1,9 @@
 import Foundation
 
 extension Copywriter {
-    package static let activityPromptNowRunning = "NOW RUNNING"
-    package static let activityPromptBeforeYouLeft = "WHERE YOU LEFT OFF"
-    package static let activityPromptLastActivity = "LAST ACTIVITY"
+    package static let activityPromptNowRunning = "NOW"
+    package static let activityPromptBeforeYouLeft = "LEFT OFF"
+    package static let activityPromptLastActivity = "LAST"
     package static let activityPromptOrSwitch = "or switch to something new"
     package static let activityPromptWelcomeTitle = "Welcome back. Where were you?"
     package static let activityPromptKeepItOrSwitch = "Keep it, or type a new one to switch."
@@ -15,8 +15,16 @@ extension Copywriter {
 
     package static func activityPromptKeepOrSwitch(minutes: Int) -> String { "\(minutes) min so far. Keep going, or switch." }
 
+    package static func activityPromptLastDetail(minutes: Int, end: Date, calendar: Calendar) -> String {
+        "\(minutes) min · ended " + trackerClock(end, calendar: calendar)
+    }
+
+    package static func activityPromptLastOther(_ text: String, end: Date, calendar: Calendar) -> String {
+        text + " ended " + trackerClock(end, calendar: calendar)
+    }
+
     package static func activityPromptCardDetail(start: Date, minutes: Int, length: Int?, calendar: Calendar) -> String {
-        let started = "Started " + trackerClock(start, calendar: calendar) + " · "
+        let started = "since " + trackerClock(start, calendar: calendar) + " · "
         guard let length else { return started + "\(minutes) min so far" }
         guard minutes > length else { return started + "\(minutes) of \(length) min" }
         return started + "\(minutes) min · \(minutes - length) min over"

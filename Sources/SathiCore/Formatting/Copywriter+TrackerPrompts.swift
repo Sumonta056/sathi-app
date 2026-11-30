@@ -22,8 +22,6 @@ extension Copywriter {
     package static let trackerUndo = "Undo"
     package static let trackerSwitch = "Switch"
 
-    package static func trackerContinue(_ text: String) -> String { "Continue " + text }
-
     package static func trackerWaited(_ minutes: Int) -> String { "This question waited \(minutes) min." }
 
     package static func trackerFromCalendar(_ time: Date, calendar: Calendar) -> String {

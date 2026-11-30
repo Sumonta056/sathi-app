@@ -8,98 +8,89 @@ struct PromptRunningCard: View {
     let commands: PromptCommands
 
     private var color: Color { Night.reason(screen.reason) }
-    private var isBack: Bool { screen.reason == .back }
-    private var showsReturn: Bool { isBack && commands.entersKeep && !commands.model.searchEditing }
+    private var showsReturn: Bool { commands.entersKeep && !commands.model.searchEditing }
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptRunRadius, style: .continuous)
-        VStack(alignment: .leading, spacing: UIMetrics.promptRunGap) {
-            tagLine
-            HStack(spacing: isBack ? UIMetrics.promptBackKeepGap : UIMetrics.promptRunKeepGap) {
-                VStack(alignment: .leading, spacing: UIMetrics.promptRunNameGap) {
+        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptNowCardRadius, style: .continuous)
+        VStack(spacing: 0) {
+            HStack(spacing: UIMetrics.promptNowCardGap) {
+                tagChip
+                VStack(alignment: .leading, spacing: UIMetrics.promptNowCardTitleGap) {
                     Text(verbatim: card.text)
-                        .font(Typography.tracker(UIMetrics.promptRunNameFont, .heavy))
+                        .font(Typography.tracker(UIMetrics.promptNowCardTitleFont, .heavy))
                         .foregroundStyle(Night.text)
                         .lineLimit(1)
                     detailLine
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                if let label = screen.keepLabel, commands.model.goingAway(on: screen) == nil { keepButton(label) }
+                if let keep = screen.keep, commands.model.goingAway(on: screen) == nil { keepButton(keep) }
             }
+            .padding(UIMetrics.promptNowCardPadding)
             if let progress = card.progress { bar(progress) }
         }
-        .padding(isBack ? UIMetrics.promptBackPadding : UIMetrics.promptRunPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
-        .background(shape.fill(color.opacity(isBack ? UIMetrics.promptBackFill : UIMetrics.promptRunFill)))
-        .overlay(border(shape))
+        .background(shape.fill(color.opacity(UIMetrics.promptNowCardFill)))
+        .clipShape(shape)
+        .overlay(shape.strokeBorder(color.opacity(UIMetrics.promptNowCardBorderOpacity), lineWidth: UIMetrics.promptNowCardBorder))
         .accessibilityElement(children: .contain)
         .accessibilityIdentifier("prompt.card")
     }
 
-    private func border(_ shape: RoundedRectangle) -> some View {
-        isBack
-            ? shape.strokeBorder(color.opacity(UIMetrics.promptBackBorderOpacity), lineWidth: UIMetrics.promptBackBorder)
-            : shape.strokeBorder(color, lineWidth: UIMetrics.promptRunBorder)
-    }
-
-    private var tagLine: some View {
-        HStack(spacing: UIMetrics.promptTagGap) {
-            Circle().fill(color).frame(width: UIMetrics.promptBoxDot, height: UIMetrics.promptBoxDot)
-            Text(verbatim: card.tag)
-                .font(Typography.tracker(UIMetrics.promptTagFont, .heavy))
-                .tracking(UIMetrics.promptTagTracking)
-                .foregroundStyle(color)
-        }
+    private var tagChip: some View {
+        Text(verbatim: card.tag)
+            .font(Typography.tracker(UIMetrics.promptNowCardChipFont, .black))
+            .tracking(UIMetrics.promptNowCardChipTracking)
+            .foregroundStyle(color)
+            .lineLimit(1)
+            .padding(UIMetrics.promptNowCardChipPadding)
+            .background(RoundedRectangle(cornerRadius: UIMetrics.promptNowCardChipRadius).fill(color.opacity(UIMetrics.promptNowCardChipFill)))
+            .fixedSize()
     }
 
     private var detailLine: some View {
-        HStack(spacing: isBack ? UIMetrics.promptBoxGap : UIMetrics.promptRunLineGap) {
+        HStack(spacing: UIMetrics.promptNowCardDetailGap) {
             if let category = card.category {
-                HStack(spacing: UIMetrics.promptBoxGap) {
-                    if let hex = state.categories.first(where: { $0.name == category })?.colorHex {
-                        Circle().fill(Color(hex: hex)).frame(width: UIMetrics.promptBoxDot, height: UIMetrics.promptBoxDot)
-                    }
-                    Text(verbatim: category)
+                if let hex = state.categories.first(where: { $0.name == category })?.colorHex {
+                    Circle().fill(Color(hex: hex)).frame(width: UIMetrics.promptNowCardDot, height: UIMetrics.promptNowCardDot)
                 }
+                Text(verbatim: category).foregroundStyle(Night.chipText)
             }
-            if isBack, card.category != nil,
-               !card.detail.isEmpty { Text(verbatim: Copywriter.activityPromptDot).foregroundStyle(Night.promptSecondary) }
-            if !card.detail.isEmpty { Text(verbatim: card.detail).foregroundStyle(isBack ? Night.promptSecondary : Night.chipText) }
+            if card.category != nil, !card.detail.isEmpty { Text(verbatim: Copywriter.activityPromptDot) }
+            if !card.detail.isEmpty { Text(verbatim: card.detail).layoutPriority(1) }
         }
         .lineLimit(1)
-        .font(Typography.tracker(UIMetrics.promptRunDetailFont, .semibold))
-        .foregroundStyle(Night.chipText)
+        .font(Typography.tracker(UIMetrics.promptNowCardDetailFont, .semibold))
+        .foregroundStyle(Night.promptSecondary)
     }
 
     private func bar(_ progress: Double) -> some View {
-        let shape = Capsule()
-        return GeometryReader { geo in
+        GeometryReader { geo in
             ZStack(alignment: .leading) {
-                shape.fill(color.opacity(UIMetrics.promptRunTrack))
-                shape.fill(color).frame(width: geo.size.width * progress)
+                Rectangle().fill(color.opacity(UIMetrics.promptRunTrack))
+                Rectangle().fill(color).frame(width: geo.size.width * progress)
             }
         }
-        .frame(height: UIMetrics.promptRunBar)
+        .frame(height: UIMetrics.promptNowCardBar)
         .accessibilityHidden(true)
     }
 
-    private func keepButton(_ label: String) -> some View {
-        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptButtonRadius, style: .continuous)
+    private func keepButton(_ keep: PromptKeep) -> some View {
+        let shape = RoundedRectangle(cornerRadius: UIMetrics.promptNowCardButtonRadius, style: .continuous)
         return Button(action: commands.keep) {
             HStack(spacing: UIMetrics.promptBackKeyGap) {
-                Text(verbatim: label).lineLimit(1)
+                Text(verbatim: keep.label).lineLimit(1)
                 if showsReturn { returnBadge }
             }
-            .font(Typography.tracker(UIMetrics.promptStartFont, .heavy))
+            .font(Typography.tracker(UIMetrics.promptNowCardButtonFont, .heavy))
             .foregroundStyle(Night.onAccent)
-            .padding(.horizontal, UIMetrics.promptStartPadding)
-            .frame(height: UIMetrics.promptButtonHeight)
+            .padding(.horizontal, UIMetrics.promptNowCardButtonPadding)
+            .frame(height: UIMetrics.promptNowCardButtonHeight)
             .background(shape.fill(color))
             .contentShape(shape)
             .accessibilityIdentifier("prompt.keep")
         }
         .buttonStyle(TrackerPressStyle())
-        .accessibilityLabel(isBack ? Copywriter.activityPromptContinueLabel(card.text) : label)
+        .accessibilityLabel(keep.spokenLabel)
         .fixedSize()
         .modifier(commands.keepKey)
     }

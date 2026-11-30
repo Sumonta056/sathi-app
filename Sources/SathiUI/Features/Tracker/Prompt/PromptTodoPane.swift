@@ -33,7 +33,7 @@ struct PromptTodoPane: View {
                     .frame(width: UIMetrics.promptTodoTick, height: UIMetrics.promptTodoTick)
                 VStack(alignment: .leading, spacing: UIMetrics.todoRowGap) {
                     Text(verbatim: todo.title)
-                        .font(Typography.tracker(UIMetrics.promptRunDetailFont, .heavy))
+                        .font(Typography.tracker(UIMetrics.promptTodoDetailFont, .heavy))
                         .foregroundStyle(Night.text)
                         .lineLimit(2)
                     Text(verbatim: todo.detail)

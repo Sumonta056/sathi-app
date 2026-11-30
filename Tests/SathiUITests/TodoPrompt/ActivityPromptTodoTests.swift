@@ -54,7 +54,7 @@ struct ActivityPromptTodoTests {
         let sut = try Prompt.view(state(TodoPromptCalls(), running: true))
         #expect(try Prompt.buttonText(sut, "tracker.later") == ["Later"])
         #expect(try Prompt.buttonText(sut, "prompt.todoDone") == ["Done"])
-        #expect(try Prompt.buttonText(sut, "prompt.keep") == ["Keep Code review"])
+        #expect(try Prompt.buttonText(sut, "prompt.keep") == ["Keep going"])
         #expect(try Prompt.buttonText(sut, "tracker.start") == ["Switch to it"])
     }
 

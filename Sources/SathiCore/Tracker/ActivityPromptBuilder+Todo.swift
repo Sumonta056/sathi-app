@@ -12,7 +12,7 @@ extension ActivityPromptBuilder {
             message: Copywriter.todoDueMessage(list: list, running: r?.text),
             startLabel: r == nil ? Copywriter.todoStartIt : Copywriter.todoSwitchToIt, skip: .later
         )
-        p.keep = r.map { .keep($0.text) }
+        p.keep = r.map { .keepRunning($0.text) }
         p.card = r.map { runningCard($0, now: s.now, calendar: s.calendar) }
         p.doneLabel = Copywriter.todoDone
         p.todos = s.todos.prefix(Limits.promptTodosShown).map { promptTodo($0, s) }
