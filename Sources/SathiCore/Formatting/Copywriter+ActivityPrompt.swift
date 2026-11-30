@@ -88,8 +88,8 @@ extension Copywriter {
 
     package static func activityPromptKeep(_ keep: PromptKeep) -> String {
         switch keep {
-        case let .continueLast(text): return trackerContinue(text)
-        case let .keep(text): return "Keep " + text
+        case .continueLast: return activityPromptContinue
+        case .keepRunning: return activityPromptKeepGoing
         case let .keepGoing(minutes): return "Keep going +\(minutes) min"
         case .stillOnLate: return trackerStillOnIt
         case .backTo: return activityPromptContinue

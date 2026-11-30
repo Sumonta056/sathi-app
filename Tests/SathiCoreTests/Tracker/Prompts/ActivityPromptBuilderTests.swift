@@ -57,11 +57,19 @@ struct ActivityPromptBuilderTests {
     }
 
     @Test func keepLabelsUseTheSpecWords() {
-        #expect(PromptKeep.continueLast("Spec").label == "Continue Spec")
-        #expect(PromptKeep.keep("Spec").label == "Keep Spec")
+        #expect(PromptKeep.continueLast("Spec").label == "Continue")
+        #expect(PromptKeep.keepRunning("Spec").label == "Keep going")
         #expect(PromptKeep.keepGoing(15).label == "Keep going +15 min")
         #expect(PromptKeep.stillOnLate.label == "Still on it")
         #expect(PromptKeep.backTo("Spec").label == "Continue")
+    }
+
+    @Test func spokenLabelsNameTheActivity() {
+        #expect(PromptKeep.continueLast("Spec").spokenLabel == "Continue Spec")
+        #expect(PromptKeep.backTo("Spec").spokenLabel == "Continue Spec")
+        #expect(PromptKeep.keepRunning("Spec").spokenLabel == "Keep Spec")
+        #expect(PromptKeep.keepGoing(15).spokenLabel == "Keep going +15 min")
+        #expect(PromptKeep.stillOnLate.spokenLabel == "Still on it")
     }
 
     @Test func endsBeforeTheExpectedEndAsksStillOnIt() {
@@ -98,7 +106,7 @@ struct ActivityPromptBuilderTests {
         #expect(s.title == "Switch to something new?")
         #expect(s.message == "Keep it, or type a new one to switch.")
         #expect(s.startLabel == "Switch")
-        #expect(s.keep == .keep("Code review"))
+        #expect(s.keep == .keepRunning("Code review"))
         #expect(s.timeText == Fix.clock(Fix.at(10, 42)))
     }
 

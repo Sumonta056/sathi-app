@@ -46,11 +46,11 @@ struct ActivityPromptReasonTests {
 
     private static func expected(_ kind: PromptKind) -> Expected {
         switch kind {
-        case .whatNow: Expected(tag: "TIME TO CHECK", title: "What are you doing now?", start: "Start", keep: "Continue Coding")
-        case .center: Expected(tag: "YOU ASKED", title: "Switch to something new?", start: "Switch", keep: "Keep Code review")
+        case .whatNow: Expected(tag: "TIME TO CHECK", title: "What are you doing now?", start: "Start", keep: "Continue")
+        case .center: Expected(tag: "YOU ASKED", title: "Switch to something new?", start: "Switch", keep: "Keep going")
         case .stillOnIt: Expected(tag: "STILL ON IT?", title: "Still on Code review?", start: "Switch", keep: "Keep going +15 min")
         case .welcomeBack: Expected(tag: "WELCOME BACK", title: "Welcome back. Where were you?", start: "Start", keep: "Continue")
-        case .todoDue: Expected(tag: "TO-DO DUE", title: "Write report", start: "Switch to it", keep: "Keep Code review")
+        case .todoDue: Expected(tag: "TO-DO DUE", title: "Write report", start: "Switch to it", keep: "Keep going")
         case .eventAsk: Expected(tag: "CALENDAR EVENT", title: "Log “Standup” now?", start: "Log it", keep: nil)
         }
     }

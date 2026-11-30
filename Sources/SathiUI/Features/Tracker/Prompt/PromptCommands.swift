@@ -51,7 +51,7 @@ struct PromptCommands {
         model.answered = true
         switch screen.keep {
         case .continueLast: actions.continueLast(model.switchAt)
-        case .keep: actions.close()
+        case .keepRunning: actions.close()
         case let .keepGoing(minutes): actions.stillOn(minutes)
         case .stillOnLate: actions.stillOnLate()
         case .backTo: actions.backToLast()

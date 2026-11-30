@@ -24,8 +24,9 @@ struct ActivityPromptTodoBuilderTests {
     @Test func runningScreenOffersKeepAndSwitchToIt() {
         let s = Fix.screen(.todoDue) { $0.running = Fix.running() }
         #expect(s.startLabel == "Switch to it")
-        #expect(s.keep == .keep("Code review"))
-        #expect(s.keep?.label == "Keep Code review")
+        #expect(s.keep == .keepRunning("Code review"))
+        #expect(s.keep?.label == "Keep going")
+        #expect(s.keep?.spokenLabel == "Keep Code review")
         #expect(s.skip == .later)
         #expect(s.doneLabel == "Done")
         #expect(s.card?.text == "Code review")

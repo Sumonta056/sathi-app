@@ -42,7 +42,6 @@ struct CopywriterTrackerTests {
 
     @Test func promptLines() {
         #expect(Copywriter.trackerWaited(50) == "This question waited 50 min.")
-        #expect(Copywriter.trackerContinue("Client work") == "Continue Client work")
         #expect(Copywriter.trackerAlsoNow("Retro") == "Also now: Retro")
     }
 

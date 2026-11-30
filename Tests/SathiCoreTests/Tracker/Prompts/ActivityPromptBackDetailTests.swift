@@ -60,7 +60,7 @@ struct ActivityPromptBackDetailTests {
     @Test func backCardDetailIsEmptyWithoutTheStoppedStart() {
         let s = Fix.screen(.welcomeBack) { $0.stoppedByAway = "Code review" }
         #expect(s.card?.detail == "")
-        #expect(s.card?.tag == "WHERE YOU LEFT OFF")
+        #expect(s.card?.tag == "LEFT OFF")
         #expect(s.message == "You were away 35 min.")
     }
 
