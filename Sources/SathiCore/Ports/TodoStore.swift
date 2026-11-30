@@ -8,6 +8,7 @@ package enum TodoWriteResult: Equatable, Sendable { case done(id: String), missi
 package protocol TodoStore: AnyObject {
     var access: TodoAccess { get }
     var revision: Int { get }
+    var linkAttachmentsReadable: Bool { get }
     func requestAccess() async -> TodoAccess
     func accounts() -> [TodoAccount]
     func lists() -> [TodoList]
@@ -27,6 +28,7 @@ package final class NoTodoStore: TodoStore {
 
     package var access: TodoAccess { .notAsked }
     package var revision: Int { 0 }
+    package var linkAttachmentsReadable: Bool { false }
     package func requestAccess() async -> TodoAccess { .notAsked }
     package func accounts() -> [TodoAccount] { [] }
     package func lists() -> [TodoList] { [] }

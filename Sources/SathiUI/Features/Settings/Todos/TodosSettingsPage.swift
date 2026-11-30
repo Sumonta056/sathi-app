@@ -15,6 +15,9 @@ struct TodosSettingsPage: View {
                 }
                 if prefs.isOn {
                     SettingRow(label: Copywriter.todosSettingsAccess) { TodoAccessStatus() }
+                    if engine.todoAccess == .allowed {
+                        SettingRow(label: Copywriter.todosSettingsLinks) { TodoLinkAccessStatus() }
+                    }
                     SettingRow(label: Copywriter.todosSettingsAskWhenDue, hint: Copywriter.todosSettingsAskWhenDueHint) {
                         BuddySwitch(isOn: $e.data.prefs.todos.askWhenDue, accent: Night.todo, label: Copywriter.todosSettingsAskWhenDue)
                     }
@@ -31,7 +34,7 @@ struct TodosSettingsPage: View {
                 }
             }
         }
-        .onAppear { engine.refreshTodos() }
+        .onAppear { engine.recheckTodoLinks() }
     }
 
     private var isOn: Binding<Bool> {

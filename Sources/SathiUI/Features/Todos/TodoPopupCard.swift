@@ -67,6 +67,9 @@ struct TodoPopupCard: View {
                     .disabled(!canEdit)
                     .accessibilityIdentifier("todos.popup.notes")
             }
+            if popup.todoID != nil, let url = TodoPopupLink.shows(todo?.url) {
+                group(Copywriter.todoLinkLabel) { TodoPopupLink(url: url) }
+            }
             facts
             if let failure {
                 Text(verbatim: failure)

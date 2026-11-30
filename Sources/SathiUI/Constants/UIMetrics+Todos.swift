@@ -64,4 +64,11 @@ extension UIMetrics {
     static let todoSwatchRing: CGFloat = 3
     static let todoSwatchColumns = 6
     static let todoBorder: CGFloat = 1
+    static let todoNoteFont: CGFloat = 13
+    static let todoNoteSpacing: CGFloat = 4
+    static let todoLinkFont: CGFloat = 12
+    static let todoLinkIcon: CGFloat = 11
+    static let todoLinkSpacing: CGFloat = 6
+    static let todoLinkRadius: CGFloat = 7
+    static let todoLinkPadding = EdgeInsets(top: 4, leading: 9, bottom: 4, trailing: 9)
 }
