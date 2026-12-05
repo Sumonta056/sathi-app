@@ -25,8 +25,8 @@ struct TodoRow: View {
                 .overlay { if !canEdit { Color.clear.contentShape(Rectangle()).onTapGesture {} } }
             if metaBelow {
                 VStack(alignment: .leading, spacing: UIMetrics.todoBoardMetaGap) {
-                    title
-                    if TodoRowMeta.hasMeta(todo, tags: e.todoTags(todo.id)) { TodoRowMeta(todo: todo, below: true) }
+                    boardTitleLine
+                    if TodoRowMeta.hasBelowMeta(todo) { TodoRowMeta(todo: todo, below: true) }
                     if hasNote { TodoRowNote(todo: todo, preview: preview) }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -67,6 +67,19 @@ struct TodoRow: View {
             .environment(\.openURL, Self.openAction(e))
             .frame(maxWidth: .infinity, alignment: .leading)
             .accessibilityIdentifier("todos.row.title.\(todo.id)")
+    }
+
+    private var boardTitleLine: some View {
+        let tags = e.todoTags(todo.id)
+        return HStack(alignment: .firstTextBaseline, spacing: UIMetrics.todoRowSpacing) {
+            title
+            if !tags.isEmpty {
+                TodoTagPills(todoID: todo.id, tags: tags, max: Limits.todoTagsShownBoard)
+                    .fixedSize()
+            }
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("todos.row.titleline.\(todo.id)")
     }
 
     private var phase: TodoFinishPhase? { finishing.phase(todo.id) }

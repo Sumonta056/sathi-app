@@ -91,6 +91,7 @@ struct TodoTagsTests {
     @Test func shownLimits() {
         #expect(Limits.todoTagsShown == 3)
         #expect(Limits.todoTagsShownNarrow == 1)
+        #expect(Limits.todoTagsShownBoard == 1)
     }
 
     @Test func colorIsTheSavedPaletteColor() {

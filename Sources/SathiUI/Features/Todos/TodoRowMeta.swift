@@ -8,18 +8,9 @@ struct TodoRowMeta: View {
     @EnvironmentObject var e: Engine
 
     var body: some View {
-        if below {
-            VStack(alignment: .leading, spacing: UIMetrics.todoBoardMetaGap) {
-                if todo.repeats || todo.due != nil { line }
-                if !tags.isEmpty { TodoTagPills(todoID: todo.id, tags: tags, max: Limits.todoTagsShown, wraps: true) }
-            }
+        line
             .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("todos.row.meta.below.\(todo.id)")
-        } else {
-            line
-                .accessibilityElement(children: .contain)
-                .accessibilityIdentifier("todos.row.meta.\(todo.id)")
-        }
+            .accessibilityIdentifier(below ? "todos.row.meta.below.\(todo.id)" : "todos.row.meta.\(todo.id)")
     }
 
     private var line: some View {
@@ -57,8 +48,8 @@ struct TodoRowMeta: View {
         layout.isNarrow ? Limits.todoTagsShownNarrow : Limits.todoTagsShown
     }
 
-    static func hasMeta(_ todo: Todo, tags: [String]) -> Bool {
-        todo.repeats || todo.due != nil || !tags.isEmpty
+    static func hasBelowMeta(_ todo: Todo) -> Bool {
+        todo.repeats || todo.due != nil
     }
 
     private var tags: [String] { e.todoTags(todo.id) }

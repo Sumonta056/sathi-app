@@ -67,22 +67,25 @@ struct TodoRowTagTests {
         #expect(try more(sut) == "+2")
     }
 
-    @Test func aBoardRowShowsThreeThenMore() async throws {
+    @Test func aBoardRowShowsOneThenMore() async throws {
         let h = await ready(five)
         let sut = try row(h, below: true)
-        #expect(shown(sut, five) == ["one", "two", "three"])
-        #expect(try more(sut) == "+2")
+        #expect(shown(sut, five) == ["one"])
+        #expect(try more(sut) == "+4")
     }
 
-    @Test func theTagsSitInTheBelowMetaOfABoardRow() async throws {
+    @Test func theTagsSitOnTheTitleLineOfABoardRow() async throws {
         let h = await ready(["work"])
-        let line = try row(h, below: true).find(viewWithAccessibilityIdentifier: "todos.row.meta.below.a")
+        let sut = try row(h, below: true)
+        let line = try sut.find(viewWithAccessibilityIdentifier: "todos.row.titleline.a")
         #expect(has(line, "todos.row.tag.a.work"))
+        #expect(has(line, "todos.row.title.a"))
+        #expect(!has(sut, "todos.row.meta.below.a"))
     }
 
-    @Test func aBoardRowWithOnlyTagsShowsItsMetaLine() async throws {
+    @Test func aBoardRowWithOnlyTagsHasNoBelowLine() async throws {
         let h = await ready(["work"])
-        #expect(try has(row(h, below: true), "todos.row.meta.below.a"))
+        #expect(try !has(row(h, below: true), "todos.row.meta.below.a"))
     }
 
     @Test func aRowWithNoTagsShowsNoPills() async throws {

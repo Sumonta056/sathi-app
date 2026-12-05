@@ -5,13 +5,11 @@ struct TodoTagPills: View {
     let todoID: String
     let tags: [String]
     let max: Int
-    var wraps = false
     @EnvironmentObject var e: Engine
 
     var body: some View {
         let split = TodoTags.split(tags, max: max)
-        let layout = wraps ? AnyLayout(FlowLayout(spacing: UIMetrics.todoTagGap)) : AnyLayout(HStackLayout(spacing: UIMetrics.todoTagGap))
-        layout {
+        HStack(spacing: UIMetrics.todoTagGap) {
             ForEach(split.shown, id: \.self) { pill($0) }
             if split.more > 0 {
                 Text(verbatim: Copywriter.todoTagMore(split.more))
