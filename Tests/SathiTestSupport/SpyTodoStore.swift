@@ -41,6 +41,11 @@ package final class SpyTodoStore: TodoStore {
         }
     }
 
+    package func releaseFirstRead() {
+        guard !waiting.isEmpty else { return }
+        waiting.removeFirst().resume()
+    }
+
     package init() {}
 
     package func requestAccess() async -> TodoAccess {

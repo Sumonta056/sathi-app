@@ -4,6 +4,7 @@ import Foundation
 extension UIMetrics {
     static let todoHoldSeconds: TimeInterval = 1.0
     static let todoFoldSeconds: TimeInterval = 0.26
+    static let todoWriteGapSeconds: TimeInterval = 0.15
     static let todoPopSeconds: TimeInterval = 0.34
     static let todoPopPeak: CGFloat = 0.22
     static let todoRingSeconds: TimeInterval = 0.48

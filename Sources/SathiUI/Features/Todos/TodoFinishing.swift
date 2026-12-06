@@ -52,7 +52,7 @@ final class TodoFinishing: ObservableObject {
                 await wait(UIMetrics.todoHoldSeconds)
                 guard !Task.isCancelled, let self else { return }
                 leave(id)
-                await wait(UIMetrics.todoFoldSeconds)
+                await wait(UIMetrics.todoFoldSeconds + UIMetrics.todoWriteGapSeconds)
                 guard !Task.isCancelled else { return }
                 commit(id)
             }
