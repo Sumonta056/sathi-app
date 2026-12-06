@@ -9,6 +9,12 @@ struct PromptCommands {
 
     private var actions: TrackerPromptActions { state.actions }
 
+    var startKey: PromptKey { entersKeep || model.searchEditing ? PromptKey(shortcut: nil) : .start }
+
+    var keepKey: PromptKey { entersKeep && !model.searchEditing ? .start : PromptKey(shortcut: nil) }
+
+    var skipKey: PromptKey { model.searchEditing ? PromptKey(shortcut: nil) : .skip }
+
     func start() {
         guard !model.answered else { return }
         if let pick = model.goingAway(on: screen) {
@@ -45,7 +51,7 @@ struct PromptCommands {
         model.answered = true
         switch screen.keep {
         case .continueLast: actions.continueLast(model.switchAt)
-        case .keep: actions.close()
+        case .keepRunning: actions.close()
         case let .keepGoing(minutes): actions.stillOn(minutes)
         case .stillOnLate: actions.stillOnLate()
         case .backTo: actions.backToLast()

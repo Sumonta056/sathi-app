@@ -15,9 +15,18 @@ extension ActivityPromptBuilder {
         s.resume.map {
             PromptCard(
                 tag: Copywriter.activityPromptLastActivity, text: $0.text, category: $0.category,
-                detail: s.lastEnded.map { Copywriter.activityPromptEnded($0.text, at: $0.end, calendar: s.calendar) } ?? ""
+                detail: lastDetail(s, resume: $0)
             )
         }
+    }
+
+    private static func lastDetail(_ s: TrackerPromptState, resume: ActivityDraft) -> String {
+        guard let last = s.lastEnded else { return "" }
+        guard last.text == resume.text, last.category == resume.category else {
+            return Copywriter.activityPromptLastOther(last.text, end: last.end, calendar: s.calendar)
+        }
+        let minutes = Int(max(0, last.end.timeIntervalSince(last.start)) / Timing.minute)
+        return Copywriter.activityPromptLastDetail(minutes: minutes, end: last.end, calendar: s.calendar)
     }
 
     static func backCard(_ s: TrackerPromptState, detail: String) -> PromptCard? {

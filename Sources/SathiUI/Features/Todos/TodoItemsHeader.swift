@@ -23,6 +23,7 @@ struct TodoItemsHeader: View {
             if isBoard { TodoBoardColumnPicker() }
             if isAll { viewSwitch }
             if !isBoard, !page.completed.isEmpty { toggle(page.completed.count) }
+            newButton
         }
         .lineLimit(1)
         .accessibilityElement(children: .contain)
@@ -50,6 +51,18 @@ struct TodoItemsHeader: View {
         .help(label)
         .accessibilityLabel(label)
         .accessibilityIdentifier("todos.lists.toggle")
+    }
+
+    private var newButton: some View {
+        Button {
+            if let popup = e.newTodoPopup(page.selection, chosen: nil) { e.openTodoPopup(popup) }
+        } label: {
+            Text(verbatim: Copywriter.todoNewButton).accessibilityIdentifier("todos.header.new")
+        }
+        .buttonStyle(TodoAddButtonStyle())
+        .keyboardShortcut("n", modifiers: .command)
+        .help(Copywriter.todoNewHelp)
+        .disabled(!e.todoOrderedLists.contains(where: \.canEdit))
     }
 
     private var listsShape: RoundedRectangle {

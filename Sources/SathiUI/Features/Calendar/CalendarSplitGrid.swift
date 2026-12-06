@@ -12,15 +12,7 @@ struct CalendarSplitGrid: View {
     var narrow = false
     var calendarNames: [String: String] = [:]
     var measured: (CalendarSplitMeasure) -> Void = { _ in }
-    @State private var box = CalendarHoverBox()
-
-    private var hover: CalendarHoverHost { box.host }
     private var grid: CalendarGridLayout { data.grid ?? CalendarGridLayout(rows: [], days: [:], height: 0, pointsPerMinute: 0) }
-
-    static func ringRadius(_ laid: CalendarLaidBlock, kind: ReportRange) -> CGFloat {
-        if laid.isTodo { return UIMetrics.calendarTodoPillHeight / 2 }
-        return kind == .day ? UIMetrics.calendarDayCardRadius : UIMetrics.calendarWeekBlockRadius
-    }
 
     static func column(total: CGFloat, days: Int) -> CGFloat {
         max(0, total - UIMetrics.calendarHourLabelWidth) / CGFloat(max(1, days))
@@ -81,16 +73,11 @@ struct CalendarSplitGrid: View {
                         .background(alignment: .topLeading) { lines(column) }
                 }
                 .frame(height: CGFloat(grid.height), alignment: .top)
-                .overlay(alignment: .topLeading) {
-                    CalendarHoverLayer(host: hover, grid: actions, height: CGFloat(grid.height))
-                }
             }
             .onAppear { proxy.scrollTo(initialRow, anchor: .top) }
             .onChange(of: range) {
-                hover.close()
                 proxy.scrollTo(CalendarSplitClock.initialRow(grid, range: $0, now: now, calendar: calendar), anchor: .top)
             }
-            .onChange(of: data.grid) { next in hover.keep(ids: Set(next?.days.values.joined().flatMap { [$0] + $0.hidden }.map(\.id) ?? [])) }
         }
     }
 
@@ -106,25 +93,13 @@ struct CalendarSplitGrid: View {
 
     private func columns(_ width: CGFloat) -> some View {
         HStack(alignment: .top, spacing: 0) {
-            ForEach(Array(range.days.enumerated()), id: \.element) { index, day in
-                let blocks = grid.days[day] ?? []
+            ForEach(range.days, id: \.self) { day in
                 CalendarSplitColumn(
-                    day: day, kind: range.kind, blocks: blocks, grid: grid, width: width, now: day == today ? now : nil,
+                    day: day, kind: range.kind, blocks: grid.days[day] ?? [], grid: grid, width: width, now: day == today ? now : nil,
                     calendar: calendar, categories: categories, narrow: narrow, calendarNames: calendarNames,
                     actions: actions, popover: popover
-                ) { laid, rect, inside in
-                    hover.block(target(laid, among: blocks, day: day, rect: rect, x: CGFloat(index) * width), inside: inside)
-                }
+                )
             }
         }
-    }
-
-    private func target(_ laid: CalendarLaidBlock, among: [CalendarLaidBlock], day: DayKey, rect: CGRect, x: CGFloat) -> CalendarHoverTarget {
-        CalendarHoverTarget(
-            day: day, laid: laid, among: among,
-            rect: rect.offsetBy(dx: x + UIMetrics.calendarHourLabelWidth, dy: 0),
-            radius: Self.ringRadius(laid, kind: range.kind),
-            prefersLeft: range.kind == .week && CalendarHoverPlacement.prefersLeft(day: day, calendar: calendar)
-        )
     }
 }

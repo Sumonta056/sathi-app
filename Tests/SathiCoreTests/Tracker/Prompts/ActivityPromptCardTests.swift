@@ -7,7 +7,7 @@ import Testing
 struct ActivityPromptCardTests {
     private typealias Fix = PromptFixture
 
-    private func started(_ date: Date = Fix.at(10)) -> String { "Started " + Fix.clock(date) }
+    private func started(_ date: Date = Fix.at(10)) -> String { "since " + Fix.clock(date) }
 
     @Test(arguments: PromptKind.allCases)
     func aCardShowsExactlyWhenThereIsAKeepAction(_ kind: PromptKind) {
@@ -21,7 +21,7 @@ struct ActivityPromptCardTests {
     @Test func endsCardShowsTheRunningActivityAndItsProgress() throws {
         let s = Fix.screen(.stillOnIt, now: Fix.at(10, 20))
         let card = try #require(s.card)
-        #expect(card.tag == "NOW RUNNING")
+        #expect(card.tag == "NOW")
         #expect(card.text == "Code review")
         #expect(card.category == "Coding")
         #expect(card.detail == started() + " · 20 of 30 min")
@@ -45,7 +45,7 @@ struct ActivityPromptCardTests {
         let s = Fix.screen(.stillOnIt, now: Fix.at(11)) { $0.running = Fix.running(length: .open) }
         #expect(s.card?.progress == nil)
         #expect(s.card?.detail == started() + " · 60 min so far")
-        #expect(s.card?.tag == "NOW RUNNING")
+        #expect(s.card?.tag == "NOW")
     }
 
     @Test func lateEndsKeepsTheWaitedMessageAndTheCard() {
@@ -62,7 +62,7 @@ struct ActivityPromptCardTests {
     @Test func shortcutWhileRunningShowsTheRunningCard() throws {
         let s = Fix.screen(.center, now: Fix.at(10, 15)) { $0.running = Fix.running() }
         let card = try #require(s.card)
-        #expect(card.tag == "NOW RUNNING")
+        #expect(card.tag == "NOW")
         #expect(card.text == "Code review")
         #expect(card.category == "Coding")
         #expect(card.detail == started() + " · 15 of 30 min")
@@ -81,12 +81,14 @@ struct ActivityPromptCardTests {
         let s = Fix.screen(.welcomeBack) {
             $0.lastActivity = ActivityDraft(text: "Code review", category: "Coding")
             $0.stoppedByAway = "Code review"
+            $0.stoppedStart = Fix.at(9, 13)
+            $0.stoppedEnd = Fix.at(9, 55)
         }
         let card = try #require(s.card)
-        #expect(card.tag == "BEFORE YOU LEFT")
+        #expect(card.tag == "LEFT OFF")
         #expect(card.text == "Code review")
         #expect(card.category == "Coding")
-        #expect(card.detail == "Code review stopped at " + Fix.clock(Fix.at(9, 55)) + " when the Mac went to sleep.")
+        #expect(card.detail == "42 min · stopped " + Fix.clock(Fix.at(9, 55)) + ", Mac went to sleep")
         #expect(card.progress == nil)
         #expect(s.title == "Welcome back. Where were you?")
         #expect(s.message == "You were away 35 min.")
@@ -110,13 +112,31 @@ struct ActivityPromptCardTests {
             $0.lastEnded = Activity(kind: .buddy, text: "Reading", start: Fix.at(10), end: Fix.at(10, 25))
         }
         let card = try #require(s.card)
-        #expect(card.tag == "LAST ACTIVITY")
+        #expect(card.tag == "LAST")
         #expect(card.text == "Spec")
         #expect(card.category == "Writing")
-        #expect(card.detail == "Reading ended at " + Fix.clock(Fix.at(10, 25)) + ".")
+        #expect(card.detail == "Reading ended " + Fix.clock(Fix.at(10, 25)))
         #expect(card.progress == nil)
         #expect(s.message == "Continue it, or start something new.")
         #expect(s.title == "What are you doing now?")
+    }
+
+    @Test func askWhenTheLastEndedIsTheResumedActivityShowsItsMinutesAndEnd() {
+        let s = Fix.screen(.whatNow) {
+            $0.resume = ActivityDraft(text: "Spec", category: "Writing")
+            $0.lastEnded = Activity(text: "Spec", category: "Writing", start: Fix.at(9, 40), end: Fix.at(10, 25))
+        }
+        #expect(s.card?.text == "Spec")
+        #expect(s.card?.category == "Writing")
+        #expect(s.card?.detail == "45 min · ended " + Fix.clock(Fix.at(10, 25)))
+    }
+
+    @Test func askWhenTheLastEndedHasTheSameTextButAnotherCategoryNamesIt() {
+        let s = Fix.screen(.whatNow) {
+            $0.resume = ActivityDraft(text: "Spec", category: "Writing")
+            $0.lastEnded = Activity(text: "Spec", category: "Coding", start: Fix.at(9, 40), end: Fix.at(10, 25))
+        }
+        #expect(s.card?.detail == "Spec ended " + Fix.clock(Fix.at(10, 25)))
     }
 
     @Test func askWithResumeButNoLastEndHasAnEmptyDetail() {

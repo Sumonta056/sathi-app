@@ -28,7 +28,7 @@ struct PromptBoxes<Content: View>: View {
     @ViewBuilder let content: Content
 
     var body: some View {
-        TrackerFlowLayout(spacing: UIMetrics.promptBoxGap) { content }
+        FlowLayout(spacing: UIMetrics.promptBoxGap) { content }
     }
 }
 

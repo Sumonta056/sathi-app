@@ -71,12 +71,10 @@ struct TodoBoardMetaTests {
     @Test func belowTitleSharesNoLineWithTheMeta() async throws {
         let h = await EngineHarness.pageFixture()
         let sut = try row(h, todo(due: future, repeats: true), below: true)
-        let title = try sut.find(viewWithAccessibilityIdentifier: "todos.row.title.a")
-        let column = try title.find(ViewType.VStack.self, relation: .parent)
-        let rowsInColumn = column.findAll(ViewType.HStack.self)
-        for line in rowsInColumn {
-            #expect((try? line.find(viewWithAccessibilityIdentifier: "todos.row.title.a")) == nil)
-        }
+        let meta = try sut.find(viewWithAccessibilityIdentifier: "todos.row.meta.below.a")
+        let titleLine = try sut.find(viewWithAccessibilityIdentifier: "todos.row.titleline.a")
+        #expect((try? meta.find(viewWithAccessibilityIdentifier: "todos.row.title.a")) == nil)
+        #expect((try? titleLine.find(viewWithAccessibilityIdentifier: "todos.row.due.a")) == nil)
     }
 
     @Test func belowDueKeepsItsIdentifier() async throws {

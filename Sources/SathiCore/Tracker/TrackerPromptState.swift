@@ -11,6 +11,8 @@ package struct TrackerPromptState {
     package var doneAt: Date?
     package var lastEnded: Activity?
     package var stoppedByAway: String?
+    package var stoppedStart: Date?
+    package var stoppedEnd: Date?
     package var eventCalendarTitle: String?
     package var recents: [RecentActivity] = []
     package var categories: [ActivityCategory] = []

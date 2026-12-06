@@ -5,7 +5,6 @@ struct CalendarTodoChip: View {
     let block: CalendarBlock
     let showsTick: Bool
     let isPill: Bool
-    @State private var editing = false
     @EnvironmentObject var e: Engine
 
     init(block: CalendarBlock, showsTick: Bool = true, isPill: Bool = false) {
@@ -30,7 +29,7 @@ struct CalendarTodoChip: View {
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: isPill ? height / 2 : UIMetrics.calendarChipRadius, style: .continuous)
-        Button { editing = true } label: {
+        Button { e.openTodoPopup(.edit(id: todoID, fromCalendar: true)) } label: {
             HStack(spacing: UIMetrics.calendarTodoTickGap) {
                 if showsTick {
                     Color.clear.frame(width: UIMetrics.calendarTodoTickHit, height: UIMetrics.calendarTodoTickHit)
@@ -57,10 +56,6 @@ struct CalendarTodoChip: View {
         .buttonStyle(.plain)
         .overlay(alignment: .leading) {
             if showsTick { tick.padding(.leading, UIMetrics.calendarChipPadding.leading) }
-        }
-        .popover(isPresented: $editing, arrowEdge: .trailing) {
-            CalendarTodoPopover(todoID: todoID) { editing = false }
-                .environmentObject(e)
         }
         .accessibilityIdentifier("calendar.todo.chip." + todoID)
     }

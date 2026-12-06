@@ -2,7 +2,7 @@
 
 Branch: `feat/activity-tracker` (local, not pushed). Work on a new branch `feat/tracker-popup-redesign` from it, then merge back with `--no-ff`.
 
-Approved design (user, 2026-11-10): https://claude.ai/artifact/9P4jzUd4LyfcigrVdcA4c5
+Approved design (user, 2026-11-10): an old canvas (removed; see the Sathi design canvas)
 Read the 6 boards there before you code. They are the target. Match spacing, sizes, and colors.
 
 ## Decisions (final)

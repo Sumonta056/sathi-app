@@ -8,6 +8,12 @@ struct TodoRowMeta: View {
     @EnvironmentObject var e: Engine
 
     var body: some View {
+        line
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier(below ? "todos.row.meta.below.\(todo.id)" : "todos.row.meta.\(todo.id)")
+    }
+
+    private var line: some View {
         HStack(spacing: below ? UIMetrics.todoBoardMetaSpacing : UIMetrics.todoChipSpacing) {
             if todo.repeats {
                 HStack(spacing: below ? UIMetrics.todoBoardMetaIconSpacing : UIMetrics.todoMetaIconSpacing) {
@@ -23,6 +29,7 @@ struct TodoRowMeta: View {
                     .foregroundStyle(Night.muted)
                     .accessibilityIdentifier("todos.row.meta.sep.\(todo.id)")
             }
+            if !below, !tags.isEmpty { TodoTagPills(todoID: todo.id, tags: tags, max: Self.tagsShown(layout)) }
             if let due = todo.due {
                 Text(verbatim: Copywriter.todoDueText(due, now: e.now, calendar: e.calendar))
                     .foregroundStyle(dueColor)
@@ -33,11 +40,19 @@ struct TodoRowMeta: View {
         .font(Typography.tracker(UIMetrics.todoRowMetaFont, .semibold))
         .lineLimit(1)
         .fixedSize()
-        .accessibilityElement(children: .contain)
-        .accessibilityIdentifier(below ? "todos.row.meta.below.\(todo.id)" : "todos.row.meta.\(todo.id)")
     }
 
     static func showsRepeatsWord(_ layout: MainLayout) -> Bool { !layout.isNarrow }
+
+    static func tagsShown(_ layout: MainLayout) -> Int {
+        layout.isNarrow ? Limits.todoTagsShownNarrow : Limits.todoTagsShown
+    }
+
+    static func hasBelowMeta(_ todo: Todo) -> Bool {
+        todo.repeats || todo.due != nil
+    }
+
+    private var tags: [String] { e.todoTags(todo.id) }
 
     private var dueColor: Color {
         if TodoRules.isOverdue(todo, now: e.now, calendar: e.calendar) { return Night.todoOverdue }

@@ -21,19 +21,19 @@ struct ActivityPromptLayoutTests {
     }
 
     @Test func noScrollViewWhenTheScreenFits() throws {
-        #expect(try view(nil).findAll(ViewType.ScrollView.self).isEmpty)
-        #expect(try view(752).findAll(ViewType.ScrollView.self).isEmpty)
-        #expect(try view(1200, kind: .stillOnIt).findAll(ViewType.ScrollView.self).isEmpty)
+        #expect(try Prompt.bodyScrolls(view(nil)).isEmpty)
+        #expect(try Prompt.bodyScrolls(view(752)).isEmpty)
+        #expect(try Prompt.bodyScrolls(view(1200, kind: .stillOnIt)).isEmpty)
     }
 
     @Test func aScrollViewOnAShortScreen() throws {
-        #expect(try view(751).findAll(ViewType.ScrollView.self).count == 1)
-        #expect(try view(600).findAll(ViewType.ScrollView.self).count == 1)
+        #expect(try Prompt.bodyScrolls(view(751)).count == 1)
+        #expect(try Prompt.bodyScrolls(view(600)).count == 1)
     }
 
     @Test func theFooterStaysOutsideTheScrollOnAShortScreen() throws {
         let sut = try view(600)
-        let scroll = try sut.find(ViewType.ScrollView.self)
+        let scroll = try #require(Prompt.bodyScrolls(sut).first)
         #expect(!Prompt.has(scroll, "tracker.start"))
         #expect(Prompt.has(sut, "tracker.start"))
     }

@@ -17,7 +17,7 @@ struct PromptFooter: View {
                     .accessibilityIdentifier(skipID)
             }
             .buttonStyle(TrackerPressStyle())
-            .modifier(PromptKey.skip)
+            .modifier(commands.skipKey)
             if let label = screen.doneLabel { PromptTodoDoneButton(label: label, action: commands.doneTodo) }
             Button(action: commands.start) {
                 Text(verbatim: startLabel)
@@ -32,7 +32,7 @@ struct PromptFooter: View {
                     .accessibilityIdentifier("tracker.start")
             }
             .buttonStyle(TrackerPressStyle())
-            .modifier(commands.entersKeep ? PromptKey(shortcut: nil) : PromptKey.start)
+            .modifier(commands.startKey)
         }
         .fixedSize()
     }

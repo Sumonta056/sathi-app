@@ -5,14 +5,8 @@ import SwiftUI
 import Testing
 
 @MainActor
-@Suite("To-dos narrow row and add field")
+@Suite("To-dos narrow row")
 struct TodoNarrowRowTests {
-    @Test func theDueChipLeavesTheFieldRowOnlyWhenNarrow() {
-        #expect(TodoAddField.chipOnFieldRow(NarrowSupport.wide))
-        #expect(TodoAddField.chipOnFieldRow(NarrowSupport.drawerOnly))
-        #expect(!TodoAddField.chipOnFieldRow(NarrowSupport.narrow))
-    }
-
     @Test func theRepeatsWordHidesOnlyWhenNarrow() {
         #expect(TodoRowMeta.showsRepeatsWord(NarrowSupport.wide))
         #expect(!TodoRowMeta.showsRepeatsWord(NarrowSupport.narrow))

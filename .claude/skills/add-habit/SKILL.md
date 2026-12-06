@@ -196,6 +196,5 @@ Tests (`Tests/SathiUITests/`): copy `MeditationSettingsTabTests.swift`, `Meditat
 
 1. Run the checks in `CLAUDE.md`, "Definition of done": `./scripts/test.sh`, `./scripts/lint.sh`, `swift build -c release`.
 2. Run `/perf-check` if the reminder view or the buddy animates.
-3. `CLAUDE.md`: add the folder to the `Habits/` line of the module map.
-4. `README.md`: the buddy list names only Fota and Boi. Add the new buddy, and Shanti if it is still missing.
-5. Return to the `/feature` loop for review. Ask before `git commit`.
+3. `README.md` and `docs/PRODUCT.md`: add the new buddy to the buddy list.
+4. Return to the `/feature` loop for review. Ask before `git commit`.

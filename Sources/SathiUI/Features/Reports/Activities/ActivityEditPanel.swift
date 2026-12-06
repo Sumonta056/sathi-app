@@ -46,8 +46,8 @@ struct ActivityEditPanel: View {
             )
         case let .add(span):
             return ActivityEditSection(
-                draft: ActivityEditDraft(start: span.start, end: span.end, calendar: calendar), title: Copywriter.activitiesAddTitle,
-                accent: Night.tracker, categories: categories, calendars: calendars, calendarNames: calendarNames,
+                draft: .adding(start: span.start, end: span.end, calendar: calendar), title: Copywriter.activitiesAddTitle,
+                accent: Night.tracker, categories: categories, calendars: calendars, places: places, calendarNames: calendarNames,
                 dayStart: dayStart, calendar: calendar, save: { actions.add($0) }, delete: nil, close: { editing = nil }
             )
         }

@@ -12,6 +12,7 @@ extension UIMetrics {
     static let chipPadding: CGFloat = 13
     static let chipSpacing: CGFloat = 8
     static let chipBorder: CGFloat = 1.5
+    static let chipSelectedTint: Double = 0.22
     static let chipFillOpacity: Double = 0.15
     static let intervalChipWidth: CGFloat = 78
     static let volumeSliderWidth: CGFloat = 140

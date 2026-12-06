@@ -7,6 +7,17 @@ extension Engine {
         return RecentList.recents(items)
     }
 
+    package var recentSearchPool: [RecentActivity] {
+        defer { activityStore.releaseUnused() }
+        var key = MonthKey(clock.now, calendar: calendar)
+        var items: [Activity] = []
+        for _ in 0 ..< Limits.recentSearchMonths {
+            items += activityStore.month(key).items
+            key = key.previous
+        }
+        return RecentList.recents(items, max: Limits.recentSearchMax)
+    }
+
     package func trackerPromptState(_ kind: PromptKind) -> TrackerPromptState? {
         guard let p = data.live.tracker.prompt, p.kind == kind else { return nil }
         let n = clock.now
@@ -31,6 +42,7 @@ extension Engine {
             s.offersIWasHere = offersIWasHere
             s.loggedWhileAway = trackerRuntime.loggedWhileAway
             s.stoppedByAway = trackerRuntime.endedByAway?.text
+            fillStopped(&s)
         }
         s.places = awayPlaces
         if kind == .whatNow || kind == .center { s.runningEvent = unloggedRunningEvent() }
@@ -104,6 +116,7 @@ extension Engine {
         a.startTodo = { [weak self] id, draft, at in self?.startTodo(id, draft: draft, switchAt: at) ?? false }
         a.doneTodo = { [weak self] id in self?.doneTodo(id) }
         a.markTodoDone = { [weak self] yes in self?.markTodoDone(yes) }
+        a.recentPool = { [weak self] in self?.recentSearchPool ?? [] }
         return a
     }
 }

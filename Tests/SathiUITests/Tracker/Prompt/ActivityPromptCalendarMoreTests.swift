@@ -73,7 +73,7 @@ struct ActivityPromptCalendarMoreTests {
 
     @Test func aShortScreenScrollsTheFormButNotTheFooter() throws {
         let sut = try ActivityPromptView(state: state(), model: nil, visibleHeight: 700).inspect()
-        let scroll = try sut.find(ViewType.ScrollView.self)
+        let scroll = try #require(Prompt.bodyScrolls(sut).first)
         #expect(Prompt.has(scroll, "prompt.field"))
         #expect(!Prompt.has(scroll, "tracker.start"))
         #expect(Prompt.has(sut, "tracker.start"))

@@ -12,7 +12,10 @@ extension Copywriter {
     package static let activityPromptNow = "now"
     package static let activityPromptLogIt = "Log it"
     package static let activityPromptRecentLabel = "RECENT"
-    package static let activityPromptTapToFill = "tap to fill"
+    package static let activityPromptSearch = "Search"
+    package static let activityPromptClearSearch = "Clear search"
+    package static let activityPromptNoMatch = "No match"
+    package static let activityPromptNoMatchDetail = "Nothing in the last \(Limits.recentSearchMonths) months."
     package static let activityPromptQuiet = "Quiet"
     package static let activityPromptAllowCalendar = "Allow calendar access"
     package static let activityPromptField = "Type what you do, or tap a card on the left"
@@ -71,7 +74,9 @@ extension Copywriter {
         (category ?? trackerNoCategory) + " · last " + trackerDuration(length)
     }
 
-    package static func activityPromptShowAll(_ count: Int) -> String { "Show all \(count)" }
+    package static func activityPromptMatches(_ count: Int) -> String {
+        "\(count) " + (count == 1 ? "match" : "matches") + " · last \(Limits.recentSearchMonths) months"
+    }
 
     package static func activityPromptStarted(_ time: Date?, calendar: Calendar) -> String {
         "Started: " + (time.map { trackerClock($0, calendar: calendar) } ?? trackerNow) + " · change"
@@ -83,11 +88,11 @@ extension Copywriter {
 
     package static func activityPromptKeep(_ keep: PromptKeep) -> String {
         switch keep {
-        case let .continueLast(text): return trackerContinue(text)
-        case let .keep(text): return "Keep " + text
+        case .continueLast: return activityPromptContinue
+        case .keepRunning: return activityPromptKeepGoing
         case let .keepGoing(minutes): return "Keep going +\(minutes) min"
         case .stillOnLate: return trackerStillOnIt
-        case let .backTo(text): return "Back to " + text
+        case .backTo: return activityPromptContinue
         }
     }
 

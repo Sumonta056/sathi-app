@@ -29,3 +29,11 @@ package struct TodoPageModel: Equatable {
         canAdd = targetListID != nil
     }
 }
+
+extension TodoPageModel {
+    package func addTarget(chosen: String?, board: Bool) -> String? {
+        guard targetListID != nil else { return nil }
+        if board, let chosen, sections.contains(where: { $0.list.id == chosen && $0.list.canEdit }) { return chosen }
+        return targetListID
+    }
+}

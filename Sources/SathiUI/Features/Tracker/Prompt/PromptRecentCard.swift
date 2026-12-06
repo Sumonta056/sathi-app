@@ -12,6 +12,13 @@ struct PromptRecentItem {
     let color: Color
     let source: Source
 
+    var id: String {
+        switch source {
+        case let .recent(r): "recent:" + r.text + "|" + (r.category ?? "")
+        case let .event(e): "event:" + e.id
+        }
+    }
+
     init(recent: RecentActivity, categories: [ActivityCategory]) {
         text = recent.text
         detail = Copywriter.activityPromptRecentDetail(category: recent.category, length: recent.length)

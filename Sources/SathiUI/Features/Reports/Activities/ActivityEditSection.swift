@@ -20,7 +20,6 @@ struct ActivityEditSection: View {
         let shape = RoundedRectangle(cornerRadius: UIMetrics.activitiesEditRadius, style: .continuous)
         VStack(alignment: .leading, spacing: UIMetrics.activitiesEditGap) {
             header
-            if draft.canSwitchKind { ActivityEditAwaySwitch(draft: $draft, defaultCategory: categories.first?.name) }
             if draft.isAway {
                 ActivityEditPlaces(draft: $draft, places: places)
             } else {
@@ -34,7 +33,11 @@ struct ActivityEditSection: View {
                             .strokeBorder(Night.fieldBorder, lineWidth: UIMetrics.cardBorder))
                 }
             }
-            ActivityEditTimes(draft: $draft, accent: shownAccent)
+            if draft.day != nil {
+                ActivityEditWhen(draft: $draft, accent: shownAccent, calendar: calendar)
+            } else {
+                ActivityEditTimes(draft: $draft, accent: shownAccent)
+            }
             ActivityEditChoices(draft: $draft, categories: categories, calendars: calendars, calendarNames: calendarNames)
             Divider().overlay(Night.border)
             footer
@@ -64,6 +67,7 @@ struct ActivityEditSection: View {
                 .font(Typography.tracker(UIMetrics.activitiesTitleFont, .heavy))
                 .foregroundStyle(Night.text)
                 .frame(maxWidth: .infinity, alignment: .leading)
+            if draft.canSwitchKind { ActivityEditAwaySwitch(draft: $draft, defaultCategory: categories.first?.name) }
             Button(action: close) {
                 Image(systemName: "xmark")
                     .font(.system(size: UIMetrics.activitiesRowIcon, weight: .bold))

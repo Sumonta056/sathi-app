@@ -3,7 +3,6 @@ import SwiftUI
 
 struct TodoBoardCard: View {
     let section: TodoListSection
-    @Binding var editingID: String?
     @Binding var reorder: TodoReorder
     let onAdd: (() -> Void)?
     var drag: TodoBoardDrag?
@@ -80,13 +79,11 @@ struct TodoBoardCard: View {
         .accessibilityIdentifier("todos.board.add." + section.list.id)
     }
 
-    @ViewBuilder private func row(_ todo: Todo) -> some View {
-        if editingID == todo.id {
-            TodoEditCard(todo: todo) { editingID = nil }
-        } else {
-            TodoRow(todo: todo, canEdit: section.list.canEdit, metaBelow: true) { editingID = todo.id }
-                .todoReorder(todo.id, peers: section.todos.map(\.id), frames: frames, state: $reorder) { e.moveTodo($0, before: $1) }
+    private func row(_ todo: Todo) -> some View {
+        TodoRow(todo: todo, canEdit: section.list.canEdit, metaBelow: true) {
+            e.openTodoPopup(.edit(id: todo.id, fromCalendar: false))
         }
+        .todoReorder(todo.id, peers: section.todos.map(\.id), frames: frames, state: $reorder) { e.moveTodo($0, before: $1) }
     }
 
     private var shape: RoundedRectangle {

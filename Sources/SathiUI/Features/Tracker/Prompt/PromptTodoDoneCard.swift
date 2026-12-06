@@ -13,7 +13,7 @@ struct PromptTodoDoneCard: View {
                 .frame(width: UIMetrics.promptTodoTick, height: UIMetrics.promptTodoTick)
             VStack(alignment: .leading, spacing: UIMetrics.todoRowGap) {
                 Text(verbatim: ask.question)
-                    .font(Typography.tracker(UIMetrics.promptRunDetailFont, .heavy))
+                    .font(Typography.tracker(UIMetrics.promptTodoDetailFont, .heavy))
                     .foregroundStyle(Night.text)
                     .lineLimit(2)
                 Text(verbatim: Copywriter.todoAsksOnce)

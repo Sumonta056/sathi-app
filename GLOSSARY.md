@@ -54,6 +54,18 @@ _Avoid_: Time tracker, timesheet, journal, check-in (the time block uses it)
 One thing that the user did, with a short text, an optional category, a start, and an end. Only one activity runs at a time. A new activity ends the one before it.
 _Avoid_: Task, entry, event, time block
 
+**Category**:
+A named group of activities and calendar events, with one color and an optional linked calendar. The category is the one thing the user picks, and the only owner of color: activities and events show the color of their category on every page, past and present.
+_Avoid_: Tag, label, project, calendar
+
+**Linked calendar**:
+The calendar of a category. An activity of that category goes to it, and an event on it belongs to that category. A category with no linked calendar keeps its activities out of the Calendar app.
+_Avoid_: Target calendar (time blocks use it), category calendar, mapped calendar
+
+**Calendar color**:
+The color that the macOS Calendar app gives a calendar. Sathi uses it only for a calendar event that has no category.
+_Avoid_: Category color, event color
+
 **Expected length**:
 The time that the user thinks an activity will take. When it passes, Sathi asks if the user is still on it. The activity does not end by itself.
 _Avoid_: Planned length (a time block ends at it), duration, estimate
@@ -151,6 +163,10 @@ _Avoid_: Reminder (buddies remind), task, quick reminder (a local Sathi note)
 **To-do list**:
 One list in Apple Reminders, for example "Shopping". It belongs to one account, such as iCloud or Exchange.
 _Avoid_: Folder, group, project
+
+**To-do popup**:
+The one popup in which the user creates or edits a to-do, wherever the user starts it: the To-dos page, the board, or the Calendar page. It always opens at the centre of the main window over a dimmed page. It has no title row; the title field is its first line.
+_Avoid_: Add bar, edit card, to-do form, reminder popup
 
 **Due today**:
 The to-dos that are not done and have a due date today or earlier. The Quick panel highlights them.

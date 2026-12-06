@@ -5,7 +5,7 @@ extension PromptBoxLook {
     static func activityEdit(_ on: Color) -> PromptBoxLook {
         PromptBoxLook(
             height: UIMetrics.activitiesChipHeight, font: UIMetrics.activitiesChipFont, padding: UIMetrics.activitiesChipPadding,
-            offFill: .clear, offLine: Night.fieldBorder, offText: Night.chipText, onFill: on
+            offFill: .clear, offLine: Night.fieldBorder, offText: Night.chipText, onFill: on, tinted: true
         )
     }
 }
@@ -39,7 +39,7 @@ struct ActivityEditTimes: View {
                         .accessibilityIdentifier("activity.edit.length")
                 }
             }
-            TrackerFlowLayout(spacing: UIMetrics.activitiesChipGap) {
+            FlowLayout(spacing: UIMetrics.activitiesChipGap) {
                 ForEach(Limits.activityEditLengthChips, id: \.self) { minutes in
                     PromptBox(
                         label: Copywriter.activitiesChipLength(minutes), on: false,

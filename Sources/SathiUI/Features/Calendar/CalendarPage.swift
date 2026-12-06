@@ -12,11 +12,11 @@ struct CalendarPage: View {
     @Environment(\.mainLayout) var layout
     @EnvironmentObject var e: Engine
 
-    init(day: DayKey? = nil, range: CalendarPageRange? = nil, editing: CalendarActivityEdit? = nil, narrowStats: Bool = false) {
+    init(day: DayKey? = nil, range: CalendarPageRange? = nil, narrowStats: Bool = false) {
         self.day = day
         _narrowStats = State(initialValue: narrowStats)
         _picked = State(initialValue: range)
-        _focus = State(initialValue: CalendarPageFocus(editing: editing))
+        _focus = State(initialValue: CalendarPageFocus())
     }
 
     var body: some View {
@@ -35,14 +35,13 @@ struct CalendarPage: View {
             content(range, data)
         }
         .padding(UIMetrics.mainContentPadding)
-        .overlay { drawer }
         .onAppear {
             e.refreshCalendarAccess()
             e.calendarPageOpened()
         }
         .onDisappear { e.calendarPageClosed() }
         .onChange(of: day) { _ in picked = nil }
-        .modifier(CalendarRangeReset(range: range, focus: $focus, failure: $failure))
+        .modifier(CalendarRangeReset(range: range, rowMinutes: e.data.prefs.calendarPage.rowMinutes, focus: $focus, failure: $failure))
     }
 
     private func header(_ range: CalendarPageRange, _ data: CalendarPageData, sidePanelShown: Bool) -> some View {

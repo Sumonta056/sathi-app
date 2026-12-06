@@ -10,6 +10,7 @@ extension Night {
     static let todoOverdue = tracker
     static let todoDueToday = spark
     static let todoLink = waterLine
+    static let todoLinkFill = navSelected
 
     static let todoSectionName = chipText
 

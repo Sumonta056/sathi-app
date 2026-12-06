@@ -43,14 +43,17 @@ struct CalendarNoMergeTests {
 
     @Test func theGridActionsHaveNoCommandClickSelection() {
         let labels = Mirror(reflecting: CalendarGridActions()).children.compactMap(\.label)
-        #expect(Set(labels) == ["slot", "block", "failed"])
+        #expect(Set(labels) == ["slot", "block", "hidden", "failed"])
     }
 
-    @Test func activityHoverActionsAreEditAndDeleteOnly() throws {
+    @Test func anActivityPopupInfoCannotStartAndListsNoRows() throws {
         let h = harness()
         let range = CalendarPageRange.containing(day(2026, 3, 4, 12), kind: .day, calendar: h.engine.rangeCalendar)
         let block = try #require(h.engine.calendarPageBase(range).blocks.first { $0.title == "Write" })
         let laid = CalendarLaidBlock(block: block, span: block.interval, half: .actual)
-        #expect(h.engine.calendarHoverInfo(laid, among: [laid]).actions == [.edit, .delete])
+        let info = h.engine.calendarBlockInfo(laid, among: [laid])
+        #expect(info.kind == .activity)
+        #expect(!info.canStart)
+        #expect(info.doneDuring.isEmpty)
     }
 }

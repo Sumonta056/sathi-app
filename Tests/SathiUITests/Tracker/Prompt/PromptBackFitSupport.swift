@@ -47,11 +47,15 @@ enum BackFit {
         names.enumerated().map { ActivityCategory(name: $1, colorHex: ActivityCategory.palette[$0 % ActivityCategory.palette.count]) }
     }
 
+    static let longName = "Plan the spring trip + book the train tickets and compare the hotel prices for the whole week"
+
     static func state(picked: String? = nil) -> TrackerPromptState {
         Prompt.state(.welcomeBack) { s in
-            s.lastActivity = ActivityDraft(text: "Code review", category: "Code Review")
-            s.stoppedByAway = "Code review"
+            s.lastActivity = ActivityDraft(text: longName, category: "Code Review")
+            s.stoppedByAway = longName
             s.away = AwaySpan(start: Prompt.now.addingTimeInterval(-2100), end: Prompt.now, cause: .locked)
+            s.stoppedStart = Prompt.now.addingTimeInterval(-4800)
+            s.stoppedEnd = s.away?.start
             s.places = places
             s.categories = categories
             s.calendars = calendars
@@ -78,8 +82,17 @@ enum BackFit {
     }
 
     static func scrollView(_ v: NSView) -> NSScrollView? {
-        if let s = v as? NSScrollView { return s }
+        if let s = v as? NSScrollView, isBodyScroll(s) { return s }
         return v.subviews.lazy.compactMap { scrollView($0) }.first
+    }
+
+    static func recentListScroll(_ v: NSView) -> NSScrollView? {
+        if let s = v as? NSScrollView, !isBodyScroll(s) { return s }
+        return v.subviews.lazy.compactMap { recentListScroll($0) }.first
+    }
+
+    static func isBodyScroll(_ s: NSScrollView) -> Bool {
+        s.frame.width > UIMetrics.promptPaneWidth
     }
 
     static func scrollBarHidden(_ s: NSScrollView) -> Bool {

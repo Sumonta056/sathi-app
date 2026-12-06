@@ -1,6 +1,6 @@
 # Phase 14: Menu glance list
 
-Status: planned 2026-11-03. Design: direction A on the canvas https://claude.ai/artifact/CQXDp5zP56e5zHYATZb5X4 (`Main.dc.html`).
+Status: planned 2026-11-03. Design: direction A on the canvas an old canvas (removed; see the Sathi design canvas) (`Main.dc.html`).
 
 ## Goal
 

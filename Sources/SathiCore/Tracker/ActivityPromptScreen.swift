@@ -28,6 +28,4 @@ package struct ActivityPromptScreen: Equatable, Sendable {
         self.startLabel = startLabel
         self.skip = skip
     }
-
-    package var keepLabel: String? { keep?.label }
 }

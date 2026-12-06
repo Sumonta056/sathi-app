@@ -60,8 +60,4 @@ struct TodosPolishTests {
     @Test func theSectionRuleIsThePlainDivider() {
         #expect(TodoSectionHeader.ruleColor == Night.divider)
     }
-
-    @Test func theAddFieldIsCompact() {
-        #expect(UIMetrics.todoAddHeight <= 36)
-    }
 }

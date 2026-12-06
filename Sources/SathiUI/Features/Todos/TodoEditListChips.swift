@@ -6,16 +6,8 @@ struct TodoEditListChips: View {
     @Binding var selection: String
 
     var body: some View {
-        HStack(spacing: UIMetrics.todoChipSpacing) {
-            Text(verbatim: Copywriter.todoList)
-                .font(Typography.tracker(UIMetrics.todoRowMetaFont, .medium))
-                .foregroundStyle(Night.label)
-                .frame(width: UIMetrics.todoEditLabelWidth, alignment: .leading)
-            ScrollView(.horizontal, showsIndicators: false) {
-                HStack(spacing: UIMetrics.todoChipSpacing) {
-                    ForEach(lists, id: \.id) { chip($0) }
-                }
-            }
+        FlowLayout(spacing: UIMetrics.todoChipSpacing) {
+            ForEach(lists, id: \.id) { chip($0) }
         }
     }
 

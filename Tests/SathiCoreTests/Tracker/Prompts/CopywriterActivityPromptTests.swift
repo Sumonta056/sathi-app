@@ -8,7 +8,6 @@ struct CopywriterActivityPromptTests {
     private typealias Fix = PromptFixture
 
     @Test func bodyWordsMatchTheSpec() {
-        #expect(Copywriter.activityPromptShowAll(8) == "Show all 8")
         #expect(Copywriter.activityPromptField == "Type what you do, or tap a card on the left")
         #expect(Copywriter.activityPromptAddPlace == "+ Place")
         #expect(Copywriter.activityPromptReallyStarted == "It really started at")
@@ -17,7 +16,7 @@ struct CopywriterActivityPromptTests {
 
     @Test func paneAndRowWordsMatchTheSpec() {
         #expect(Copywriter.activityPromptRecentLabel == "RECENT")
-        #expect(Copywriter.activityPromptTapToFill == "tap to fill")
+        #expect(Copywriter.activityPromptSearch == "Search")
         #expect(Copywriter.activityPromptQuiet == "Quiet")
         #expect(Copywriter.activityPromptAllowCalendar == "Allow calendar access")
         #expect(Copywriter.activityPromptKey(1) == "⌘1")
@@ -30,9 +29,18 @@ struct CopywriterActivityPromptTests {
         #expect(Copywriter.activityPromptRecentDetail(category: nil, length: 1800) == "No category · last 30 min")
     }
 
-    @Test func theRecentPaneShowsSixOfTheLastTen() {
-        #expect(Limits.recentShown == 6)
+    @Test func theRecentPaneShowsTheLastTenAndSearchesThreeMonths() {
         #expect(Limits.recentMax == 10)
+        #expect(Limits.recentKeys == 9)
+        #expect(Limits.recentSearchMonths == 3)
+        #expect(Limits.recentSearchMax == 200)
+    }
+
+    @Test func searchWordsMatchTheSpec() {
+        #expect(Copywriter.activityPromptNoMatch == "No match")
+        #expect(Copywriter.activityPromptNoMatchDetail == "Nothing in the last 3 months.")
+        #expect(Copywriter.activityPromptMatches(1) == "1 match · last 3 months")
+        #expect(Copywriter.activityPromptMatches(5) == "5 matches · last 3 months")
     }
 
     @Test func startedLinkSaysNowOrTheTime() {
@@ -50,9 +58,9 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func runningCardWordsMatchTheSpec() {
-        #expect(Copywriter.activityPromptNowRunning == "NOW RUNNING")
-        #expect(Copywriter.activityPromptBeforeYouLeft == "BEFORE YOU LEFT")
-        #expect(Copywriter.activityPromptLastActivity == "LAST ACTIVITY")
+        #expect(Copywriter.activityPromptNowRunning == "NOW")
+        #expect(Copywriter.activityPromptBeforeYouLeft == "LEFT OFF")
+        #expect(Copywriter.activityPromptLastActivity == "LAST")
         #expect(Copywriter.activityPromptOrSwitch == "or switch to something new")
         #expect(Copywriter.activityPromptWelcomeTitle == "Welcome back. Where were you?")
         #expect(Copywriter.activityPromptKeepItOrSwitch == "Keep it, or type a new one to switch.")
@@ -65,7 +73,7 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func cardDetailShowsTheLengthOrSoFarForOpen() {
-        let started = "Started " + Fix.clock(Fix.at(10))
+        let started = "since " + Fix.clock(Fix.at(10))
         let timed = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 20, length: 30, calendar: Fix.calendar)
         let open = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 75, length: nil, calendar: Fix.calendar)
         #expect(timed == started + " · 20 of 30 min")
@@ -73,10 +81,22 @@ struct CopywriterActivityPromptTests {
     }
 
     @Test func cardDetailSaysHowFarPastTheLength() {
-        let started = "Started " + Fix.clock(Fix.at(10))
+        let started = "since " + Fix.clock(Fix.at(10))
         let over = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 45, length: 15, calendar: Fix.calendar)
         let exact = Copywriter.activityPromptCardDetail(start: Fix.at(10), minutes: 20, length: 20, calendar: Fix.calendar)
         #expect(over == started + " · 45 min · 30 min over")
         #expect(exact == started + " · 20 of 20 min")
+    }
+
+    @Test(arguments: [
+        (AwayCause.locked, "Mac locked"),
+        (AwayCause.asleep, "Mac went to sleep"),
+        (AwayCause.idle, "Mac idle"),
+        (AwayCause.onBreak, "on a break"),
+        (AwayCause.chosen, "you went away"),
+    ])
+    func backDetailSaysTheMinutesTheStopTimeAndTheShortCause(cause: AwayCause, short: String) {
+        let line = Copywriter.activityPromptBackDetail(minutes: 42, stoppedAt: Fix.at(15, 15), cause: cause, calendar: Fix.calendar)
+        #expect(line == "42 min · stopped " + Fix.clock(Fix.at(15, 15)) + ", " + short)
     }
 }

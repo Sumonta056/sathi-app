@@ -15,7 +15,6 @@ struct CopywriterWelcomeTests {
     }
 
     @Test func theButtons() {
-        #expect(Copywriter.trackerContinue("Nuxt version work") == "Continue Nuxt version work")
         #expect(Copywriter.trackerIWasHere == "I was here")
     }
 
