@@ -16,7 +16,6 @@
 
 <p align="center">
   <a href="https://github.com/Sumonta056/sathi-app/releases/latest"><img src="https://img.shields.io/github/v/release/Sumonta056/sathi-app?label=release" alt="Latest release" /></a>
-  <a href="https://github.com/Sumonta056/sathi-app/actions/workflows/ci.yml"><img src="https://github.com/Sumonta056/sathi-app/actions/workflows/ci.yml/badge.svg" alt="CI status" /></a>
   <img src="https://img.shields.io/badge/macOS-13%2B-blue" alt="macOS 13 or newer" />
   <a href="https://github.com/Sumonta056/sathi-app/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="MIT license" /></a>
 </p>

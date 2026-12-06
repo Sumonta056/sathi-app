@@ -21,7 +21,7 @@ Ask before every commit, push, and tag.
 
 1. `git status` is clean except for files the user keeps out on purpose (for example `Feature.md`).
 2. `./scripts/lint.sh` and `./scripts/test.sh` pass. Show the last lines.
-3. The last CI run on `main` is green: `gh run list --workflow ci.yml --limit 1`.
+3. `./scripts/test.sh` and `./scripts/lint.sh` pass locally on `main`.
 4. If features or the UI changed since the last release, run skill `sathi-website`. It updates the website, the screenshots, and `README.md`.
 5. For UI, timer, or window changes: `./build.sh --install`, then `./scripts/perf.sh` passes.
 

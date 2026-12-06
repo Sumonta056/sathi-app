@@ -57,7 +57,7 @@ Tests/
   SathiUITests/      ViewInspector tests for views + engine interaction
 docs/              PRODUCT.md, ROADMAP.md, specs/ (past phase plans, history only)
 site/              GitHub Pages website
-.github/workflows/ ci.yml (lint, test, site check), pages.yml, release.yml (tag → DMG)
+.github/workflows/ pages.yml (site/ change on main → Pages), release.yml (tag → DMG). No CI: checks run locally.
 ```
 
 Data lives in `~/Library/Application Support/Sathi/`: `prefs.json`, `state.json`, `history/YYYY-MM.json`, `activities/YYYY-MM.json`, `activities/YYYY-MM.backup2.json` (one copy of a month made before the old-rows merge; an older `YYYY-MM.backup.json` from the first merge can also exist).
