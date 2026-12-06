@@ -18,7 +18,6 @@ extension UIMetrics {
     static let todoStrikeLine: CGFloat = 0.55
     static let todoFillSeconds: TimeInterval = 0.18
     static let todoRingBleed: CGFloat = 40
-    static let todoFadeSeconds: TimeInterval = 0.2
     static let todoCheckStart = CGPoint(x: 0.27, y: 0.53)
     static let todoCheckElbow = CGPoint(x: 0.43, y: 0.68)
     static let todoCheckEnd = CGPoint(x: 0.74, y: 0.34)

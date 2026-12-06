@@ -27,10 +27,6 @@ struct TodoFold: ViewModifier {
             .frame(height: Self.fixedHeight(phase: phase, reduceMotion: reduceMotion, measured: height), alignment: .top)
             .mask(Rectangle().padding(.all, Self.clips(phase: phase) ? 0 : -UIMetrics.todoRingBleed))
             .opacity(phase == .leaving ? 0 : 1)
-            .animation(
-                .easeIn(duration: reduceMotion ? UIMetrics.todoFadeSeconds : UIMetrics.todoFoldSeconds),
-                value: phase == .leaving
-            )
     }
 
     private var measure: some View {
