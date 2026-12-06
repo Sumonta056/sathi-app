@@ -5,7 +5,7 @@ description: Update the GitHub Pages website (site/), its screenshots, its SEO t
 
 # Update the website, screenshots, and README
 
-The website lives in `site/`. It is static HTML and CSS with no build step. `.github/workflows/pages.yml` deploys `site/` to `https://sumonta056.github.io/sathi-app/` after CI passes on `main`.
+The website lives in `site/`. It is static HTML and CSS with no build step. `.github/workflows/pages.yml` deploys `site/` to `https://sumonta056.github.io/sathi-app/` when a change to `site/` lands on `main`.
 
 Sathi is a native app, so the site has no live demo. It shows screenshots that a test renders from the real SwiftUI views with sample data.
 
@@ -108,7 +108,7 @@ Read the image. The bubble must not cover the headline.
 
 ## 7. Check
 
-1. `./scripts/check-site.sh` prints `Site OK`. CI runs it too.
+1. `./scripts/check-site.sh` prints `Site OK`.
 2. Serve the site: `python3 -I -m http.server 8812 --bind 127.0.0.1 -d site`.
 3. Use Chrome DevTools MCP. Open your own tab and close it at the end.
    1. At 1440 × 900 and at 390 × 844: no sideways scroll, every image loads, the console has no errors.
