@@ -9,11 +9,22 @@ extension Engine {
         }
     }
 
+    func refreshTodosAfterWrite() async {
+        todoRuntime.stale = true
+        await refreshTodosNow()
+        var awaited: Task<Void, Never>?
+        while todoRuntime.appliedToken != todoRuntime.token, let next = todoRuntime.refreshTask, next != awaited {
+            awaited = next
+            await next.value
+        }
+    }
+
     package func refreshTodosNow() async {
         let prefs = data.prefs.todos
         guard prefs.isOn else {
             todoRuntime.token += 1
             applyTodos(.empty)
+            todoRuntime.appliedToken = todoRuntime.token
             return todosRead()
         }
         let access = todos.access
@@ -29,16 +40,19 @@ extension Engine {
         guard access == .allowed else {
             todoPageAllLists = []
             applyTodos(.empty)
+            todoRuntime.appliedToken = todoRuntime.token
             pruneTodoPopup()
             return todosRead()
         }
         let all = todos.lists()
         todoPageAllLists = all
         let lists = all.filter { !prefs.hiddenListIDs.contains($0.id) }
-        let items = await todos.todos(listIDs: Set(lists.map(\.id)), completedSince: since)
+        let read = await todos.todos(listIDs: Set(lists.map(\.id)), completedSince: since)
         guard token == todoRuntime.token else { return }
+        let items = todoRuntime.doneMemory.apply(read, now: clock.now)
         if todoLinksReadable != todos.linkAttachmentsReadable { todoLinksReadable = todos.linkAttachmentsReadable }
         applyTodos(Self.todoSnapshot(lists: lists, items: items, revision: todos.revision))
+        todoRuntime.appliedToken = token
         todosRead()
     }
 
@@ -54,6 +68,7 @@ extension Engine {
             todoAccess = .notAsked
             todoPageAllLists = []
             applyTodos(.empty)
+            todoRuntime.appliedToken = todoRuntime.token
         } else if old.isOn != new.isOn || old.hiddenListIDs != new.hiddenListIDs {
             todoRuntime.stale = true
             if isRunning { refreshTodos() }

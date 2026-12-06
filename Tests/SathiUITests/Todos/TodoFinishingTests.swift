@@ -58,7 +58,7 @@ struct TodoFinishingTests {
         gate.release()
         await waitUntil { sut.phase("a") == .leaving && gate.waiting == 1 }
         #expect(sut.phase("a") == .leaving)
-        #expect(gate.delays == [1.0, 0.26])
+        #expect(gate.delays == [UIMetrics.todoHoldSeconds, UIMetrics.todoFoldSeconds + UIMetrics.todoWriteGapSeconds])
         #expect(gate.writes.isEmpty)
         gate.release()
         await waitUntil { !gate.writes.isEmpty }
@@ -67,6 +67,24 @@ struct TodoFinishingTests {
         #expect(sut.phase("a") == .leaving)
         sut.settle(open: [])
         #expect(sut.phase("a") == nil)
+    }
+
+    @Test func theWriteWaitsAGapAfterTheFold() async throws {
+        let gate = TodoFinishingGate()
+        let sut = gate.finishing()
+        sut.tick("a")
+        await waitUntil { gate.waiting == 1 }
+        gate.release()
+        await waitUntil { gate.delays.count == 2 && gate.waiting == 1 }
+        let wait = try #require(gate.delays.last)
+        #expect(gate.delays.count == 2)
+        #expect(wait > UIMetrics.todoFoldSeconds)
+        #expect(wait == UIMetrics.todoFoldSeconds + UIMetrics.todoWriteGapSeconds)
+        await gate.settle()
+        #expect(gate.writes.isEmpty)
+        gate.release()
+        await waitUntil { !gate.writes.isEmpty }
+        #expect(gate.writes == ["a"])
     }
 
     @Test func flushDuringTheHoldWritesOnceThenNeverAgain() async {

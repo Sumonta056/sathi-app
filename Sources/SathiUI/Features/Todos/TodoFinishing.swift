@@ -1,4 +1,4 @@
-import Foundation
+import SwiftUI
 
 enum TodoFinishPhase {
     case checked
@@ -11,13 +11,18 @@ final class TodoFinishing: ObservableObject {
     private var written: Set<String> = []
     private var tasks: [String: Task<Void, Never>] = [:]
     private let wait: (TimeInterval) async -> Void
+    private let animate: (Animation, () -> Void) -> Void
     private var write: (String) -> Void
+
+    static let leaveAnimation = Animation.easeIn(duration: UIMetrics.todoFoldSeconds)
 
     init(
         wait: @escaping (TimeInterval) async -> Void = TodoFinishing.sleep,
+        animate: @escaping (Animation, () -> Void) -> Void = { withAnimation($0, $1) },
         write: @escaping (String) -> Void
     ) {
         self.wait = wait
+        self.animate = animate
         self.write = write
     }
 
@@ -46,8 +51,8 @@ final class TodoFinishing: ObservableObject {
             tasks[id] = Task { [weak self, wait] in
                 await wait(UIMetrics.todoHoldSeconds)
                 guard !Task.isCancelled, let self else { return }
-                phases[id] = .leaving
-                await wait(UIMetrics.todoFoldSeconds)
+                leave(id)
+                await wait(UIMetrics.todoFoldSeconds + UIMetrics.todoWriteGapSeconds)
                 guard !Task.isCancelled else { return }
                 commit(id)
             }
@@ -74,7 +79,7 @@ final class TodoFinishing: ObservableObject {
 
     func fail(_ id: String) {
         guard written.remove(id) != nil else { return }
-        phases[id] = nil
+        animate(Self.leaveAnimation) { phases[id] = nil }
     }
 
     func resolve(_ id: String, failed: Bool, open: Set<String>) {
@@ -86,7 +91,12 @@ final class TodoFinishing: ObservableObject {
         tasks[id]?.cancel()
         tasks[id] = nil
         written.insert(id)
-        phases[id] = .leaving
+        leave(id)
         write(id)
+    }
+
+    private func leave(_ id: String) {
+        guard phases[id] != .leaving else { return }
+        animate(Self.leaveAnimation) { phases[id] = .leaving }
     }
 }

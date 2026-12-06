@@ -4,6 +4,7 @@ import Foundation
 extension UIMetrics {
     static let todoHoldSeconds: TimeInterval = 1.0
     static let todoFoldSeconds: TimeInterval = 0.26
+    static let todoWriteGapSeconds: TimeInterval = 0.15
     static let todoPopSeconds: TimeInterval = 0.34
     static let todoPopPeak: CGFloat = 0.22
     static let todoRingSeconds: TimeInterval = 0.48
@@ -18,7 +19,6 @@ extension UIMetrics {
     static let todoStrikeLine: CGFloat = 0.55
     static let todoFillSeconds: TimeInterval = 0.18
     static let todoRingBleed: CGFloat = 40
-    static let todoFadeSeconds: TimeInterval = 0.2
     static let todoCheckStart = CGPoint(x: 0.27, y: 0.53)
     static let todoCheckElbow = CGPoint(x: 0.43, y: 0.68)
     static let todoCheckEnd = CGPoint(x: 0.74, y: 0.34)

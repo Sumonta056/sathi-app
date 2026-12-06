@@ -21,7 +21,7 @@ extension Engine {
     @discardableResult
     package func setTodoDone(_ id: String, _ done: Bool) async -> TodoWriteResult {
         guard canWriteTodos, isEditableTodo(id) else { return .failed }
-        return await afterTodoWrite(todos.setDone(id, done))
+        return await afterTodoWrite(storeTodoDone(id, done))
     }
 
     @discardableResult
@@ -90,8 +90,7 @@ extension Engine {
     }
 
     private func afterTodoWrite(_ result: TodoWriteResult) async -> TodoWriteResult {
-        todoRuntime.stale = true
-        await refreshTodosNow()
+        await refreshTodosAfterWrite()
         return result
     }
 }

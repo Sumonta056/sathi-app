@@ -39,6 +39,7 @@ extension Engine {
         showDaySummaryIfDue()
         tickTracker()
         expireMergeUndo()
+        expireTodoDoneMemory()
         updateStatus()
         scheduleNextTick()
     }
@@ -81,6 +82,7 @@ extension Engine {
         var deadlines: [Date] = quickDeadlines + blockDeadlines + breathDeadlines + trackerDeadlines + mergeDeadlines
         if let p = pausedUntil { deadlines.append(p) }
         if let s = nextDaySummary { deadlines.append(s) }
+        if let t = todoRuntime.doneMemory.nextExpiry { deadlines.append(t) }
         for id in HabitID.allCases {
             switch activities[id] {
             case let .bubble(_, _, deadline): deadlines.append(deadline)

@@ -36,15 +36,19 @@ struct QuickTodoDoneTests {
         #expect(sut.phase("a") == .leaving)
     }
 
-    @Test func aTodoStillOpenComesBackOnlyAfterTheFreshSnapshot() async {
+    @Test func aTodoStillOpenComesBackWhenTheLateReadHoldEnds() async {
         let h = await EngineHarness.todoTracker(todos: [report], running: nil)
         let gate = TodoFinishingGate()
         let sut = await written(h, gate)
-        #expect(sut.phase("a") == .leaving)
+        h.todos.holdsReads = false
         h.todos.releaseReads()
         await gate.settle()
+        #expect(h.engine.todoSnapshot.open.isEmpty)
+        #expect(sut.phase("a") == .leaving)
+        h.clock.now = h.clock.now.addingTimeInterval(Timing.todoStaleDoneSeconds)
+        h.engine.tick()
+        await waitUntil { h.engine.todoSnapshot.open.map(\.id) == ["a"] }
         #expect(h.engine.todoSnapshot.open.map(\.id) == ["a"])
-        #expect(sut.phase("a") == nil)
     }
 
     @Test func aFailedWriteBringsTheRowBackAfterTheRefresh() async {
